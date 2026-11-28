@@ -12,6 +12,8 @@ Paste a wallet address and Smart Crypto tells you, in plain words, whether it lo
 
 ## Team
 
+Team name: **Smart Crypto**
+
 - Keith ([Keithclinton](https://github.com/Keithclinton))
 - Claire Mutindi ([claire-bit](https://github.com/claire-bit))
 - Robert ([dev-roba](https://github.com/dev-roba))
@@ -71,6 +73,15 @@ Any red signal makes the result red. Otherwise any yellow signal makes it yellow
 Browser ──> Smart Crypto container on PrimeCloud ──> Celina API (Celo mainnet facts)
              page + /api/check + /api/tx        └─> Claude API (plain-language summary)
 ```
+
+## Security and privacy
+
+- **Keys stay on the server.** The Celina key (and the optional Claude key) exist only as PrimeCloud environment variables. They are not in the code, the Docker image or the web page, and the browser only talks to our own server.
+- **No secrets in the repository.** `.env` files are ignored by git, and the only one committed is `.env.example`, with empty values.
+- **No personal data.** There are no accounts and no database. The app looks up public Celo addresses and keeps results in memory for 15 minutes.
+- **Limits against abuse.** Each visitor can make about 10 checks a minute, and paid Celina calls stop at a daily cap.
+- **A locked admin page.** The credit counter at `/admin` returns "Not found" unless you have the admin token, and it shows only counts.
+- **Least privilege.** The container runs as the unprivileged `node` user.
 
 ## Limitations
 

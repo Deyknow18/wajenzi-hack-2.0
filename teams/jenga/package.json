@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "tsc && vite build && mkdir -p dist/pitch dist/how-it-works && cp dist/index.html dist/pitch/index.html && cp dist/index.html dist/how-it-works/index.html",
     "preview": "vite preview"
   },
   "dependencies": {

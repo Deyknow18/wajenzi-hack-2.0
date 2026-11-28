@@ -1,0 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+@import "tailwindcss";
+
+:root{ --ink:#0B120E; --lime:#D9FF4A; --celo:#35D07F; --yellow:#FCFF52; --cream:#F3EFE3; }
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--ink);color:#EDF2E9}
+.font-display{font-family:'Space Grotesk',sans-serif}
+.font-mono2{font-family:'JetBrains Mono',monospace}
+.no-scrollbar::-webkit-scrollbar{display:none}
+.no-scrollbar{scrollbar-width:none}

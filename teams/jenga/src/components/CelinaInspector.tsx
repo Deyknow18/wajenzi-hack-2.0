@@ -41,22 +41,22 @@ export const CelinaInspector: React.FC<CelinaInspectorProps> = ({
     <div className="space-y-6">
       {/* Title */}
       <div>
-        <h3 className="text-base font-semibold text-neutral-100">Celina MCP & API Inspector</h3>
+        <h3 className="text-lg font-medium text-white">Celina MCP & Tool Inspector</h3>
         <p className="text-xs text-neutral-400 font-mono mt-0.5">
           Live tool execution logs and telemetry for https://api.usecelina.xyz.
         </p>
       </div>
 
       {/* Tool Runner Toolbar */}
-      <div className="p-4 rounded border border-neutral-850 bg-neutral-950 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
-        <div className="flex items-center gap-2">
+      <div className="p-4 rounded-2xl border border-white/[0.06] bg-[#121212] flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="text-neutral-500 uppercase tracking-wider text-[11px]">
             Test Tool:
           </span>
           <button
             onClick={() => handleTestTool('verify_identity')}
             disabled={isExecuting}
-            className="px-2.5 py-1 rounded border border-neutral-800 bg-neutral-900 text-neutral-200 hover:border-neutral-700 transition-colors flex items-center gap-1.5"
+            className="px-3 py-1.5 rounded-full border border-white/[0.08] bg-[#1a1a1a] text-neutral-200 hover:text-white hover:border-white/[0.14] transition-colors flex items-center gap-1.5"
           >
             <Play className="w-3 h-3 text-neutral-400" />
             <span>POST /verify_gooddollar_identity</span>
@@ -64,7 +64,7 @@ export const CelinaInspector: React.FC<CelinaInspectorProps> = ({
           <button
             onClick={() => handleTestTool('network_status')}
             disabled={isExecuting}
-            className="px-2.5 py-1 rounded border border-neutral-800 bg-neutral-900 text-neutral-200 hover:border-neutral-700 transition-colors flex items-center gap-1.5"
+            className="px-3 py-1.5 rounded-full border border-white/[0.08] bg-[#1a1a1a] text-neutral-200 hover:text-white hover:border-white/[0.14] transition-colors flex items-center gap-1.5"
           >
             <Play className="w-3 h-3 text-neutral-400" />
             <span>POST /get_network_status</span>
@@ -72,7 +72,7 @@ export const CelinaInspector: React.FC<CelinaInspectorProps> = ({
           <button
             onClick={() => handleTestTool('token_balances')}
             disabled={isExecuting}
-            className="px-2.5 py-1 rounded border border-neutral-800 bg-neutral-900 text-neutral-200 hover:border-neutral-700 transition-colors flex items-center gap-1.5"
+            className="px-3 py-1.5 rounded-full border border-white/[0.08] bg-[#1a1a1a] text-neutral-200 hover:text-white hover:border-white/[0.14] transition-colors flex items-center gap-1.5"
           >
             <Play className="w-3 h-3 text-neutral-400" />
             <span>POST /get_token_balances</span>
@@ -81,23 +81,23 @@ export const CelinaInspector: React.FC<CelinaInspectorProps> = ({
 
         <button
           onClick={handleClear}
-          className="text-neutral-500 hover:text-neutral-300 transition-colors flex items-center gap-1 text-[11px]"
+          className="text-neutral-500 hover:text-neutral-300 transition-colors flex items-center gap-1 text-[11px] px-3 py-1 rounded-full border border-white/[0.06]"
         >
           <Trash2 className="w-3.5 h-3.5" />
           <span>Clear Logs</span>
         </button>
       </div>
 
-      {/* Split Viewer: Request List & Payload Viewer */}
+      {/* Split Viewer */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 font-mono text-xs">
         {/* Left: Log list */}
-        <div className="lg:col-span-5 rounded border border-neutral-850 bg-neutral-950 p-3 max-h-[500px] overflow-y-auto space-y-2">
+        <div className="lg:col-span-5 rounded-2xl border border-white/[0.06] bg-[#121212] p-4 max-h-[500px] overflow-y-auto space-y-2">
           <div className="text-[11px] text-neutral-500 uppercase tracking-wider mb-2">
             Tool Invocations ({logs.length})
           </div>
 
           {logs.length === 0 ? (
-            <div className="text-neutral-600 text-center py-8">
+            <div className="text-neutral-600 text-center py-10">
               No recorded API calls yet. Click a test tool above or interact with the voting booth.
             </div>
           ) : (
@@ -107,18 +107,18 @@ export const CelinaInspector: React.FC<CelinaInspectorProps> = ({
                 <button
                   key={log.id}
                   onClick={() => setSelectedLog(log)}
-                  className={`w-full text-left p-2.5 rounded border transition-colors ${
+                  className={`w-full text-left p-3 rounded-xl border transition-colors ${
                     isSelected
-                      ? 'border-neutral-500 bg-neutral-900 text-neutral-100'
-                      : 'border-neutral-900 bg-neutral-950/60 text-neutral-400 hover:border-neutral-800 hover:text-neutral-300'
+                      ? 'border-white/[0.2] bg-[#1c1c1c] text-white'
+                      : 'border-white/[0.04] bg-[#0c0c0c] text-neutral-400 hover:border-white/[0.08] hover:text-neutral-200'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1 mb-1">
-                    <span className="font-semibold text-[11px] text-neutral-200">
+                    <span className="font-semibold text-[11px] text-white">
                       {log.endpoint}
                     </span>
                     <span
-                      className={`text-[10px] px-1 rounded ${
+                      className={`text-[10px] px-1.5 py-0.5 rounded-full ${
                         log.status === 200
                           ? 'bg-emerald-950/80 text-emerald-400 border border-emerald-900/60'
                           : 'bg-rose-950/80 text-rose-400 border border-rose-900/60'
@@ -138,17 +138,17 @@ export const CelinaInspector: React.FC<CelinaInspectorProps> = ({
         </div>
 
         {/* Right: Request & Response JSON Inspector */}
-        <div className="lg:col-span-7 rounded border border-neutral-850 bg-neutral-950 p-4 space-y-4">
+        <div className="lg:col-span-7 rounded-2xl border border-white/[0.06] bg-[#121212] p-5 space-y-4">
           {selectedLog ? (
             <>
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-neutral-200">
+                    <span className="font-semibold text-white">
                       {selectedLog.method} {selectedLog.endpoint}
                     </span>
                   </div>
-                  <span className="text-[10px] text-neutral-500">
+                  <span className="text-[10px] text-neutral-500 font-mono">
                     Latency: {selectedLog.latencyMs}ms
                   </span>
                 </div>
@@ -156,26 +156,26 @@ export const CelinaInspector: React.FC<CelinaInspectorProps> = ({
 
               {/* Request Payload */}
               <div>
-                <div className="text-[11px] text-neutral-500 uppercase tracking-wider mb-1">
+                <div className="text-[11px] text-neutral-500 uppercase tracking-wider mb-1 font-mono">
                   Request Payload
                 </div>
-                <pre className="p-3 rounded border border-neutral-900 bg-neutral-900/60 text-neutral-300 overflow-x-auto text-[11px] leading-relaxed">
+                <pre className="p-3.5 rounded-xl border border-white/[0.04] bg-[#0c0c0c] text-neutral-300 overflow-x-auto text-[11px] leading-relaxed font-mono">
                   {JSON.stringify(selectedLog.requestPayload, null, 2)}
                 </pre>
               </div>
 
               {/* Response Payload */}
               <div>
-                <div className="text-[11px] text-neutral-500 uppercase tracking-wider mb-1">
+                <div className="text-[11px] text-neutral-500 uppercase tracking-wider mb-1 font-mono">
                   Response Payload
                 </div>
-                <pre className="p-3 rounded border border-neutral-900 bg-neutral-900/60 text-emerald-300 overflow-x-auto text-[11px] leading-relaxed">
+                <pre className="p-3.5 rounded-xl border border-white/[0.04] bg-[#0c0c0c] text-emerald-300 overflow-x-auto text-[11px] leading-relaxed font-mono">
                   {JSON.stringify(selectedLog.responsePayload, null, 2)}
                 </pre>
               </div>
             </>
           ) : (
-            <div className="text-neutral-600 text-center py-16">
+            <div className="text-neutral-600 text-center py-20 font-mono">
               Select an API log entry on the left to inspect request and response telemetry.
             </div>
           )}

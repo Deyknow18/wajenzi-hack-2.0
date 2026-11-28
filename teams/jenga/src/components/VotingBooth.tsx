@@ -35,17 +35,14 @@ export const VotingBooth: React.FC<VotingBoothProps> = ({
     {
       label: 'Verified Human Student (0x71C...492)',
       address: '0x71C5682F2665c1A45da5bB56E5a2eC6615b3e492',
-      type: 'verified',
     },
     {
       label: 'Verified SACCO Member (0x390...18B)',
       address: '0x390188d51a3F5630ec8b7463f82E8752c08Ce18B',
-      type: 'verified',
     },
     {
       label: 'Automated Bot / Sybil Farm (0x000...Bad)',
       address: '0x0000000000000000000000000000000000000bad',
-      type: 'bot',
     },
   ];
 
@@ -118,32 +115,32 @@ export const VotingBooth: React.FC<VotingBoothProps> = ({
     <div className="max-w-3xl mx-auto space-y-6">
       {/* Title */}
       <div>
-        <h3 className="text-base font-semibold text-neutral-100">Voting Booth & Humanity Gate</h3>
+        <h3 className="text-lg font-medium text-white">Voting Booth & Humanity Gate</h3>
         <p className="text-xs text-neutral-400 font-mono mt-0.5">
           Step 1: Authenticate GoodDollar human identity via Celina. Step 2: Cast tamper-proof ballot on Celo.
         </p>
       </div>
 
       {/* Step 1: GoodDollar Humanity Gate */}
-      <div className="p-5 rounded border border-neutral-850 bg-neutral-950">
-        <div className="flex items-center justify-between mb-3">
+      <div className="p-6 rounded-2xl border border-white/[0.06] bg-[#121212]">
+        <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <span className="w-5 h-5 rounded-full border border-neutral-700 bg-neutral-900 flex items-center justify-center text-[10px] font-mono text-neutral-300">
+            <span className="w-5 h-5 rounded-full bg-white/[0.08] flex items-center justify-center text-[10px] font-mono text-white">
               1
             </span>
-            <span className="text-xs font-mono font-medium text-neutral-200 uppercase tracking-wider">
+            <span className="text-xs font-mono font-medium text-white uppercase tracking-wider">
               Sybil Resistance (GoodDollar via Celina)
             </span>
           </div>
 
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-neutral-800 bg-neutral-900 text-neutral-400">
+          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full border border-white/[0.08] text-neutral-400">
             POST /v1/verify_gooddollar_identity
           </span>
         </div>
 
         {/* Sample profiles */}
-        <div className="mb-3">
-          <div className="text-[11px] font-mono text-neutral-400 mb-1.5">
+        <div className="mb-4">
+          <div className="text-[11px] font-mono text-neutral-500 mb-2">
             Test Profiles (Click to load):
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -154,10 +151,10 @@ export const VotingBooth: React.FC<VotingBoothProps> = ({
                   onAddressChange(p.address);
                   handleVerifyIdentity(p.address);
                 }}
-                className={`text-left p-2 rounded border text-[11px] font-mono transition-colors ${
+                className={`text-left p-3 rounded-xl border text-[11px] font-mono transition-colors ${
                   voterAddress === p.address
-                    ? 'border-neutral-500 bg-neutral-900 text-neutral-200'
-                    : 'border-neutral-850 bg-neutral-900/40 text-neutral-400 hover:border-neutral-700 hover:text-neutral-300'
+                    ? 'border-white/[0.2] bg-[#1c1c1c] text-white'
+                    : 'border-white/[0.06] bg-[#0c0c0c] text-neutral-400 hover:border-white/[0.1] hover:text-white'
                 }`}
               >
                 <div className="truncate font-semibold">{p.label}</div>
@@ -177,12 +174,12 @@ export const VotingBooth: React.FC<VotingBoothProps> = ({
               setVerification(null);
             }}
             placeholder="0x... Enter Celo wallet address"
-            className="flex-1 px-3 py-2 text-xs font-mono rounded border border-neutral-800 bg-neutral-900 text-neutral-100 placeholder-neutral-600 focus:outline-none focus:border-neutral-600"
+            className="flex-1 px-4 py-2.5 text-xs font-mono rounded-full border border-white/[0.08] bg-[#0c0c0c] text-white placeholder-neutral-600 focus:outline-none focus:border-white/[0.2]"
           />
           <button
             onClick={() => handleVerifyIdentity()}
             disabled={isVerifying || !voterAddress.trim()}
-            className="px-4 py-2 text-xs font-mono font-medium rounded border border-neutral-700 bg-neutral-800 text-neutral-100 hover:bg-neutral-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-1.5"
+            className="px-5 py-2.5 text-xs font-mono font-medium rounded-full bg-white text-black hover:bg-neutral-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center gap-1.5"
           >
             {isVerifying ? (
               <>
@@ -198,13 +195,13 @@ export const VotingBooth: React.FC<VotingBoothProps> = ({
         {/* Verification Status Banner */}
         {verification && (
           <div
-            className={`mt-3 p-3 rounded border text-xs font-mono ${
+            className={`mt-4 p-4 rounded-xl border text-xs font-mono ${
               verification.isVerifiedHuman
                 ? 'border-emerald-900/60 bg-emerald-950/20 text-emerald-300'
                 : 'border-rose-900/60 bg-rose-950/20 text-rose-300'
             }`}
           >
-            <div className="flex items-center justify-between mb-1.5">
+            <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
                 {verification.isVerifiedHuman ? (
                   <ShieldCheck className="w-4 h-4 text-emerald-400" />
@@ -217,17 +214,17 @@ export const VotingBooth: React.FC<VotingBoothProps> = ({
                     : 'Access Denied: Unverified or Sybil Cluster'}
                 </span>
               </div>
-              <span className="text-[10px] px-1.5 py-0.5 rounded border border-neutral-800 bg-neutral-900 text-neutral-400">
+              <span className="text-[10px] px-2 py-0.5 rounded-full border border-white/[0.08] text-neutral-300">
                 Score: {verification.humanityScore}/100
               </span>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] text-neutral-400 pt-1 border-t border-neutral-800/60">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] text-neutral-400 pt-2 border-t border-white/[0.04]">
               <div>
                 Face Auth: {verification.details.faceAuthCompleted ? 'Confirmed' : 'Unconfirmed'}
               </div>
               <div>
-                Sybil Risk Score: {verification.details.sybilRiskScore} / 10
+                Sybil Risk: {verification.details.sybilRiskScore} / 10
               </div>
               <div>
                 UBI Registry: {verification.details.ubiEntitled ? 'Active' : 'Inactive'}
@@ -238,26 +235,26 @@ export const VotingBooth: React.FC<VotingBoothProps> = ({
       </div>
 
       {/* Step 2: Ballot Selection */}
-      <div className="p-5 rounded border border-neutral-850 bg-neutral-950">
-        <div className="flex items-center gap-2 mb-3">
-          <span className="w-5 h-5 rounded-full border border-neutral-700 bg-neutral-900 flex items-center justify-center text-[10px] font-mono text-neutral-300">
+      <div className="p-6 rounded-2xl border border-white/[0.06] bg-[#121212]">
+        <div className="flex items-center gap-2 mb-4">
+          <span className="w-5 h-5 rounded-full bg-white/[0.08] flex items-center justify-center text-[10px] font-mono text-white">
             2
           </span>
-          <span className="text-xs font-mono font-medium text-neutral-200 uppercase tracking-wider">
+          <span className="text-xs font-mono font-medium text-white uppercase tracking-wider">
             Select Ballot Option ({election.candidates.length})
           </span>
         </div>
 
-        <div className="space-y-2 mb-4">
+        <div className="space-y-2 mb-5">
           {election.candidates.map((cand) => {
             const isSelected = cand.id === selectedCandidateId;
             return (
               <label
                 key={cand.id}
-                className={`flex items-start justify-between p-3 rounded border cursor-pointer transition-colors ${
+                className={`flex items-start justify-between p-3.5 rounded-xl border cursor-pointer transition-colors ${
                   isSelected
-                    ? 'border-neutral-400 bg-neutral-900'
-                    : 'border-neutral-850 bg-neutral-900/30 hover:border-neutral-700'
+                    ? 'border-white/[0.2] bg-[#1a1a1a]'
+                    : 'border-white/[0.06] bg-[#0c0c0c] hover:border-white/[0.1]'
                 }`}
               >
                 <div className="flex items-start gap-3">
@@ -267,10 +264,10 @@ export const VotingBooth: React.FC<VotingBoothProps> = ({
                     value={cand.id}
                     checked={isSelected}
                     onChange={() => setSelectedCandidateId(cand.id)}
-                    className="mt-1 text-neutral-100 focus:ring-0 bg-neutral-900 border-neutral-700"
+                    className="mt-1 text-white focus:ring-0 bg-neutral-900 border-white/[0.2]"
                   />
                   <div>
-                    <div className="font-semibold text-neutral-100 text-xs">{cand.name}</div>
+                    <div className="font-medium text-white text-xs">{cand.name}</div>
                     <div className="text-[11px] text-neutral-400 font-mono">{cand.role}</div>
                   </div>
                 </div>
@@ -287,7 +284,7 @@ export const VotingBooth: React.FC<VotingBoothProps> = ({
 
         {/* Error notice */}
         {errorMessage && (
-          <div className="mb-4 p-3 rounded border border-rose-900/50 bg-rose-950/20 text-xs font-mono text-rose-300">
+          <div className="mb-4 p-3 rounded-xl border border-rose-900/50 bg-rose-950/20 text-xs font-mono text-rose-300">
             {errorMessage}
           </div>
         )}
@@ -296,7 +293,7 @@ export const VotingBooth: React.FC<VotingBoothProps> = ({
         <button
           onClick={handleCastBallot}
           disabled={isCasting || !verification?.isVerifiedHuman}
-          className="w-full py-3 px-4 rounded border border-neutral-700 bg-neutral-100 text-neutral-950 hover:bg-neutral-200 font-mono text-xs font-semibold uppercase tracking-wider disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+          className="w-full py-3 px-4 rounded-full bg-white text-black hover:bg-neutral-200 font-mono text-xs font-medium uppercase tracking-wider disabled:opacity-30 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
         >
           {isCasting ? (
             <>
@@ -314,18 +311,18 @@ export const VotingBooth: React.FC<VotingBoothProps> = ({
 
       {/* Cryptographic Receipt Modal/Card */}
       {recentReceipt && (
-        <div className="p-5 rounded border border-emerald-900/60 bg-emerald-950/10 space-y-3">
+        <div className="p-6 rounded-2xl border border-emerald-900/60 bg-emerald-950/10 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-emerald-400 text-xs font-mono font-semibold uppercase tracking-wider">
               <Check className="w-4 h-4" />
               <span>Ballot Confirmed On-Chain</span>
             </div>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-emerald-900 bg-emerald-950 text-emerald-300">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full border border-emerald-900 bg-emerald-950 text-emerald-300">
               Block #{recentReceipt.blockNumber}
             </span>
           </div>
 
-          <div className="p-3 rounded border border-neutral-850 bg-neutral-900/80 font-mono text-xs space-y-2">
+          <div className="p-4 rounded-xl border border-white/[0.06] bg-[#0e0e0e] font-mono text-xs space-y-2">
             <div className="flex justify-between">
               <span className="text-neutral-500">Ballot ID:</span>
               <span className="text-neutral-200">{recentReceipt.ballotId}</span>
@@ -346,7 +343,7 @@ export const VotingBooth: React.FC<VotingBoothProps> = ({
                 </span>
                 <button
                   onClick={() => copyToClipboard(recentReceipt.txHash)}
-                  className="p-1 text-neutral-400 hover:text-neutral-200"
+                  className="p-1 text-neutral-400 hover:text-white"
                   title="Copy transaction hash"
                 >
                   {copiedHash ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}

@@ -63,11 +63,9 @@ export const App: React.FC = () => {
     }
   };
 
-  const currentElection = elections.find((e) => e.id === selectedElectionId) || elections[0];
-
   return (
-    <div className="min-h-screen bg-[#0e0f11] text-neutral-100 flex flex-col font-sans selection:bg-neutral-800">
-      {/* Floating Modern Navbar (Bencho-style) */}
+    <div className="min-h-screen bg-[#0a0a0a] text-neutral-100 flex flex-col font-sans selection:bg-neutral-800">
+      {/* Floating Modern Pill Navbar */}
       <Navbar
         onOpenSearch={() => setIsSearchOpen(true)}
         activeSection={activeSection}
@@ -91,11 +89,11 @@ export const App: React.FC = () => {
 
       {/* Celina API Key Config Banner / Slide-down Drawer */}
       {showConfigDrawer && (
-        <div className="fixed top-20 left-4 right-4 z-40 max-w-2xl mx-auto p-4 rounded-2xl border border-neutral-800 bg-[#121316]/95 backdrop-blur-md shadow-2xl font-mono text-xs animate-in slide-in-from-top-4 duration-200">
-          <div className="flex items-center justify-between pb-2 border-b border-neutral-800 mb-3">
+        <div className="fixed top-24 left-4 right-4 z-40 max-w-xl mx-auto p-5 rounded-2xl border border-white/[0.08] bg-[#141414]/95 backdrop-blur-xl shadow-2xl font-mono text-xs animate-in slide-in-from-top-4 duration-200">
+          <div className="flex items-center justify-between pb-2 border-b border-white/[0.06] mb-3">
             <div className="flex items-center gap-2">
               <Key className="w-3.5 h-3.5 text-neutral-400" />
-              <span className="font-semibold text-neutral-200">Celina MCP API Configuration</span>
+              <span className="font-semibold text-white">Celina MCP API Configuration</span>
             </div>
             <button
               onClick={() => setShowConfigDrawer(false)}
@@ -104,8 +102,8 @@ export const App: React.FC = () => {
               <X className="w-4 h-4" />
             </button>
           </div>
-          <p className="text-neutral-400 text-[11px] mb-2 leading-relaxed">
-            Enter your Bearer token from <span className="text-neutral-200">console.usecelina.xyz</span> to make live requests to <span className="text-neutral-200">https://api.usecelina.xyz</span>. When left blank, Kura runs deterministic mainnet telemetry for offline testing.
+          <p className="text-neutral-400 text-[11px] mb-3 leading-relaxed">
+            Enter your Bearer token from <span className="text-white">console.usecelina.xyz</span> to make live requests to <span className="text-white">https://api.usecelina.xyz</span>. When left blank, Kura runs deterministic mainnet telemetry for offline testing.
           </p>
           <div className="flex gap-2">
             <input
@@ -116,7 +114,7 @@ export const App: React.FC = () => {
                 celina.setApiKey(e.target.value);
               }}
               placeholder="celina_live_..."
-              className="flex-1 px-3 py-2 rounded-lg border border-neutral-800 bg-neutral-900 text-neutral-100 placeholder-neutral-600 focus:outline-none focus:border-neutral-600"
+              className="flex-1 px-3 py-2 rounded-xl border border-white/[0.08] bg-black/60 text-white placeholder-neutral-600 focus:outline-none focus:border-white/[0.2]"
             />
             {apiKey && (
               <button
@@ -124,7 +122,7 @@ export const App: React.FC = () => {
                   setApiKey('');
                   celina.setApiKey('');
                 }}
-                className="px-3 py-2 rounded-lg border border-neutral-800 text-neutral-400 hover:text-neutral-200"
+                className="px-3 py-2 rounded-xl border border-white/[0.08] text-neutral-400 hover:text-white"
               >
                 Clear
               </button>
@@ -134,15 +132,19 @@ export const App: React.FC = () => {
       )}
 
       {/* Hero Section */}
-      {currentElection && (
-        <Hero
-          election={currentElection}
-          onExploreClick={() => handleNavigateSection('studio')}
-          onHowItWorksClick={() => handleNavigateSection('how-it-works')}
-        />
-      )}
+      <Hero
+        elections={elections}
+        selectedElectionId={selectedElectionId}
+        onSelectElection={(id) => {
+          setSelectedElectionId(id);
+          handleNavigateSection('studio');
+        }}
+        onExploreClick={() => handleNavigateSection('studio')}
+        onHowItWorksClick={() => handleNavigateSection('how-it-works')}
+        onOpenSearch={() => setIsSearchOpen(true)}
+      />
 
-      {/* Step-by-Step Architecture Section */}
+      {/* Step-by-Step Architecture Section (Zero harsh dividing lines!) */}
       <HowItWorks />
 
       {/* The Bench / Interactive Studio */}
@@ -162,54 +164,62 @@ export const App: React.FC = () => {
         />
       )}
 
-      {/* Minimalist Bencho-style Footer */}
-      <footer className="border-t border-neutral-850 py-12 text-xs font-mono text-neutral-500 bg-[#0c0d0f] mt-auto">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-1 text-center md:text-left">
-            <div className="text-neutral-200 font-semibold">
-              Kura / Team Jenga
-            </div>
-            <p className="text-neutral-500 text-[11px]">
-              Built for Wajenzi Hack 2.0 (Salamander Tech Hub). Open-source under MIT License.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-6 text-neutral-400 text-xs">
+      {/* Minimalist Bencho-style Footer (Zero border-t dividing line!) */}
+      <footer className="py-20 text-xs text-neutral-500 bg-[#0a0a0a] mt-auto">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col items-center justify-center space-y-6">
+          <div className="flex flex-wrap items-center justify-center gap-6 text-neutral-400 text-xs font-normal">
+            <button
+              onClick={() => handleNavigateSection('how-it-works')}
+              className="hover:text-white transition-colors"
+            >
+              How It Works
+            </button>
+            <button
+              onClick={() => handleNavigateSection('auditor')}
+              className="hover:text-white transition-colors"
+            >
+              AI Auditor
+            </button>
+            <button
+              onClick={() => handleNavigateSection('booth')}
+              className="hover:text-white transition-colors"
+            >
+              Voting Booth
+            </button>
+            <button
+              onClick={() => handleNavigateSection('ledger')}
+              className="hover:text-white transition-colors"
+            >
+              Public Ledger
+            </button>
             <a
               href="https://usecelina.xyz"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-neutral-200 transition-colors"
+              className="hover:text-white transition-colors"
             >
-              Celina API (CNV Labs)
+              Celina API
             </a>
-            <span>/</span>
             <a
               href="https://primecloud.cloud"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-neutral-200 transition-colors"
+              className="hover:text-white transition-colors"
             >
-              PrimeCloud Hosting
+              PrimeCloud
             </a>
-            <span>/</span>
-            <a
-              href="https://celo.org"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-neutral-200 transition-colors"
-            >
-              Celo Network
-            </a>
-            <span>/</span>
             <a
               href="https://github.com/bethwel3001/wajenzi-hack-2.0"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-neutral-200 transition-colors"
+              className="hover:text-white transition-colors"
             >
-              GitHub Source
+              GitHub
             </a>
+          </div>
+
+          <div className="text-[11px] text-neutral-600 font-mono text-center">
+            kura / team jenga / wajenzi hack 2.0 / salamander tech hub / mit license
           </div>
         </div>
       </footer>

@@ -50,14 +50,14 @@ export const AuditLedger: React.FC<AuditLedgerProps> = ({
     <div className="space-y-6">
       {/* Title */}
       <div>
-        <h3 className="text-base font-semibold text-neutral-100">Live Public Audit Ledger</h3>
+        <h3 className="text-lg font-medium text-white">Live Public Audit Ledger</h3>
         <p className="text-xs text-neutral-400 font-mono mt-0.5">
           Immutable tally and cryptographic ballot receipts for "{election.title}".
         </p>
       </div>
 
       {/* Live Tally Breakdown */}
-      <div className="p-5 rounded border border-neutral-850 bg-neutral-950">
+      <div className="p-6 rounded-2xl border border-white/[0.06] bg-[#121212]">
         <div className="text-xs font-mono uppercase tracking-wider text-neutral-400 mb-4 flex items-center justify-between">
           <span className="flex items-center gap-2">
             <BarChart2 className="w-4 h-4 text-neutral-400" />
@@ -79,20 +79,20 @@ export const AuditLedger: React.FC<AuditLedgerProps> = ({
               <div key={cand.id} className="space-y-1.5 font-mono text-xs">
                 <div className="flex justify-between items-center">
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-neutral-200">{cand.name}</span>
+                    <span className="font-medium text-white">{cand.name}</span>
                     <span className="text-[10px] text-neutral-500">({cand.organization})</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <span className="text-neutral-400">{cand.votingCount.toLocaleString()} votes</span>
-                    <span className="font-semibold text-neutral-100 w-12 text-right">
+                    <span className="font-semibold text-white w-12 text-right">
                       {percentage}%
                     </span>
                   </div>
                 </div>
 
-                <div className="w-full h-2 rounded-full bg-neutral-900 overflow-hidden border border-neutral-800">
+                <div className="w-full h-2 rounded-full bg-neutral-900 overflow-hidden border border-white/[0.06]">
                   <div
-                    className="h-full bg-neutral-300 rounded-full transition-all duration-700"
+                    className="h-full bg-white rounded-full transition-all duration-700"
                     style={{ width: `${percentage}%` }}
                   />
                 </div>
@@ -103,11 +103,11 @@ export const AuditLedger: React.FC<AuditLedgerProps> = ({
       </div>
 
       {/* Verification Tool (Inclusion Proof) */}
-      <div className="p-5 rounded border border-neutral-850 bg-neutral-950 font-mono text-xs">
+      <div className="p-6 rounded-2xl border border-white/[0.06] bg-[#121212] font-mono text-xs">
         <div className="text-xs uppercase tracking-wider text-neutral-400 mb-2">
           Verify Ballot Inclusion (Zero-Knowledge Audit)
         </div>
-        <p className="text-neutral-400 text-[11px] mb-3">
+        <p className="text-neutral-500 text-[11px] mb-3">
           Enter your Voter Hash or Transaction Hash to mathematically confirm your ballot is counted in the Celo state.
         </p>
 
@@ -121,11 +121,11 @@ export const AuditLedger: React.FC<AuditLedgerProps> = ({
             }}
             onKeyDown={(e) => e.key === 'Enter' && handleVerifyInclusion()}
             placeholder="Paste voter hash or 0x tx hash..."
-            className="flex-1 px-3 py-2 text-xs font-mono rounded border border-neutral-800 bg-neutral-900 text-neutral-100 placeholder-neutral-600 focus:outline-none focus:border-neutral-600"
+            className="flex-1 px-4 py-2.5 text-xs font-mono rounded-full border border-white/[0.08] bg-[#0c0c0c] text-white placeholder-neutral-600 focus:outline-none focus:border-white/[0.2]"
           />
           <button
             onClick={handleVerifyInclusion}
-            className="px-4 py-2 rounded border border-neutral-700 bg-neutral-800 text-neutral-100 hover:bg-neutral-700 transition-colors"
+            className="px-5 py-2.5 rounded-full bg-white text-black hover:bg-neutral-200 transition-colors font-medium"
           >
             Verify
           </button>
@@ -133,7 +133,7 @@ export const AuditLedger: React.FC<AuditLedgerProps> = ({
 
         {verificationResult && (
           <div
-            className={`mt-3 p-3 rounded border text-[11px] ${
+            className={`mt-4 p-4 rounded-xl border text-[11px] ${
               verificationResult.found
                 ? 'border-emerald-900/60 bg-emerald-950/20 text-emerald-300'
                 : 'border-rose-900/60 bg-rose-950/20 text-rose-300'
@@ -157,19 +157,19 @@ export const AuditLedger: React.FC<AuditLedgerProps> = ({
       </div>
 
       {/* Receipts Table */}
-      <div className="p-5 rounded border border-neutral-850 bg-neutral-950 space-y-3 font-mono text-xs">
+      <div className="p-6 rounded-2xl border border-white/[0.06] bg-[#121212] space-y-4 font-mono text-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="text-xs uppercase tracking-wider text-neutral-400">
             Recorded Ballot Receipts ({filteredReceipts.length})
           </div>
           <div className="relative w-full sm:w-64">
-            <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-neutral-500" />
+            <Search className="w-3.5 h-3.5 absolute left-3 top-3 text-neutral-500" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Filter by hash or candidate..."
-              className="w-full pl-8 pr-3 py-1.5 rounded border border-neutral-800 bg-neutral-900 text-neutral-200 text-xs placeholder-neutral-600 focus:outline-none focus:border-neutral-700"
+              className="w-full pl-9 pr-3 py-2 rounded-full border border-white/[0.08] bg-[#0c0c0c] text-white text-xs placeholder-neutral-600 focus:outline-none focus:border-white/[0.2]"
             />
           </div>
         </div>
@@ -177,7 +177,7 @@ export const AuditLedger: React.FC<AuditLedgerProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-neutral-800 text-neutral-400 text-[11px]">
+              <tr className="border-b border-white/[0.06] text-neutral-500 text-[11px]">
                 <th className="py-2.5 pr-4">Ballot ID</th>
                 <th className="py-2.5 px-4">Candidate Choice</th>
                 <th className="py-2.5 px-4">Voter Hash</th>
@@ -188,9 +188,9 @@ export const AuditLedger: React.FC<AuditLedgerProps> = ({
             </thead>
             <tbody>
               {filteredReceipts.slice(0, 15).map((r) => (
-                <tr key={r.ballotId} className="border-b border-neutral-900 hover:bg-neutral-900/40">
+                <tr key={r.ballotId} className="border-b border-white/[0.03] hover:bg-white/[0.02]">
                   <td className="py-2.5 pr-4 text-neutral-300 font-medium">{r.ballotId}</td>
-                  <td className="py-2.5 px-4 text-neutral-200">{r.candidateName}</td>
+                  <td className="py-2.5 px-4 text-white">{r.candidateName}</td>
                   <td className="py-2.5 px-4 text-neutral-400">{r.voterHash}</td>
                   <td className="py-2.5 px-4 text-neutral-400">#{r.blockNumber}</td>
                   <td className="py-2.5 px-4 text-neutral-400">
@@ -198,7 +198,7 @@ export const AuditLedger: React.FC<AuditLedgerProps> = ({
                       <span>{r.txHash.slice(0, 10)}...</span>
                       <button
                         onClick={() => copyText(r.txHash, r.ballotId)}
-                        className="text-neutral-500 hover:text-neutral-300"
+                        className="text-neutral-500 hover:text-white"
                         title="Copy Tx Hash"
                       >
                         {copiedId === r.ballotId ? (

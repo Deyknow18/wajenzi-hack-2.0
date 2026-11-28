@@ -44,25 +44,20 @@ export const InteractiveStudio: React.FC<InteractiveStudioProps> = ({
   };
 
   return (
-    <section id="studio" className="py-16 px-4 sm:px-6 max-w-6xl mx-auto space-y-8">
+    <section id="studio" className="py-20 px-4 sm:px-6 max-w-5xl mx-auto space-y-10">
       {/* Studio Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-neutral-850">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-neutral-800 bg-neutral-900/60 font-mono text-[11px] text-neutral-400 mb-2">
-            <span>The Bench</span>
-            <span className="text-neutral-600">/</span>
-            <span>Live Interactive Voting Suite</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-100">
-            Interactive Voting Studio
+          <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-white mb-2">
+            Voting Studio
           </h2>
-          <p className="text-xs sm:text-sm text-neutral-400 font-mono mt-1">
-            Audit manifestos, verify human identity via Celina, and cast verifiable ballots on Celo.
+          <p className="text-xs sm:text-sm text-neutral-400 font-normal">
+            Interact with live candidate platforms, verify identity, and cast ballots.
           </p>
         </div>
 
         {/* Election Selector Pills */}
-        <div className="flex flex-wrap gap-2 font-mono text-xs">
+        <div className="flex flex-wrap gap-1.5 text-xs">
           {elections.map((el) => {
             const isSelected = el.id === selectedElectionId;
             return (
@@ -71,8 +66,8 @@ export const InteractiveStudio: React.FC<InteractiveStudioProps> = ({
                 onClick={() => onSelectElection(el.id)}
                 className={`px-3 py-1.5 rounded-full border transition-all ${
                   isSelected
-                    ? 'border-neutral-400 bg-neutral-100 text-neutral-950 font-semibold'
-                    : 'border-neutral-800 bg-neutral-900/80 text-neutral-400 hover:border-neutral-700 hover:text-neutral-200'
+                    ? 'border-white/[0.2] bg-white text-black font-medium'
+                    : 'border-white/[0.06] bg-[#141414] text-neutral-400 hover:text-white hover:border-white/[0.12]'
                 }`}
               >
                 <span>{el.title.split(' ')[0]} {el.category}</span>
@@ -82,15 +77,15 @@ export const InteractiveStudio: React.FC<InteractiveStudioProps> = ({
         </div>
       </div>
 
-      {/* Main Studio Tabs */}
-      <div className="flex items-center justify-between border-b border-neutral-800 pb-3 font-mono text-xs">
-        <div className="flex flex-wrap items-center gap-1.5">
+      {/* Floating Studio Nav Bar (Zero harsh divider lines!) */}
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1 p-1 rounded-full border border-white/[0.06] bg-[#121212] text-xs">
           <button
             onClick={() => setActiveTab('auditor')}
             className={`px-3.5 py-1.5 rounded-full transition-colors flex items-center gap-1.5 ${
               activeTab === 'auditor'
-                ? 'bg-neutral-800 text-neutral-100 font-semibold border border-neutral-700'
-                : 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-900'
+                ? 'bg-white text-black font-medium shadow-sm'
+                : 'text-neutral-400 hover:text-white'
             }`}
           >
             <Bot className="w-3.5 h-3.5" />
@@ -101,8 +96,8 @@ export const InteractiveStudio: React.FC<InteractiveStudioProps> = ({
             onClick={() => setActiveTab('vote')}
             className={`px-3.5 py-1.5 rounded-full transition-colors flex items-center gap-1.5 ${
               activeTab === 'vote'
-                ? 'bg-neutral-800 text-neutral-100 font-semibold border border-neutral-700'
-                : 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-900'
+                ? 'bg-white text-black font-medium shadow-sm'
+                : 'text-neutral-400 hover:text-white'
             }`}
           >
             <Vote className="w-3.5 h-3.5" />
@@ -113,8 +108,8 @@ export const InteractiveStudio: React.FC<InteractiveStudioProps> = ({
             onClick={() => setActiveTab('ledger')}
             className={`px-3.5 py-1.5 rounded-full transition-colors flex items-center gap-1.5 ${
               activeTab === 'ledger'
-                ? 'bg-neutral-800 text-neutral-100 font-semibold border border-neutral-700'
-                : 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-900'
+                ? 'bg-white text-black font-medium shadow-sm'
+                : 'text-neutral-400 hover:text-white'
             }`}
           >
             <FileSpreadsheet className="w-3.5 h-3.5" />
@@ -125,18 +120,18 @@ export const InteractiveStudio: React.FC<InteractiveStudioProps> = ({
             onClick={() => setActiveTab('inspector')}
             className={`px-3.5 py-1.5 rounded-full transition-colors flex items-center gap-1.5 ${
               activeTab === 'inspector'
-                ? 'bg-neutral-800 text-neutral-100 font-semibold border border-neutral-700'
-                : 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-900'
+                ? 'bg-white text-black font-medium shadow-sm'
+                : 'text-neutral-400 hover:text-white'
             }`}
           >
             <Terminal className="w-3.5 h-3.5" />
-            <span>Celina API Telemetry ({celinaLogs.length})</span>
+            <span>Celina Telemetry ({celinaLogs.length})</span>
           </button>
         </div>
 
         <button
           onClick={onResetData}
-          className="text-neutral-500 hover:text-neutral-300 transition-colors flex items-center gap-1 text-[11px] px-2 py-1 rounded border border-transparent hover:border-neutral-800"
+          className="text-neutral-500 hover:text-neutral-300 transition-colors flex items-center gap-1 text-[11px] px-3 py-1.5 rounded-full border border-white/[0.06] hover:bg-white/[0.04]"
           title="Reset election counts to initial figures"
         >
           <RotateCcw className="w-3 h-3" />

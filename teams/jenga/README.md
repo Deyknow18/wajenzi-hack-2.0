@@ -1,50 +1,58 @@
-# Kura — AI-Audited, Sybil-Proof On-Chain Voting System
+# Kura - AI-Audited, Sybil-Proof On-Chain Voting System
 
 > **Build Open. Build Africa.**  
 > Built by **Team Jenga** for **Wajenzi Hack 2.0** (Salamander Tech Hub).
 
 ---
 
-## 👥 Team Information
+## Team Information
 
-* **Team Name:** `Jenga`
-* **Product Name:** `Kura` *(Swahili for "vote" or "ballot")*
+* **Team Name:** Jenga
+* **Product Name:** Kura (Swahili for "vote" or "ballot")
 * **Track:** AI & Web3 (Powered by Celina) & Cloud (Powered by PrimeCloud)
 * **Team Members:**
   * Bethwel ([@bethwel3001](https://github.com/bethwel3001))
-  * *(Open for team members / contributors)*
 
 ---
 
-## 💡 What We Built
+## What We Built
 
-**Kura** is a decentralized, AI-augmented voting and governance platform designed to eliminate election fraud, voter apathy, and misinformation across Africa and emerging markets.
+Kura is a decentralized, AI-augmented voting and collective decision-making platform designed to eliminate election fraud, voter apathy, and misinformation across Africa and emerging markets.
 
 ### The Problem
 
-Elections and collective decisions—whether in **university student unions**, **cooperatives & SACCOs**, **grassroots community projects**, or **civic referendums**—suffer from two fundamental flaws:
+Elections and collective decisions—whether in university student unions, agricultural cooperatives (SACCOs), grassroots communities, or DAO public goods funding—suffer from two structural vulnerabilities:
 
-1. **Voter Fraud & Centralized Tampering:** Duplicate voter registration, ghost voters, ballot stuffing, and opaque central tally databases destroy trust in outcomes.
-2. **Voter Apathy & Misinformation:** Candidates publish dense 40-page manifestos or complex legal resolutions that regular voters rarely have the time or technical background to analyze. Decisions are often made based on hollow slogans rather than informed policy comparison.
+1. **Voter Fraud and Centralized Manipulation:** Duplicate voter registration, ghost voters, bot clusters, and opaque central tally databases erode trust in democratic outcomes.
+2. **Voter Apathy and Misinformation:** Candidates publish dense 40-page manifestos or complex legal resolutions that regular voters rarely have the time to audit. Decisions are often made based on slogans rather than objective policy scrutiny.
 
 ### The Solution
 
-Kura merges **AI agent intelligence** with the **Celo blockchain** and **Celina API** into a transparent, accessible 4-stage voting pipeline:
+Kura connects AI agent intelligence with the Celo blockchain and Celina API into a transparent, accessible 4-stage voting pipeline:
 
-1. **AI Manifesto Auditor:** An impartial AI agent digests all candidate manifestos and referendum resolutions. Voters can ask natural-language questions (e.g., *"Compare Candidate A and Candidate B on campus internet and bursaries"*) and receive objective, citation-backed analyses and fact-checks.
-2. **Sybil-Resistant Voter Verification via Celina:** Prior to casting a ballot, the voter's address is verified against GoodDollar's Proof-of-Humanity protocol via the Celina API. Only authenticated, unique living humans can vote—preventing bot farms and duplicate ballots (**1 Verified Human = 1 Vote**).
-3. **Cryptographically Verifiable Ballots on Celo:** Votes are cast onto the Celo mainnet with sub-cent gas fees (~$0.001), generating an immutable cryptographic receipt for every voter.
-4. **Live Public Audit Ledger:** An unalterable real-time tally open to any observer, media, or auditor. No midnight server blackouts or disputed spreadsheet edits.
+1. **AI Manifesto Auditor:** An impartial AI policy agent digests candidate manifestos and referendum resolutions. Voters can ask natural-language questions (e.g., *"Compare candidates on student bursaries"* or *"Which candidate poses the highest budget deficit risk?"*) and receive objective, citation-backed analyses.
+2. **Sybil-Resistant Voter Verification via Celina:** Before casting a ballot, the voter's Celo address is authenticated against GoodDollar's Proof-of-Humanity registry via the Celina API (`POST /v1/verify_gooddollar_identity`). Only authenticated, unique living humans can vote, preventing bot farms and duplicate ballots (**1 Verified Human = 1 Vote**).
+3. **Cryptographically Verifiable Ballots on Celo:** Votes are recorded directly into the Celo state with sub-cent gas fees (~$0.001), generating an immutable cryptographic receipt for every voter.
+4. **Live Public Audit Ledger:** An unalterable real-time tally open to any observer, media, or auditor. No midnight server blackouts or disputed spreadsheet modifications.
 
 ---
 
-## 🔄 Architecture & Flow
+## Design Philosophy
+
+Inspired by minimalist component design systems (such as bencho.dev), Kura prioritizes:
+* **High Information Density:** Clean typography (Inter and JetBrains Mono), neutral borders, and monochromatic dark surfaces.
+* **Radical Simplicity:** Zero decorative fluff, zero emojis, and zero unnecessary visual distraction.
+* **Tactile Verification:** Instant telemetry, copyable cryptographic transaction hashes, and live on-chain inclusion proofs.
+
+---
+
+## Architecture and Protocol Flow
 
 ```mermaid
 flowchart TD
     subgraph Candidates ["1. Election Setup"]
-        C1["Candidate Manifestos & Pledges"]
-        C2["Referendum Clauses & Resolutions"]
+        C1["Candidate Manifestos and Pledges"]
+        C2["Referendum Clauses and Resolutions"]
     end
 
     subgraph AI ["2. AI Election Auditor"]
@@ -52,7 +60,7 @@ flowchart TD
         C1 --> Agent
         C2 --> Agent
         VoterQ["Voter: 'Compare candidates on student bursaries'"] --> Agent
-        Agent --> Analysis["Objective Fact-Check & Trade-off Analysis"]
+        Agent --> Analysis["Objective Fact-Check and Trade-off Analysis"]
     end
 
     subgraph Verification ["3. Celina Humanity Gate"]
@@ -60,7 +68,7 @@ flowchart TD
         Celina["Celina API: verify_gooddollar_identity"]
         Wallet --> Celina
         Celina -->|Verified Human| Eligible["Ballot Granted (1 Human = 1 Vote)"]
-        Celina -->|Bot / Duplicate| Blocked["Access Denied (Sybil Detected)"]
+        Celina -->|Bot or Duplicate| Blocked["Access Denied (Sybil Detected)"]
     end
 
     subgraph Blockchain ["4. Celo On-Chain Execution"]
@@ -73,81 +81,86 @@ flowchart TD
 
 ---
 
-## 🛠️ How Partner Technologies Are Used
+## Partner Technology Integrations
 
-### 1. Celina API (`https://api.usecelina.xyz`) — AI & Web3
-Kura integrates with the **Celina Tool Catalog & MCP API** to anchor AI decisions and voter rights to on-chain state:
-* **`POST /v1/verify_gooddollar_identity`**: Gating mechanism for Sybil resistance. Verifies that the voter is a live, whitelisted human via GoodDollar’s decentralized identity registry on Celo.
+### 1. Celina API (https://api.usecelina.xyz) - AI & Web3
+Kura integrates with the Celina Tool Catalog and MCP API to ground agent decisions and voter rights in on-chain state:
+* **`POST /v1/verify_gooddollar_identity`**: Gating mechanism for Sybil resistance. Verifies that the voter is a live, whitelisted human via GoodDollar decentralized identity on Celo.
 * **`POST /v1/get_network_status`**: Audits Celo block height, gas parameters, and network latency prior to submitting ballots.
 * **`POST /v1/get_token_balances`**: Checks wallet staking eligibility, community token balances, or governance token holdings where token-weighted voting is configured.
+* **Celina Tool Inspector:** A built-in telemetry panel allowing judges and developers to inspect live JSON request/response payloads, latency, and tool statuses in real time.
 
-### 2. PrimeCloud — Cloud Deployment
-* Kura is fully containerized via a production-grade `Dockerfile`.
-* Deployed directly to **[PrimeCloud](https://primecloud.cloud/)** for scalable, high-availability public access.
+### 2. PrimeCloud - Cloud Container Deployment
+* Kura is fully containerized via a production-grade multi-stage `Dockerfile` (`node:22-alpine` builder + `nginx:alpine` runtime).
+* Deployed directly to [PrimeCloud](https://primecloud.cloud/) for scalable, high-availability public access.
 
 ---
 
-## 🚀 Key Features
+## Key Features
 
-* **Interactive AI Debate & Policy Checker:** Chat in plain English or Swahili with the AI to understand candidate stances, budget feasibility, and historical promises.
-* **1-Human-1-Vote Guarantee:** Zero bot manipulation thanks to Celina's GoodDollar identity verification.
-* **Mobile-First & Ultra-Low Cost:** Optimized for smartphone browsers and low-bandwidth networks, utilizing Celo's near-zero transaction fees.
+* **Interactive AI Policy Checker:** Chat in plain English to interrogate candidate stances, budget feasibility, and historical pledges.
+* **Ethos Calibration:** Select voter personas (*Pragmatic Builder*, *Fiscal Guardian*, *Welfare & Equity*) to calculate personalized manifesto alignment scores.
+* **Side-by-Side Policy Matrix:** Compare candidate pledges across all categories in an organized tabular matrix.
+* **1-Human-1-Vote Guarantee:** Zero bot manipulation via Celina's GoodDollar identity verification.
 * **Live Tamper-Proof Tally:** Instant updates as ballots are signed on-chain.
-* **Cryptographic Voter Receipt:** Every voter receives a verifiable transaction hash to prove their vote was recorded without exposing their secret choice.
+* **Zero-Knowledge Inclusion Proof:** Voters can search their anonymized voter hash or transaction hash to verify their ballot was counted without exposing their secret vote.
 
 ---
 
-## 🔗 Live Demo & Links
+## Live Demo and Links
 
 * **Live Demo:** `https://kura.primecloud.cloud` *(Deployed link)*
-* **Demo Video / Walkthrough:** *(Coming soon)*
 * **GitHub Repository:** [wajenzi-hack-2.0 / teams/jenga](https://github.com/bethwel3001/wajenzi-hack-2.0/tree/main/teams/jenga)
 
 ---
 
-## 💻 How to Run Locally
+## How to Run Locally
 
 ### Prerequisites
 * **Node.js** (v18 or higher)
+* **pnpm** (`npm install -g pnpm` or `corepack enable`)
 * **Docker** (optional, for containerized run)
-* **Celina API Key** (obtainable from [console.usecelina.xyz](https://console.usecelina.xyz))
+* **Celina API Key** (optional, obtainable from [console.usecelina.xyz](https://console.usecelina.xyz))
 
-### 1. Clone & Navigate
+### 1. Clone and Navigate
 ```bash
 git clone https://github.com/bethwel3001/wajenzi-hack-2.0.git
 cd wajenzi-hack-2.0/teams/jenga
 ```
 
-### 2. Environment Configuration
-Create a `.env.local` file inside `teams/jenga/`:
-```env
-CELINA_API_KEY=celina_your_api_key_here
-NEXT_PUBLIC_CELO_RPC_URL=https://forno.celo.org
+### 2. Install Dependencies
+```bash
+pnpm install
 ```
 
-### 3. Install & Run
+### 3. Run Development Server
 ```bash
-npm install
-npm run dev
+pnpm dev
 ```
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### 4. Run with Docker
+### 4. Build for Production
 ```bash
-docker build -t kura-app .
-docker run -p 3000:3000 --env-file .env.local kura-app
+pnpm build
 ```
 
+### 5. Run with Docker (PrimeCloud Simulation)
+```bash
+docker build -t kura-app .
+docker run -p 8080:80 kura-app
+```
+Open [http://localhost:8080](http://localhost:8080) to test the container build.
+
 ---
 
-## 🗺️ Roadmap & Future Scope
+## Roadmap
 
-1. **Zero-Knowledge Secret Ballots:** Incorporate MACI / ZK-Snarks to keep individual ballot choices 100% private while proving the aggregate tally mathematically.
-2. **Voice & USSD Voting Agent:** Integrate voice transcription in Swahili/local languages to allow feature-phone users in rural areas to query manifestos and vote via SMS/USSD.
-3. **Multi-Community Templates:** Pre-configured voting presets for university student guilds, SACCO annual general meetings, and DAO treasury grants.
+1. **Zero-Knowledge Secret Ballots:** Incorporate MACI and ZK-Snarks to keep individual ballot choices private while proving the aggregate tally mathematically.
+2. **Voice and USSD Voting Agent:** Integrate localized speech-to-text (Swahili, Hausa, Yoruba) for feature-phone voters in rural areas.
+3. **Cross-Community Templates:** Pre-configured voting presets for university student guilds, SACCO annual general meetings, and DAO treasury grants.
 
 ---
 
-## 📄 License
+## License
 This project is open-source under the [MIT License](../../LICENSE).  
-Copyright © 2026 Team Jenga / Salamander Tech Hub.
+Copyright (c) 2026 Team Jenga / Salamander Tech Hub.

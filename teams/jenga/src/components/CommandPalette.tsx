@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Search, X, Bot, ShieldCheck, Vote, FileSpreadsheet, ArrowRight, CornerDownLeft } from 'lucide-react';
+import { Search, X, Bot, ShieldCheck, Vote, FileSpreadsheet, ArrowRight, CornerDownLeft, Sparkles, Cpu } from 'lucide-react';
 import { Election } from '../types';
 
 interface CommandPaletteProps {
@@ -39,6 +39,28 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   if (!isOpen) return null;
 
   const quickActions = [
+    {
+      id: 'action-pitch',
+      title: 'Pitch deck',
+      subtitle: '10-slide presentation',
+      hash: '#pitch',
+      icon: <Sparkles className="w-4 h-4 text-neutral-400" />,
+      action: () => {
+        window.location.pathname = '/pitch';
+        onClose();
+      },
+    },
+    {
+      id: 'action-tech',
+      title: 'Tech architecture',
+      subtitle: 'Celo & Celina under the hood',
+      hash: '#how-it-works',
+      icon: <Cpu className="w-4 h-4 text-neutral-400" />,
+      action: () => {
+        window.location.pathname = '/how-it-works';
+        onClose();
+      },
+    },
     {
       id: 'action-how',
       title: 'How it works',

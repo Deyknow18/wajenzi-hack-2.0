@@ -69,6 +69,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, activeHash }) => {
             >
               Results
             </a>
+            <a
+              href="/pitch"
+              className="px-3 py-1.5 rounded-full hover:text-white hover:bg-white/[0.04] transition-colors"
+            >
+              Pitch
+            </a>
           </nav>
         </div>
 

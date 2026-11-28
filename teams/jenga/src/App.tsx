@@ -6,6 +6,8 @@ import { HowItWorks } from './components/HowItWorks';
 import { ManifestoAuditor } from './components/ManifestoAuditor';
 import { VotingBooth } from './components/VotingBooth';
 import { AuditLedger } from './components/AuditLedger';
+import { HowItWorksPage } from './pages/HowItWorksPage';
+import { PitchDeckPage } from './pages/PitchDeckPage';
 import { celina } from './services/celina';
 import { votingEngine } from './services/votingEngine';
 import { Election, BallotReceipt } from './types';
@@ -14,6 +16,7 @@ export const App: React.FC = () => {
   const [elections, setElections] = useState<Election[]>([]);
   const [selectedElectionId, setSelectedElectionId] = useState<string>('uon-guild-2026');
   const [activeHash, setActiveHash] = useState<string>('#overview');
+  const [pathname, setPathname] = useState<string>(window.location.pathname);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [voterAddress, setVoterAddress] = useState<string>('0x71C5682F2665c1A45da5bB56E5a2eC6615b3e492');
   const [receipts, setReceipts] = useState<BallotReceipt[]>([]);
@@ -22,22 +25,25 @@ export const App: React.FC = () => {
   useEffect(() => {
     refreshAllData();
 
-    // Listen to hash routing
-    const onHashChange = () => {
+    const onLocationChange = () => {
+      setPathname(window.location.pathname);
       const hash = window.location.hash || '#overview';
       setActiveHash(hash);
-      const target = document.querySelector(hash);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
+      if (window.location.pathname === '/' || window.location.pathname === '') {
+        const target = document.querySelector(hash);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
       }
     };
 
-    window.addEventListener('hashchange', onHashChange);
-    if (window.location.hash) {
-      onHashChange();
-    }
+    window.addEventListener('hashchange', onLocationChange);
+    window.addEventListener('popstate', onLocationChange);
 
-    return () => window.removeEventListener('hashchange', onHashChange);
+    return () => {
+      window.removeEventListener('hashchange', onLocationChange);
+      window.removeEventListener('popstate', onLocationChange);
+    };
   }, []);
 
   const refreshAllData = async () => {
@@ -46,7 +52,7 @@ export const App: React.FC = () => {
     try {
       await celina.getNetworkStatus();
     } catch {
-      // Background telemetry sync
+      // Telemetry sync
     }
   };
 
@@ -59,6 +65,16 @@ export const App: React.FC = () => {
     setPreselectedCandidateId(candidateId);
     window.location.hash = '#vote';
   };
+
+  // Dedicated Route: /how-it-works or #how-it-works
+  if (pathname === '/how-it-works' || activeHash === '#how-it-works') {
+    return <HowItWorksPage />;
+  }
+
+  // Dedicated Route: /pitch or #pitch
+  if (pathname === '/pitch' || activeHash === '#pitch') {
+    return <PitchDeckPage />;
+  }
 
   const currentElection =
     elections.find((e) => e.id === selectedElectionId) || elections[0];
@@ -133,8 +149,11 @@ export const App: React.FC = () => {
             <a href="#overview" className="hover:text-white transition-colors">
               Overview
             </a>
-            <a href="#how" className="hover:text-white transition-colors">
-              How it works
+            <a href="/how-it-works" className="hover:text-white transition-colors">
+              Tech architecture
+            </a>
+            <a href="/pitch" className="hover:text-white transition-colors">
+              Pitch deck
             </a>
             <a href="#auditor" className="hover:text-white transition-colors">
               Auditor
@@ -147,7 +166,7 @@ export const App: React.FC = () => {
             </a>
           </div>
 
-          <div className="text-[11px] text-neutral-600">
+          <div className="text-[11px] text-neutral-600 font-mono">
             (c) 2026 Kura. All rights reserved.
           </div>
         </div>

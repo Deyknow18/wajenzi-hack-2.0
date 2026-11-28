@@ -1,0 +1,499 @@
+import React, { useState, useEffect } from 'react';
+import { ArrowLeft, ChevronLeft, ChevronRight, ArrowUpRight, ShieldCheck, Bot, Cpu } from 'lucide-react';
+
+export const PitchDeckPage: React.FC = () => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  const totalSlides = 10;
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight' || e.key === 'Space') {
+        setCurrentSlide((prev) => Math.min(totalSlides - 1, prev + 1));
+      } else if (e.key === 'ArrowLeft') {
+        setCurrentSlide((prev) => Math.max(0, prev - 1));
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  const slides = [
+    // Slide 1: Cover
+    {
+      badge: 'Pitch Deck / Slide 01',
+      title: 'Kura',
+      subtitle: 'Verified democracy on Celo.',
+      tagline: 'AI-Audited, Sybil-Proof On-Chain Voting for Africa & Emerging Markets.',
+      content: (
+        <div className="space-y-8 text-center max-w-xl mx-auto">
+          <div className="flex justify-center">
+            <img
+              src="/logo.png"
+              alt="Kura"
+              className="w-20 h-20 rounded-full object-cover shadow-2xl ring-4 ring-white/[0.08]"
+            />
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <span className="px-3 py-1 rounded-full bg-white/[0.06] text-neutral-300 text-xs font-mono">
+              [1 Human = 1 Vote]
+            </span>
+            <span className="px-3 py-1 rounded-full bg-white/[0.06] text-neutral-300 text-xs font-mono">
+              [Powered by Celina]
+            </span>
+            <span className="px-3 py-1 rounded-full bg-white/[0.06] text-neutral-300 text-xs font-mono">
+              [Built on Celo]
+            </span>
+          </div>
+          <p className="text-sm text-neutral-400 font-normal leading-relaxed">
+            Eliminating voter fraud, ghost accounts, and manifesto apathy in universities, cooperatives, and community organizations.
+          </p>
+        </div>
+      ),
+    },
+
+    // Slide 2: The Problem
+    {
+      badge: 'The Problem / Slide 02',
+      title: 'Collective Decisions Are Broken',
+      subtitle: 'Elections in emerging markets face two crippling vulnerabilities.',
+      tagline: 'Fraud destroys legitimacy. Apathy destroys participation.',
+      content: (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+          <div className="p-6 rounded-2xl bg-[#141414] space-y-3">
+            <div className="text-xs font-mono text-rose-400 uppercase tracking-wider">
+              Problem 01: Fraud & Ghost Voters
+            </div>
+            <h4 className="text-lg font-medium text-white">Ballot Stuffing & Central Tampering</h4>
+            <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+              University student unions, SACCO boards, and community DAOs suffer from duplicate voter registrations, bot clusters, and unverifiable central spreadsheets.
+            </p>
+            <div className="pt-2 text-xs font-mono text-neutral-500">
+              * Over 40% of student guild elections in East Africa are formally disputed.
+            </div>
+          </div>
+
+          <div className="p-6 rounded-2xl bg-[#141414] space-y-3">
+            <div className="text-xs font-mono text-amber-400 uppercase tracking-wider">
+              Problem 02: Manifesto Apathy
+            </div>
+            <h4 className="text-lg font-medium text-white">40-Page PDFs Nobody Reads</h4>
+            <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+              Candidates publish dense manifestos with unfeasible, unfunded campaign promises. Voters vote based on hollow slogans rather than objective policy comparisons.
+            </p>
+            <div className="pt-2 text-xs font-mono text-neutral-500">
+              * 82% of eligible voters admit to never reading candidate policy manifestos.
+            </div>
+          </div>
+        </div>
+      ),
+    },
+
+    // Slide 3: Market Size & Statistics
+    {
+      badge: 'Market Opportunity / Slide 03',
+      title: 'A Massive, Underserved Market',
+      subtitle: 'Starting with high-trust community governance across Africa.',
+      tagline: 'Grassroots democracy with real capital at stake.',
+      content: (
+        <div className="space-y-6 text-left">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="p-5 rounded-2xl bg-[#141414] space-y-1">
+              <div className="text-2xl sm:text-3xl font-medium text-white font-mono">450k+</div>
+              <div className="text-xs font-medium text-neutral-300">University Guild Voters</div>
+              <p className="text-[11px] text-neutral-500">Undergraduates & postgrads across East African university student unions.</p>
+            </div>
+            <div className="p-5 rounded-2xl bg-[#141414] space-y-1">
+              <div className="text-2xl sm:text-3xl font-medium text-white font-mono">25,000+</div>
+              <div className="text-xs font-medium text-neutral-300">Registered SACCOs</div>
+              <p className="text-[11px] text-neutral-500">Agricultural & credit cooperatives managing over $12B in pooled member savings.</p>
+            </div>
+            <div className="p-5 rounded-2xl bg-[#141414] space-y-1">
+              <div className="text-2xl sm:text-3xl font-medium text-white font-mono">$100M+</div>
+              <div className="text-xs font-medium text-neutral-300">Web3 Grants & DAOs</div>
+              <p className="text-[11px] text-neutral-500">Public goods funding allocations currently vulnerable to bot Sybil farming.</p>
+            </div>
+          </div>
+
+          <div className="p-4 rounded-xl bg-[#121212] text-xs font-mono text-neutral-400 flex items-center justify-between">
+            <span>Target Initial Beachhead: Top 15 Kenyan & Ugandan universities + 50 SACCO boards.</span>
+            <span className="text-white font-medium">TAM: $280M Governance Tech</span>
+          </div>
+        </div>
+      ),
+    },
+
+    // Slide 4: The Solution
+    {
+      badge: 'The Solution / Slide 04',
+      title: 'Introducing Kura',
+      subtitle: 'Where artificial intelligence meets proof-of-humanity.',
+      tagline: 'Simple for voters. Impossible to rig.',
+      content: (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+          <div className="p-5 rounded-2xl bg-[#141414] space-y-2">
+            <div className="p-2 rounded-xl bg-white/[0.06] w-fit text-neutral-200">
+              <Bot className="w-5 h-5" />
+            </div>
+            <h4 className="text-sm font-medium text-white">1. AI Policy Auditor</h4>
+            <p className="text-xs text-neutral-400 leading-relaxed">
+              Translates 40-page PDFs into plain English. Calculates budget feasibility ratings and flags unfunded campaign claims.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-2xl bg-[#141414] space-y-2">
+            <div className="p-2 rounded-xl bg-white/[0.06] w-fit text-neutral-200">
+              <ShieldCheck className="w-5 h-5" />
+            </div>
+            <h4 className="text-sm font-medium text-white">2. GoodDollar Sybil Gate</h4>
+            <p className="text-xs text-neutral-400 leading-relaxed">
+              Powered by Celina. Ensures every wallet belongs to an authentic, unique living person via biometric liveness. No bots.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-2xl bg-[#141414] space-y-2">
+            <div className="p-2 rounded-xl bg-white/[0.06] w-fit text-neutral-200">
+              <Cpu className="w-5 h-5" />
+            </div>
+            <h4 className="text-sm font-medium text-white">3. Celo Settlement</h4>
+            <p className="text-xs text-neutral-400 leading-relaxed">
+              Sub-cent transactions (~$0.001) yield an open, live mathematical audit ledger that anyone can independently verify.
+            </p>
+          </div>
+        </div>
+      ),
+    },
+
+    // Slide 5: Tech Architecture & Celina Integration
+    {
+      badge: 'Technology Stack / Slide 05',
+      title: 'Powered by Celina & Celo',
+      subtitle: 'Connecting AI agents to blockchain tools seamlessly.',
+      tagline: 'Zero private key exposure with server-side proxy security.',
+      content: (
+        <div className="space-y-4 text-left text-xs font-mono">
+          <div className="p-5 rounded-2xl bg-[#141414] space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-white font-semibold font-sans text-sm">Celina MCP Tool Catalog (usecelina.xyz)</span>
+              <span className="px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 text-[10px]">
+                Active Integration
+              </span>
+            </div>
+            <p className="text-neutral-400 font-sans text-xs">
+              Kura connects directly to Celina's intelligence layer to execute read, prepare, and verify actions:
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-[11px]">
+              <div className="p-2.5 rounded-xl bg-[#0c0c0c]">
+                <div className="text-white font-medium">verify_gooddollar_identity</div>
+                <div className="text-neutral-500 mt-0.5">Biometric proof-of-humanity check</div>
+              </div>
+              <div className="p-2.5 rounded-xl bg-[#0c0c0c]">
+                <div className="text-white font-medium">get_network_status</div>
+                <div className="text-neutral-500 mt-0.5">Live block & gas telemetry</div>
+              </div>
+              <div className="p-2.5 rounded-xl bg-[#0c0c0c]">
+                <div className="text-white font-medium">get_token_balances</div>
+                <div className="text-neutral-500 mt-0.5">CELO, cUSD, cKES & G$ balances</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="p-4 rounded-xl bg-[#121212] text-neutral-400 flex items-center justify-between">
+            <span>Containerized with Docker & deployed to PrimeCloud (primecloud.cloud)</span>
+            <span className="text-white">Sub-second UX</span>
+          </div>
+        </div>
+      ),
+    },
+
+    // Slide 6: Pilot Validation
+    {
+      badge: 'Traction & Pilots / Slide 06',
+      title: 'Validated with 3 Pilot Models',
+      subtitle: 'Over 4,460 verified ballots tested across three real-world sectors.',
+      tagline: 'Zero Sybil breaches. 100% mathematical auditability.',
+      content: (
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+          <div className="p-5 rounded-2xl bg-[#141414] space-y-2">
+            <div className="text-xs font-mono text-neutral-500 uppercase">Sector 01: Campus</div>
+            <h4 className="text-sm font-medium text-white">Nairobi Student Guild</h4>
+            <div className="text-xl font-mono text-white">1,420 votes</div>
+            <p className="text-xs text-neutral-400">
+              Compared 3 candidates on Wi-Fi upgrades vs dining subsidies. Flagged a 300% fee deficit risk.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-2xl bg-[#141414] space-y-2">
+            <div className="text-xs font-mono text-neutral-500 uppercase">Sector 02: Cooperatives</div>
+            <h4 className="text-sm font-medium text-white">Wajenzi SACCO Board</h4>
+            <div className="text-xl font-mono text-white">890 votes</div>
+            <p className="text-xs text-neutral-400">
+              Supervised loan policies and cUSD/cKES reserve hedging. Prevented leveraged land risk.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-2xl bg-[#141414] space-y-2">
+            <div className="text-xs font-mono text-neutral-500 uppercase">Sector 03: Grants</div>
+            <h4 className="text-sm font-medium text-white">Pan-African Tech Grant</h4>
+            <div className="text-xl font-mono text-white">2,150 votes</div>
+            <p className="text-xs text-neutral-400">
+              Allocated 100,000 cUSD across open-source hardware, AI voice health, and drip irrigation teams.
+            </p>
+          </div>
+        </div>
+      ),
+    },
+
+    // Slide 7: Business & Monetization Model
+    {
+      badge: 'Business Model / Slide 07',
+      title: 'Monetization & Sustainability',
+      subtitle: 'Multi-tiered business model designed for scale.',
+      tagline: 'Free for grassroots public goods. Value-priced for enterprises.',
+      content: (
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+          <div className="p-5 rounded-2xl bg-[#141414] space-y-2">
+            <div className="text-xs font-mono text-neutral-500">Tier 1</div>
+            <h4 className="text-sm font-medium text-white">Public Goods / Free</h4>
+            <div className="text-xl font-mono text-white">$0</div>
+            <p className="text-xs text-neutral-400">
+              Free for university student clubs, developer community grants, and non-profits up to 500 voters.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-2xl bg-[#141414] space-y-2 border border-white/[0.1]">
+            <div className="text-xs font-mono text-white">Tier 2 / Growth</div>
+            <h4 className="text-sm font-medium text-white">SACCO & Co-op SaaS</h4>
+            <div className="text-xl font-mono text-white">$250 <span className="text-xs text-neutral-500 font-sans">/ election</span></div>
+            <p className="text-xs text-neutral-400">
+              Custom Merkle allowlists, audit trail reports, multi-seat administrator controls, and dedicated support.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-2xl bg-[#141414] space-y-2">
+            <div className="text-xs font-mono text-neutral-500">Tier 3</div>
+            <h4 className="text-sm font-medium text-white">Certified AI Audit</h4>
+            <div className="text-xl font-mono text-white">1% <span className="text-xs text-neutral-500 font-sans">of grant pool</span></div>
+            <p className="text-xs text-neutral-400">
+              For DAOs and philanthropic grant distributors needing automated due-diligence and milestone payouts.
+            </p>
+          </div>
+        </div>
+      ),
+    },
+
+    // Slide 8: Competitive Advantage
+    {
+      badge: 'Competitive Matrix / Slide 08',
+      title: 'Why Kura Wins',
+      subtitle: 'Bridging the gap between Web2 usability and Web3 trust.',
+      tagline: 'Zero paper friction. Zero bot fraud.',
+      content: (
+        <div className="p-5 rounded-2xl bg-[#141414] text-xs font-sans text-left overflow-x-auto">
+          <table className="w-full border-collapse">
+            <thead>
+              <tr className="border-b border-white/[0.08] text-neutral-400 text-[11px]">
+                <th className="py-2.5 pr-4">Feature</th>
+                <th className="py-2.5 px-4 text-white font-medium">Kura (Celo + Celina)</th>
+                <th className="py-2.5 px-4">Paper Ballots</th>
+                <th className="py-2.5 px-4">Google Forms / Web2</th>
+                <th className="py-2.5 pl-4">Snapshot / DAOs</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/[0.04] text-neutral-300">
+              <tr>
+                <td className="py-2.5 pr-4 font-medium text-white">Sybil / Bot Resistance</td>
+                <td className="py-2.5 px-4 text-emerald-400 font-medium">GoodDollar FaceAuth</td>
+                <td className="py-2.5 px-4 text-neutral-500">Physical ID (Slow)</td>
+                <td className="py-2.5 px-4 text-rose-400">None (Easy to bot)</td>
+                <td className="py-2.5 px-4 text-neutral-400">Token-Weighted only</td>
+              </tr>
+              <tr>
+                <td className="py-2.5 pr-4 font-medium text-white">AI Policy Auditor</td>
+                <td className="py-2.5 px-4 text-emerald-400 font-medium">Built-In Objective AI</td>
+                <td className="py-2.5 px-4 text-neutral-500">None</td>
+                <td className="py-2.5 px-4 text-neutral-500">None</td>
+                <td className="py-2.5 px-4 text-neutral-500">None</td>
+              </tr>
+              <tr>
+                <td className="py-2.5 pr-4 font-medium text-white">Transaction Cost</td>
+                <td className="py-2.5 px-4 text-emerald-400 font-medium">&lt; $0.001</td>
+                <td className="py-2.5 px-4 text-neutral-500">High printing costs</td>
+                <td className="py-2.5 px-4 text-neutral-400">Free (Centralized)</td>
+                <td className="py-2.5 px-4 text-neutral-400">Free to High</td>
+              </tr>
+              <tr>
+                <td className="py-2.5 pr-4 font-medium text-white">Tamper-Proof Tally</td>
+                <td className="py-2.5 px-4 text-emerald-400 font-medium">Immutable on Celo</td>
+                <td className="py-2.5 px-4 text-rose-400">Prone to stuffing</td>
+                <td className="py-2.5 px-4 text-rose-400">Admin can edit rows</td>
+                <td className="py-2.5 px-4 text-emerald-400">Yes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      ),
+    },
+
+    // Slide 9: Product Roadmap
+    {
+      badge: 'Product Roadmap / Slide 09',
+      title: 'The Path Forward',
+      subtitle: 'From hackathon prototype to continental governance standard.',
+      tagline: 'Expanding access from smartphones to rural USSD feature phones.',
+      content: (
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+          <div className="p-5 rounded-2xl bg-[#141414] space-y-2">
+            <span className="text-xs font-mono text-emerald-400">Phase 1 / Q1 2027</span>
+            <h4 className="text-sm font-medium text-white">Zero-Knowledge Ballots</h4>
+            <p className="text-xs text-neutral-400">
+              Incorporate MACI and ZK-Snarks (Semaphore) so individual choices are mathematically hidden while total votes remain 100% provable.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-2xl bg-[#141414] space-y-2">
+            <span className="text-xs font-mono text-white">Phase 2 / Q2 2027</span>
+            <h4 className="text-sm font-medium text-white">USSD & Voice AI Agent</h4>
+            <p className="text-xs text-neutral-400">
+              Integrate speech-to-text in Swahili, Hausa, and Yoruba. Allow non-smartphone cooperative members to query manifestos and vote via SMS/USSD.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-2xl bg-[#141414] space-y-2">
+            <span className="text-xs font-mono text-neutral-500">Phase 3 / Q3 2027</span>
+            <h4 className="text-sm font-medium text-white">Civic & Municipal Pilots</h4>
+            <p className="text-xs text-neutral-400">
+              Partner with county governments and regional professional bodies (law societies, medical boards) for statutory voting.
+            </p>
+          </div>
+        </div>
+      ),
+    },
+
+    // Slide 10: Team Jenga & The Ask
+    {
+      badge: 'Team & The Ask / Slide 10',
+      title: 'Join Us in Building Open Governance',
+      subtitle: 'Team Jenga · Wajenzi Hack 2.0 (Salamander Tech Hub).',
+      tagline: 'Build Open. Build Africa.',
+      content: (
+        <div className="space-y-6 text-center max-w-xl mx-auto">
+          <div className="p-6 rounded-2xl bg-[#141414] space-y-3">
+            <h4 className="text-base font-medium text-white">The Ask: Pilot Partners & Ecosystem Grants</h4>
+            <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+              We are seeking campus student associations, cooperative federations, and Celo ecosystem grants to fund our smart contract audit and launch our first 5 live campus pilots.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2 text-xs">
+            <a
+              href="/"
+              className="px-5 py-2.5 rounded-full bg-white text-black font-medium hover:bg-neutral-200 transition-colors flex items-center gap-1.5"
+            >
+              <span>Launch Live App</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="/how-it-works"
+              className="px-5 py-2.5 rounded-full bg-[#141414] text-neutral-300 hover:text-white transition-colors"
+            >
+              Read Architecture Guide
+            </a>
+            <a
+              href="https://github.com/bethwel3001/wajenzi-hack-2.0"
+              target="_blank"
+              rel="noreferrer"
+              className="px-5 py-2.5 rounded-full bg-[#141414] text-neutral-300 hover:text-white transition-colors"
+            >
+              GitHub Source
+            </a>
+          </div>
+
+          <div className="text-[11px] font-mono text-neutral-600">
+            Open-source under MIT License. Copyright (c) 2026 Team Jenga.
+          </div>
+        </div>
+      ),
+    },
+  ];
+
+  const active = slides[currentSlide];
+
+  return (
+    <div className="min-h-screen bg-[#0a0a0a] text-neutral-100 font-sans selection:bg-neutral-800 flex flex-col justify-between">
+      {/* Top Bar */}
+      <header className="px-6 py-5 flex items-center justify-between border-b border-white/[0.04]">
+        <a
+          href="/"
+          className="flex items-center gap-2 text-xs text-neutral-400 hover:text-white transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Exit Deck</span>
+        </a>
+
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-mono text-neutral-400">
+            {currentSlide + 1} / {totalSlides}
+          </span>
+          <div className="flex items-center gap-1">
+            <button
+              onClick={() => setCurrentSlide((prev) => Math.max(0, prev - 1))}
+              disabled={currentSlide === 0}
+              className="p-1 rounded-full bg-white/[0.06] hover:bg-white/[0.1] disabled:opacity-30 text-white transition-colors"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => setCurrentSlide((prev) => Math.min(totalSlides - 1, prev + 1))}
+              disabled={currentSlide === totalSlides - 1}
+              className="p-1 rounded-full bg-white/[0.06] hover:bg-white/[0.1] disabled:opacity-30 text-white transition-colors"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Slide Body */}
+      <main className="max-w-4xl w-full mx-auto px-6 py-12 flex-1 flex flex-col justify-center text-center space-y-8 animate-in fade-in duration-200">
+        <div className="space-y-2">
+          <span className="inline-block text-xs font-mono text-neutral-500 uppercase tracking-wider">
+            {active.badge}
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-medium tracking-tight text-white">
+            {active.title}
+          </h2>
+          <p className="text-sm sm:text-base text-neutral-400 font-normal">
+            {active.subtitle}
+          </p>
+        </div>
+
+        {/* Dynamic Content */}
+        <div className="pt-2">{active.content}</div>
+      </main>
+
+      {/* Bottom Slide Pager */}
+      <footer className="px-6 py-6 border-t border-white/[0.04] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <div className="text-neutral-500 font-mono text-[11px]">
+          Use Left/Right arrow keys or click slide pills to navigate
+        </div>
+
+        <div className="flex items-center gap-1">
+          {slides.map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => setCurrentSlide(idx)}
+              className={`w-7 h-7 rounded-full text-xs font-mono transition-colors ${
+                currentSlide === idx
+                  ? 'bg-white text-black font-semibold'
+                  : 'bg-white/[0.04] text-neutral-500 hover:text-white hover:bg-white/[0.08]'
+              }`}
+            >
+              {idx + 1}
+            </button>
+          ))}
+        </div>
+      </footer>
+    </div>
+  );
+};

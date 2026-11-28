@@ -46,11 +46,11 @@ export const Hero: React.FC<HeroProps> = ({
       </div>
 
       {/* Trending Polls Switcher */}
-      <div className="flex flex-col sm:flex-row items-center justify-center gap-2 mb-8 text-xs">
-        <span className="text-[11px] font-mono text-neutral-500 uppercase tracking-wider">
+      <div className="flex flex-col items-center justify-center gap-2.5 mb-8 text-xs">
+        <span className="text-[11px] font-mono text-neutral-500 uppercase tracking-wider block">
           Trending Polls:
         </span>
-        <div className="flex flex-wrap items-center justify-center gap-1.5">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           {elections.map((el) => {
             const isSelected = el.id === selectedElectionId;
             const shortName = el.id.includes('chuka')
@@ -62,9 +62,9 @@ export const Hero: React.FC<HeroProps> = ({
               <button
                 key={el.id}
                 onClick={() => onSelectElection(el.id)}
-                className={`px-3 py-1.5 rounded-full transition-all ${
+                className={`px-3.5 py-1.5 rounded-full transition-all ${
                   isSelected
-                    ? 'bg-white text-black font-medium'
+                    ? 'bg-white text-black font-medium shadow-md'
                     : 'bg-[#141414] text-neutral-400 hover:text-white hover:bg-[#1c1c1c]'
                 }`}
               >

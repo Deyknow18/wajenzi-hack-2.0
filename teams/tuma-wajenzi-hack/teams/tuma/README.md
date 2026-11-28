@@ -63,7 +63,7 @@ Inspired by [MiniPay](https://minipay.to/): phone-first, stablecoin-style dollar
 
 ## 🚀 Try it in 60 seconds
 
-**Live demo:** [https://tuma-wajenzi-hack.primecloud.cloud/](https://tuma-wajenzi-hack.primecloud.cloud/)
+**Live demo:** `https://<your-app>.primecloud.app` ← *replace with your PrimeCloud URL after deploying*
 
 1. Open the demo and tap **Try the demo**. You are signed in as **Amina** (Kenya, KES).
 2. Tap **Send** and type `@sarah` (UK) or `@daniel` (Uganda). Enter an amount and watch the conversion appear. Tap **Send**.
@@ -101,7 +101,7 @@ PrimeCloud docs: <https://primecloud.cloud/docs> · Quickstart: <https://primecl
 ### Option A: Console
 
 1. Sign in at [primecloud.cloud](https://primecloud.cloud/signup) and create a new **Application**.
-2. Connect this GitHub repository. Set the **root / build context** to `teams/tuma-wajenzi-hack` so PrimeCloud finds the team-level `Dockerfile`.
+2. Connect this GitHub repository. Set the **root / build context** to `teams/tuma` so PrimeCloud finds the `Dockerfile`.
 3. Set the **Target Port** to `8080` (or leave `$PORT` to PrimeCloud; the app reads it either way).
 4. Set the **health check path** to `/healthz`.
 5. Attach a **persistent disk** and mount it at `/data`.
@@ -119,7 +119,7 @@ PrimeCloud docs: <https://primecloud.cloud/docs> · Quickstart: <https://primecl
 ```bash
 npm install -g primecloud
 primecloud login
-cd teams/tuma-wajenzi-hack
+cd teams/tuma
 primecloud init --name tuma
 primecloud deploy --branch main --port 8080
 primecloud status --app tuma --watch
@@ -132,7 +132,7 @@ primecloud status --app tuma --watch
 **Requirements:** Node.js 20 or newer.
 
 ```bash
-cd teams/tuma-wajenzi-hack/teams/tuma
+cd teams/tuma
 npm install
 npm start
 # open http://localhost:8080
@@ -141,7 +141,8 @@ npm start
 **Or with Docker:**
 
 ```bash
-docker build -t tuma -f teams/tuma-wajenzi-hack/Dockerfile teams/tuma-wajenzi-hack
+cd teams/tuma
+docker build -t tuma .
 docker run -p 8080:8080 -v tuma-data:/data tuma
 ```
 
@@ -270,10 +271,11 @@ This is a hackathon prototype. **It does not move real money** unless you config
 
 ## 👥 Team
 
-| Member |
-|---|
-| Steven Kingor |
-| Kajim |
+| Name | Role |
+|---|---|
+| *Your name* | *Product, design and frontend* |
+| *Teammate* | *Backend and PrimeCloud deploy* |
+| *Teammate* | *Payments and testing* |
 
 ## 📄 License
 

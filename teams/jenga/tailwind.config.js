@@ -5,15 +5,12 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['Plus Jakarta Sans', 'Instrument Sans', 'Inter', '-apple-system', 'sans-serif'],
         mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
       },
       colors: {
-        surface: {
-          light: '#fbfbfa',
-          dark: '#0e0f11',
-          subtle: '#18191c',
-        },
+        bg: '#0a0a0a',
+        slab: '#141414',
       },
     },
   },

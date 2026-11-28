@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Election, BallotReceipt } from '../types';
-import { Search, ShieldCheck, Check, Copy, BarChart2 } from 'lucide-react';
+import { Search } from 'lucide-react';
 
 interface AuditLedgerProps {
   election: Election;
@@ -11,213 +11,88 @@ export const AuditLedger: React.FC<AuditLedgerProps> = ({
   election,
   receipts,
 }) => {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [verifyInput, setVerifyInput] = useState('');
-  const [verificationResult, setVerificationResult] = useState<{
-    found: boolean;
-    receipt?: BallotReceipt;
-  } | null>(null);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [filter, setFilter] = useState('');
 
   const electionReceipts = receipts.filter((r) => r.electionId === election.id);
-  const filteredReceipts = electionReceipts.filter(
+  const filtered = electionReceipts.filter(
     (r) =>
-      r.candidateName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      r.voterHash.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      r.txHash.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      r.ballotId.toLowerCase().includes(searchTerm.toLowerCase())
+      r.candidateName.toLowerCase().includes(filter.toLowerCase()) ||
+      r.ballotId.toLowerCase().includes(filter.toLowerCase())
   );
 
-  const handleVerifyInclusion = () => {
-    if (!verifyInput.trim()) return;
-    const term = verifyInput.trim().toLowerCase();
-    const found = electionReceipts.find(
-      (r) =>
-        r.voterHash.toLowerCase().includes(term) ||
-        r.txHash.toLowerCase().includes(term) ||
-        r.ballotId.toLowerCase().includes(term)
-    );
-    setVerificationResult({ found: Boolean(found), receipt: found });
-  };
-
-  const copyText = (text: string, id: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 2000);
-  };
-
   return (
-    <div className="space-y-6">
+    <section id="ledger" className="py-20 px-4 sm:px-6 max-w-3xl mx-auto space-y-12">
       {/* Title */}
       <div>
-        <h3 className="text-lg font-medium text-white">Live Public Audit Ledger</h3>
-        <p className="text-xs text-neutral-400 font-mono mt-0.5">
-          Immutable tally and cryptographic ballot receipts for "{election.title}".
+        <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-white mb-2">
+          Live Results
+        </h2>
+        <p className="text-xs sm:text-sm text-neutral-400 font-normal">
+          {election.title} — Real-time public tally ({election.totalVotes.toLocaleString()} votes).
         </p>
       </div>
 
-      {/* Live Tally Breakdown */}
-      <div className="p-6 rounded-2xl border border-white/[0.06] bg-[#121212]">
-        <div className="text-xs font-mono uppercase tracking-wider text-neutral-400 mb-4 flex items-center justify-between">
-          <span className="flex items-center gap-2">
-            <BarChart2 className="w-4 h-4 text-neutral-400" />
-            <span>Certified Tally Results</span>
-          </span>
-          <span className="text-neutral-500">
-            Total Ballots: {election.totalVotes.toLocaleString()}
-          </span>
-        </div>
+      {/* Tally Bars (Clean, borderless, fluid) */}
+      <div className="space-y-4">
+        {election.candidates.map((cand) => {
+          const pct =
+            election.totalVotes > 0
+              ? Math.round((cand.votingCount / election.totalVotes) * 100)
+              : 0;
 
-        <div className="space-y-4">
-          {election.candidates.map((cand) => {
-            const percentage =
-              election.totalVotes > 0
-                ? Math.round((cand.votingCount / election.totalVotes) * 100)
-                : 0;
-
-            return (
-              <div key={cand.id} className="space-y-1.5 font-mono text-xs">
-                <div className="flex justify-between items-center">
-                  <div className="flex items-center gap-2">
-                    <span className="font-medium text-white">{cand.name}</span>
-                    <span className="text-[10px] text-neutral-500">({cand.organization})</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span className="text-neutral-400">{cand.votingCount.toLocaleString()} votes</span>
-                    <span className="font-semibold text-white w-12 text-right">
-                      {percentage}%
-                    </span>
-                  </div>
-                </div>
-
-                <div className="w-full h-2 rounded-full bg-neutral-900 overflow-hidden border border-white/[0.06]">
-                  <div
-                    className="h-full bg-white rounded-full transition-all duration-700"
-                    style={{ width: `${percentage}%` }}
-                  />
+          return (
+            <div key={cand.id} className="space-y-1.5 text-xs">
+              <div className="flex justify-between items-baseline">
+                <span className="font-medium text-white">{cand.name}</span>
+                <div className="flex items-center gap-3">
+                  <span className="text-neutral-500">{cand.votingCount.toLocaleString()} votes</span>
+                  <span className="font-semibold text-white w-10 text-right">{pct}%</span>
                 </div>
               </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Verification Tool (Inclusion Proof) */}
-      <div className="p-6 rounded-2xl border border-white/[0.06] bg-[#121212] font-mono text-xs">
-        <div className="text-xs uppercase tracking-wider text-neutral-400 mb-2">
-          Verify Ballot Inclusion (Zero-Knowledge Audit)
-        </div>
-        <p className="text-neutral-500 text-[11px] mb-3">
-          Enter your Voter Hash or Transaction Hash to mathematically confirm your ballot is counted in the Celo state.
-        </p>
-
-        <div className="flex gap-2">
-          <input
-            type="text"
-            value={verifyInput}
-            onChange={(e) => {
-              setVerifyInput(e.target.value);
-              setVerificationResult(null);
-            }}
-            onKeyDown={(e) => e.key === 'Enter' && handleVerifyInclusion()}
-            placeholder="Paste voter hash or 0x tx hash..."
-            className="flex-1 px-4 py-2.5 text-xs font-mono rounded-full border border-white/[0.08] bg-[#0c0c0c] text-white placeholder-neutral-600 focus:outline-none focus:border-white/[0.2]"
-          />
-          <button
-            onClick={handleVerifyInclusion}
-            className="px-5 py-2.5 rounded-full bg-white text-black hover:bg-neutral-200 transition-colors font-medium"
-          >
-            Verify
-          </button>
-        </div>
-
-        {verificationResult && (
-          <div
-            className={`mt-4 p-4 rounded-xl border text-[11px] ${
-              verificationResult.found
-                ? 'border-emerald-900/60 bg-emerald-950/20 text-emerald-300'
-                : 'border-rose-900/60 bg-rose-950/20 text-rose-300'
-            }`}
-          >
-            {verificationResult.found && verificationResult.receipt ? (
-              <div className="space-y-1">
-                <div className="font-semibold uppercase tracking-wider flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                  <span>Inclusion Confirmed: Ballot is cryptographically recorded</span>
-                </div>
-                <div>Ballot ID: {verificationResult.receipt.ballotId}</div>
-                <div>Block Height: #{verificationResult.receipt.blockNumber}</div>
-                <div>Recorded Choice: {verificationResult.receipt.candidateName}</div>
+              <div className="w-full h-1.5 rounded-full bg-[#161616] overflow-hidden">
+                <div
+                  className="h-full bg-white rounded-full transition-all duration-700"
+                  style={{ width: `${pct}%` }}
+                />
               </div>
-            ) : (
-              <div>No recorded ballot found matching the provided hash in this election.</div>
-            )}
-          </div>
-        )}
+            </div>
+          );
+        })}
       </div>
 
-      {/* Receipts Table */}
-      <div className="p-6 rounded-2xl border border-white/[0.06] bg-[#121212] space-y-4 font-mono text-xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="text-xs uppercase tracking-wider text-neutral-400">
-            Recorded Ballot Receipts ({filteredReceipts.length})
-          </div>
-          <div className="relative w-full sm:w-64">
-            <Search className="w-3.5 h-3.5 absolute left-3 top-3 text-neutral-500" />
+      {/* Recent Ballots List */}
+      <div className="space-y-4 pt-6">
+        <div className="flex items-center justify-between">
+          <span className="text-xs text-neutral-400 font-medium">Recent ballots</span>
+          <div className="relative">
+            <Search className="w-3 h-3 absolute left-3 top-2.5 text-neutral-500" />
             <input
               type="text"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Filter by hash or candidate..."
-              className="w-full pl-9 pr-3 py-2 rounded-full border border-white/[0.08] bg-[#0c0c0c] text-white text-xs placeholder-neutral-600 focus:outline-none focus:border-white/[0.2]"
+              value={filter}
+              onChange={(e) => setFilter(e.target.value)}
+              placeholder="Filter..."
+              className="pl-8 pr-3 py-1 text-xs rounded-full bg-[#141414] text-white placeholder-neutral-600 focus:outline-none"
             />
           </div>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs border-collapse">
-            <thead>
-              <tr className="border-b border-white/[0.06] text-neutral-500 text-[11px]">
-                <th className="py-2.5 pr-4">Ballot ID</th>
-                <th className="py-2.5 px-4">Candidate Choice</th>
-                <th className="py-2.5 px-4">Voter Hash</th>
-                <th className="py-2.5 px-4">Block #</th>
-                <th className="py-2.5 px-4">Tx Hash</th>
-                <th className="py-2.5 pl-4">Timestamp</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredReceipts.slice(0, 15).map((r) => (
-                <tr key={r.ballotId} className="border-b border-white/[0.03] hover:bg-white/[0.02]">
-                  <td className="py-2.5 pr-4 text-neutral-300 font-medium">{r.ballotId}</td>
-                  <td className="py-2.5 px-4 text-white">{r.candidateName}</td>
-                  <td className="py-2.5 px-4 text-neutral-400">{r.voterHash}</td>
-                  <td className="py-2.5 px-4 text-neutral-400">#{r.blockNumber}</td>
-                  <td className="py-2.5 px-4 text-neutral-400">
-                    <div className="flex items-center gap-1">
-                      <span>{r.txHash.slice(0, 10)}...</span>
-                      <button
-                        onClick={() => copyText(r.txHash, r.ballotId)}
-                        className="text-neutral-500 hover:text-white"
-                        title="Copy Tx Hash"
-                      >
-                        {copiedId === r.ballotId ? (
-                          <Check className="w-3 h-3 text-emerald-400" />
-                        ) : (
-                          <Copy className="w-3 h-3" />
-                        )}
-                      </button>
-                    </div>
-                  </td>
-                  <td className="py-2.5 pl-4 text-neutral-500 text-[11px]">
-                    {new Date(r.timestamp).toLocaleTimeString()}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="space-y-1 text-xs">
+          {filtered.slice(0, 10).map((r) => (
+            <div
+              key={r.ballotId}
+              className="py-2.5 px-3 rounded-lg flex items-center justify-between hover:bg-[#141414] transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <span className="text-white font-medium">{r.candidateName}</span>
+                <span className="text-[11px] text-neutral-500 font-mono">#{r.ballotId}</span>
+              </div>
+              <span className="text-[11px] text-neutral-500 font-mono">
+                {new Date(r.timestamp).toLocaleTimeString()}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };

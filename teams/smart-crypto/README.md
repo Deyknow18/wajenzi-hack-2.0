@@ -17,6 +17,7 @@ Team name: **Smart Crypto**
 - Keith ([Keithclinton](https://github.com/Keithclinton))
 - Claire Mutindi ([claire-bit](https://github.com/claire-bit))
 - Robert ([dev-roba](https://github.com/dev-roba))
+- Timothy Mutwiri ([Rensytimsy](https://github.com/Rensytimsy))
 
 ## The problem
 

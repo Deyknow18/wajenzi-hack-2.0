@@ -529,17 +529,21 @@ app.use((err, _req, res, _next) => {
   res.status(status).json({ error: status >= 500 ? 'Something went wrong on our side' : err.message });
 });
 
-const PORT = Number(process.env.PORT) || 8080;
-const server = app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Tuma running on http://0.0.0.0:${PORT} (mobile money: ${momo.darajaReady() ? 'live' : 'sandbox'}, data: ${store.DATA_DIR})`);
-});
+if (require.main === module) {
+  const PORT = Number(process.env.PORT) || 8080;
+  const server = app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Tuma running on http://0.0.0.0:${PORT} (mobile money: ${momo.darajaReady() ? 'live' : 'sandbox'}, data: ${store.DATA_DIR})`);
+  });
 
-// PrimeCloud sends SIGTERM with a 10s grace period on stop or rolling restart.
-function shutdown(sig) {
-  console.log(`${sig} received, saving data and shutting down`);
-  store.flush();
-  server.close(() => process.exit(0));
-  setTimeout(() => process.exit(0), 8000).unref();
+  // PrimeCloud sends SIGTERM with a 10s grace period on stop or rolling restart.
+  function shutdown(sig) {
+    console.log(`${sig} received, saving data and shutting down`);
+    store.flush();
+    server.close(() => process.exit(0));
+    setTimeout(() => process.exit(0), 8000).unref();
+  }
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on('SIGINT', () => shutdown('SIGINT'));
 }
-process.on('SIGTERM', () => shutdown('SIGTERM'));
-process.on('SIGINT', () => shutdown('SIGINT'));
+
+module.exports = app;

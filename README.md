@@ -39,11 +39,13 @@ This repository is [MIT licensed](LICENSE). Work committed here stays MIT. Copyr
 
 ## Judging
 
-- Impact
-- Technical implementation
-- Use of partner technology
-- Open-source quality
-- User experience
+Judges score from the demo and the team README. They do not need to read the code.
+
+- **Impact.** Does this solve a real problem someone would care about?
+- **Works.** Can you open the demo and see it do what the team says?
+- **Partner.** Does the product actually use Celina or PrimeCloud, as the README explains?
+- **Clarity.** Can someone new tell what it is and how to try it from the README?
+- **Usability.** Can a first-time user get through the demo without help?
 
 ## Who can join
 

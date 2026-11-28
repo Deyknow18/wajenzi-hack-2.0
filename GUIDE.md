@@ -22,6 +22,8 @@ The README needs:
 - Celina, PrimeCloud, or both, and how you used it
 - How to run it
 
+Explain the project so someone who is not a developer can tell what it does and try the demo.
+
 Open a pull request with that folder. Do not commit API keys or `.env` files.
 
 ## Celina — AI & Web3

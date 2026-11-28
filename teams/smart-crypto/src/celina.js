@@ -146,6 +146,27 @@ export async function fetchTool(tool, args = {}) {
   return body;
 }
 
+/** GET /v1/tools: the live tool list with each tool's inputs. Costs no credits. */
+export async function fetchCatalog() {
+  const apiKey = process.env.CELINA_API_KEY;
+  if (!apiKey) throw new CelinaError("CELINA_API_KEY is not set", { status: 500, code: "not_configured" });
+  let res;
+  try {
+    res = await fetch(`${baseUrl()}/v1/tools`, {
+      headers: { Authorization: `Bearer ${apiKey}` },
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    });
+  } catch (err) {
+    throw new CelinaError(`Could not reach Celina: ${err.message}`, { status: 502, code: "unreachable" });
+  }
+  const body = await res.json().catch(() => null);
+  if (!res.ok) {
+    const message = typeof body?.error === "string" ? body.error : `HTTP ${res.status}`;
+    throw new CelinaError(message, { status: res.status, code: errorCode(res.status) });
+  }
+  return body;
+}
+
 function errorCode(status) {
   if (status === 402) return "out_of_credits";
   if (status === 401 || status === 503) return "not_configured";

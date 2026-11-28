@@ -21,6 +21,7 @@ The Celina docs describe each tool's result in words but give no example JSON, s
 Replace them with real responses as soon as you have a Celina key:
 
 ```bash
+npm run capture -- catalog                      # free: confirms tool names and inputs
 npm run capture -- wallet 0xRealWalletAddress   # 4 credits: all four wallet tools
 npm run capture -- tx 0xRealTransactionHash     # 1 credit
 npm run capture -- tokens                       # 1 credit per symbol in TOKEN_SYMBOLS

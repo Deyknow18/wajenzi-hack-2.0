@@ -1,5 +1,6 @@
-// Call Celina for real and save the responses as fixtures. Every call costs 1 credit.
+// Call Celina for real and save the responses as fixtures. Every tool call costs 1 credit.
 //
+//   npm run capture -- catalog                 the live tool list and inputs (free, no credits)
 //   npm run capture -- wallet 0xADDRESS        all four wallet tools (4 credits)
 //   npm run capture -- tx 0xHASH               get_transaction (1 credit)
 //   npm run capture -- tokens                  get_token_info for each TOKEN_SYMBOLS entry
@@ -9,11 +10,42 @@
 
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { CelinaError, FIXTURES_DIR, fetchTool, fixtureName } from "../src/celina.js";
+import { CelinaError, FIXTURES_DIR, fetchCatalog, fetchTool, fixtureName } from "../src/celina.js";
 import { ADDRESS_RE, TX_HASH_RE } from "../src/format.js";
 
 const DEFAULT_SYMBOLS = ["CELO", "USDm", "USDC", "USDT", "USAT"];
+// The Celina tools this app calls, and the inputs it sends to each.
+const USED_TOOLS = {
+  get_account: ["address"],
+  get_stablecoin_balances: ["address"],
+  check_humanness: ["address"],
+  get_agentkarma_reputation: ["address"],
+  get_transaction: ["hash"],
+  get_token_info: ["token"],
+};
 const [command, ...rest] = process.argv.slice(2);
+
+if (command === "catalog") {
+  try {
+    const catalog = await fetchCatalog();
+    const file = path.join(FIXTURES_DIR, "_catalog.json");
+    await writeFile(file, `${JSON.stringify(catalog, null, 2)}\n`);
+    const tools = Array.isArray(catalog?.tools) ? catalog.tools : [];
+    console.log(`Celina lists ${tools.length} tools. Saved ${path.relative(process.cwd(), file)} (no credits used).\n`);
+    for (const [name, sent] of Object.entries(USED_TOOLS)) {
+      const tool = tools.find((t) => t?.name === name);
+      if (!tool) {
+        console.log(`MISSING  ${name}: not in the catalog, so the app's call to it will fail`);
+        continue;
+      }
+      console.log(`ok       ${name} (we send: ${sent.join(", ")})\n         inputs: ${JSON.stringify(tool.inputs)}`);
+    }
+    process.exit(0);
+  } catch (err) {
+    console.error(`Catalog request failed: ${err instanceof CelinaError ? `${err.status} ${err.message}` : err.message}`);
+    process.exit(1);
+  }
+}
 
 function plan() {
   if (command === "wallet") {

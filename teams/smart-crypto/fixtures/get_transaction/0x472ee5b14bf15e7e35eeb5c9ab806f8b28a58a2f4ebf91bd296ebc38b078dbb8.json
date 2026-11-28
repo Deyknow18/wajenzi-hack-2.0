@@ -1,0 +1,18 @@
+{
+  "hash": "0x472ee5b14bf15e7e35eeb5c9ab806f8b28a58a2f4ebf91bd296ebc38b078dbb8",
+  "from": "0x01500cf913bc2b5b818247e46f69f6bc65ca0e54",
+  "to": "0x48065fbbe25f71c9282ddf5e1cd6d6a887483d5e",
+  "value": "0",
+  "valueCelo": 0,
+  "nonce": 224,
+  "gas": "155859",
+  "gasPrice": "12286067573",
+  "gasPriceGwei": 12.286067573,
+  "input": "0xa9059cbb0000000000000000000000008100707bd1f2b272f9e44afd9967b730ddfda113000000000000000000000000000000000000000000000000000000000007a120",
+  "blockNumber": "83957706",
+  "transactionIndex": 3,
+  "type": "cip64",
+  "gasUsed": "115489",
+  "gasEfficiency": 74.09,
+  "status": "success"
+}

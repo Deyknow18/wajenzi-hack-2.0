@@ -1,0 +1,6 @@
+{
+  "__error": {
+    "status": 400,
+    "message": "Not found at /api/v2/score (AgentKarma has no record for this address)"
+  }
+}

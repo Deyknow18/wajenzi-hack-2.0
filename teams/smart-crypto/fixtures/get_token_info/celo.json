@@ -1,0 +1,7 @@
+{
+  "network": "mainnet",
+  "address": "native",
+  "name": "Celo",
+  "symbol": "CELO",
+  "decimals": 18
+}

@@ -1,0 +1,31 @@
+{
+  "network": "mainnet",
+  "address": "0x765de816845861e75a25fca122bb6898b8b1282a",
+  "totalChecked": 27,
+  "stablecoins": [
+    {
+      "symbol": "USDm",
+      "address": "0x765de816845861e75a25fca122bb6898b8b1282a",
+      "issuer": "Mento",
+      "useCase": "US Dollar-pegged stablecoin (Mento Dollar)",
+      "raw": "70377676425404753001410",
+      "formatted": "70377.67642540475300141"
+    },
+    {
+      "symbol": "KESm",
+      "address": "0x456a3D042C0DbD3db53D5489e98dFb038553B0d0",
+      "issuer": "Mento",
+      "useCase": "Kenyan Shilling-pegged stablecoin",
+      "raw": "1000000000000000000",
+      "formatted": "1"
+    },
+    {
+      "symbol": "USDT",
+      "address": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
+      "issuer": "Tether",
+      "useCase": "Popular stablecoin on multiple blockchains",
+      "raw": "1000000",
+      "formatted": "1"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "smart-crypto",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Check a Celo wallet before you send money, or see what a transaction did, in plain English or Swahili.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --env-file-if-exists=.env --watch src/server.js",
+    "demo": "node --env-file-if-exists=.env src/server.js --fixtures",
+    "capture": "node --env-file-if-exists=.env scripts/capture.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "express": "^5.3.0"
+  }
+}

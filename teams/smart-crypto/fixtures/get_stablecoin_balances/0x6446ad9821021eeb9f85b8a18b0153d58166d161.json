@@ -1,0 +1,39 @@
+{
+  "network": "mainnet",
+  "address": "0x6446ad9821021eeb9f85b8a18b0153d58166d161",
+  "totalChecked": 27,
+  "stablecoins": [
+    {
+      "symbol": "USDm",
+      "address": "0x765de816845861e75a25fca122bb6898b8b1282a",
+      "issuer": "Mento",
+      "useCase": "US Dollar-pegged stablecoin (Mento Dollar)",
+      "raw": "974995232004087999",
+      "formatted": "0.974995232004087999"
+    },
+    {
+      "symbol": "JPYm",
+      "address": "0xc45eCF20f3CD864B32D9794d6f76814aE8892e20",
+      "issuer": "Mento",
+      "useCase": "Japanese Yen-pegged stablecoin",
+      "raw": "155715557499180033423",
+      "formatted": "155.715557499180033423"
+    },
+    {
+      "symbol": "USDT",
+      "address": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
+      "issuer": "Tether",
+      "useCase": "Popular stablecoin on multiple blockchains",
+      "raw": "9544105",
+      "formatted": "9.544105"
+    },
+    {
+      "symbol": "USDGLO",
+      "address": "0x4f604735c1cf31399c6e711d5962b2b3e0225ad3",
+      "issuer": "Glo Foundation",
+      "useCase": "Impact-driven stablecoin supporting global causes",
+      "raw": "961854369511455524",
+      "formatted": "0.961854369511455524"
+    }
+  ]
+}

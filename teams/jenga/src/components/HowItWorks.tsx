@@ -5,26 +5,26 @@ export const HowItWorks: React.FC = () => {
   const steps = [
     {
       num: '01',
-      title: 'AI breakdown',
-      desc: 'Manifestos summarized in plain language. Feasibility and budget risks flagged instantly.',
+      title: 'AI insights & breakdown',
+      desc: 'Candidate manifestos audited for budget feasibility and risk flags. Ask plain questions in Explore AI Insights to see what candidates can actually deliver.',
       icon: <Bot className="w-4 h-4 text-neutral-300" />,
     },
     {
       num: '02',
-      title: 'Human check',
-      desc: 'One verified human, one vote. Automated bot farms and duplicate accounts are blocked.',
+      title: 'Zero-crypto human check',
+      desc: 'Authenticate via a 1-tap selfie face scan or everyday mobile phone number. Powered by GoodDollar and Celo SocialConnect with zero wallets or seed phrases.',
       icon: <ShieldCheck className="w-4 h-4 text-neutral-300" />,
     },
     {
       num: '03',
       title: 'Instant ballot',
-      desc: 'Cast your ballot in seconds with zero friction and an instant confirmation receipt.',
+      desc: 'Cast your ballot in seconds on Celo. Gas is sponsored under the hood with sub-cent settlement and tamper-proof voter hashing.',
       icon: <Cpu className="w-4 h-4 text-neutral-300" />,
     },
     {
       num: '04',
       title: 'Open results',
-      desc: 'Live counts updating in real time. Transparent, permanent, and verified by everyone.',
+      desc: 'Live counts updating in real time. Transparent, permanent, and mathematically auditable on an open ledger without compromising ballot secrecy.',
       icon: <FileCheck2 className="w-4 h-4 text-neutral-300" />,
     },
   ];

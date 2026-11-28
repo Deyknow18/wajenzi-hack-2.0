@@ -47,10 +47,10 @@ export const ManifestoAuditor: React.FC<ManifestoAuditorProps> = ({
       {/* Title */}
       <div>
         <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-white mb-2">
-          AI Candidate Breakdown
+          Explore AI Insights
         </h2>
         <p className="text-xs sm:text-sm text-neutral-400 font-normal">
-          Objective scrutiny of campaign promises and budget reality.
+          Objective scrutiny of campaign promises and budget reality for {election.title}.
         </p>
       </div>
 

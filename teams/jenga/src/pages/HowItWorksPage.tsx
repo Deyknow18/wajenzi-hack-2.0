@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, Cpu, ShieldCheck, Bot, Terminal, ArrowUpRight, Play } from 'lucide-react';
+import { ArrowLeft, Cpu, ShieldCheck, Terminal, ArrowUpRight, Play, Camera, Smartphone, Sparkles, CheckCircle2 } from 'lucide-react';
 import { celina } from '../services/celina';
 
 export const HowItWorksPage: React.FC = () => {
@@ -63,48 +63,122 @@ export const HowItWorksPage: React.FC = () => {
         {/* Page Hero */}
         <div className="space-y-4">
           <div className="text-xs font-mono text-neutral-500 uppercase tracking-wider">
-            Technical Architecture
+            Technical Architecture & Guide
           </div>
           <h1 className="text-3xl sm:text-5xl font-medium tracking-tight text-white leading-tight">
             How Kura Works Under the Hood
           </h1>
           <p className="text-sm sm:text-base text-neutral-400 font-normal leading-relaxed max-w-2xl">
-            A technical guide to Kura's 4-layer stack: Celo blockchain settlement, Celina MCP tool catalog, GoodDollar proof-of-humanity, and constrained AI policy auditing.
+            A comprehensive guide to Kura: zero-crypto voter onboarding, Explore AI Insights policy auditing, the Celina MCP gateway, and decentralized Celo settlement.
           </p>
         </div>
 
-        {/* Layer 1: Celo Blockchain */}
+        {/* Section 1: Zero-Crypto Voter Onboarding */}
         <section className="space-y-4">
           <div className="flex items-center gap-2 text-white">
-            <Cpu className="w-4 h-4 text-neutral-400" />
-            <h2 className="text-lg font-medium">1. Blockchain Settlement Layer (Celo)</h2>
+            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <h2 className="text-lg font-medium">1. Consumer Onboarding: Zero Wallets, Zero Seed Phrases</h2>
           </div>
           <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-            Kura settles all certified ballots on the Celo mainnet. Celo is chosen for its sub-cent gas fees (~$0.001 per vote), carbon-negative footprint, 1-block finality (~5 seconds), and native support for local stablecoins (cUSD, cKES, cEUR).
+            Everyday voters do not need to understand blockchains or manage hexadecimal addresses. Kura abstracts away all Web3 complexity using two consumer-friendly authentication rails:
           </p>
-          <div className="p-4 rounded-xl bg-[#141414] text-xs font-mono text-neutral-300 space-y-1.5">
-            <div className="text-neutral-500 text-[11px] uppercase tracking-wider">Parameters:</div>
-            <div>* Consensus: Proof of Stake (BFT with 110 validators)</div>
-            <div>* Chain ID: 42220 (Celo Mainnet) / 44787 (Alfajores Testnet)</div>
-            <div>* Gas Token: CELO or cUSD / cKES natively</div>
-            <div>* Average Transaction Cost: $0.0008 USD</div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div className="p-5 rounded-2xl bg-[#141414] space-y-3">
+              <div className="flex items-center gap-2 text-white text-sm font-medium">
+                <Camera className="w-4 h-4 text-emerald-400" />
+                <span>1-Tap Biometric Face Scan</span>
+              </div>
+              <p className="text-xs text-neutral-400 leading-relaxed">
+                The voter looks into their front camera for 3 seconds. Powered by GoodDollar FaceAuth v3, a zero-knowledge biometric check verifies they are an authentic living human. A deterministic cryptographic key is derived from the verified session without storing personal facial data.
+              </p>
+              <div className="text-[11px] font-mono text-neutral-500">
+                Guarantees: 1 living person = 1 vote. Blocks bot scripts and photo attacks.
+              </div>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-[#141414] space-y-3">
+              <div className="flex items-center gap-2 text-white text-sm font-medium">
+                <Smartphone className="w-4 h-4 text-emerald-400" />
+                <span>Everyday Mobile Phone Number</span>
+              </div>
+              <p className="text-xs text-neutral-400 leading-relaxed">
+                Voters enter their standard phone number (e.g. 0712 345 678), exactly like using M-Pesa. Celo's native SocialConnect / ODIS (Oblivious Decentralized Identity Service) privately maps their phone number to a smart account using threshold encryption, keeping the actual phone number off-chain.
+              </p>
+              <div className="text-[11px] font-mono text-neutral-500">
+                Guarantees: Accessible on any smartphone or basic phone without crypto setup.
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* Layer 2: Celina MCP API */}
+        {/* Section 2: Explore AI Insights Deep-Dive */}
+        <section className="space-y-4">
+          <div className="flex items-center gap-2 text-white">
+            <Sparkles className="w-4 h-4 text-neutral-300" />
+            <h2 className="text-lg font-medium">2. How "Explore AI Insights" Works</h2>
+          </div>
+          <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+            Candidate manifestos are typically 40-page PDFs filled with dense jargon, uncosted promises, and vague slogans that 82% of voters never read. Explore AI Insights acts as an impartial, automated policy auditor:
+          </p>
+
+          <div className="space-y-3 text-xs">
+            <div className="p-4 rounded-xl bg-[#141414] space-y-1.5">
+              <div className="flex items-center gap-2 text-white font-medium">
+                <CheckCircle2 className="w-3.5 h-3.5 text-neutral-400" />
+                <span>Step A: Ingestion & Pledge Extraction</span>
+              </div>
+              <p className="text-neutral-400 text-xs">
+                The pipeline ingests candidate manifestos, speeches, and campaign whitepapers. It extracts discrete, verifiable commitments (e.g., "50% campus cafeteria subsidy", "gigabit fiber links", "solar inverter hubs") and tags them by domain (Welfare, Infrastructure, Academics).
+              </p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-[#141414] space-y-1.5">
+              <div className="flex items-center gap-2 text-white font-medium">
+                <CheckCircle2 className="w-3.5 h-3.5 text-neutral-400" />
+                <span>Step B: Budget Feasibility Scoring (0 to 100)</span>
+              </div>
+              <p className="text-neutral-400 text-xs">
+                The auditor cross-references proposed expenditures against institutional balance sheets (student levy collections, SACCO liquidity reserves, or DAO treasury capacity). It flags fiscal deficit risks, unfunded liabilities, and administrative dependencies.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-[#141414] space-y-1.5">
+              <div className="flex items-center gap-2 text-white font-medium">
+                <CheckCircle2 className="w-3.5 h-3.5 text-neutral-400" />
+                <span>Step C: Natural-Language Voter Q&A Console</span>
+              </div>
+              <p className="text-neutral-400 text-xs">
+                Voters can ask conversational questions in the auditor console (e.g., "Does Amina have funding for campus Wi-Fi?" or "What are Kiprono's biggest risks?"). The AI responds with objective, cited breakdowns comparing candidates side by side.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-[#141414] space-y-1.5">
+              <div className="flex items-center gap-2 text-white font-medium">
+                <CheckCircle2 className="w-3.5 h-3.5 text-neutral-400" />
+                <span>Step D: Zero-Authority Security Boundary</span>
+              </div>
+              <p className="text-neutral-400 text-xs">
+                Per Kura's strict threat model in SECURITY.md, the AI Auditor is strictly read-only. It has zero signing keys, cannot submit or modify votes, and cannot access private voter credentials.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 3: Celina MCP API */}
         <section className="space-y-4">
           <div className="flex items-center gap-2 text-white">
             <Terminal className="w-4 h-4 text-neutral-400" />
-            <h2 className="text-lg font-medium">2. Intelligence & Tool Layer (Celina API)</h2>
+            <h2 className="text-lg font-medium">3. Intelligence & Tool Gateway (Celina API)</h2>
           </div>
           <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-            Celina (developed by CNV Labs, <a href="https://usecelina.xyz" target="_blank" rel="noreferrer" className="text-white underline">usecelina.xyz</a>) is a Model Context Protocol (MCP) server and REST API connecting AI agents to the Celo blockchain. Kura consumes 3 primary Celina tools:
+            Celina (developed by CNV Labs, <a href="https://usecelina.xyz" target="_blank" rel="noreferrer" className="text-white underline">usecelina.xyz</a>) is the Model Context Protocol (MCP) server and REST gateway that gives Kura AI agents and voters structured access to Celo:
           </p>
           <div className="space-y-3 text-xs font-mono">
             <div className="p-3.5 rounded-xl bg-[#141414] space-y-1">
               <span className="text-white font-medium">POST /v1/verify_gooddollar_identity</span>
               <p className="text-neutral-400 font-sans text-xs">
-                Queries GoodDollar's decentralized identity registry on Celo. Verifies whether an address has completed biometric liveness (FaceAuth V3) and holds active Universal Basic Income (UBI) entitlement.
+                Queries GoodDollar's biometric identity registry on Celo. Verifies whether an address has active FaceAuth status and UBI entitlement to enforce 1 human = 1 vote.
               </p>
             </div>
             <div className="p-3.5 rounded-xl bg-[#141414] space-y-1">
@@ -116,7 +190,7 @@ export const HowItWorksPage: React.FC = () => {
             <div className="p-3.5 rounded-xl bg-[#141414] space-y-1">
               <span className="text-white font-medium">POST /v1/get_token_balances</span>
               <p className="text-neutral-400 font-sans text-xs">
-                Validates voter stake or community token holdings for token-weighted governance where configured.
+                Validates voter stake or community token holdings (CELO, cUSD, cKES) for cooperative governance qualification.
               </p>
             </div>
           </div>
@@ -174,35 +248,22 @@ export const HowItWorksPage: React.FC = () => {
           )}
         </section>
 
-        {/* Layer 3: AI Manifesto Auditor */}
+        {/* Section 4: Celo Blockchain Settlement */}
         <section className="space-y-4">
           <div className="flex items-center gap-2 text-white">
-            <Bot className="w-4 h-4 text-neutral-400" />
-            <h2 className="text-lg font-medium">3. Autonomous AI Manifesto Auditor</h2>
+            <Cpu className="w-4 h-4 text-neutral-400" />
+            <h2 className="text-lg font-medium">4. Blockchain Settlement Layer (Celo)</h2>
           </div>
           <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-            Candidate manifestos are parsed into structured claims, pledges, and proposed budgets. An objective evaluation model cross-references pledged capital expenditures against available treasury resources to generate:
+            Kura settles all certified ballots on Celo. Celo is chosen for its sub-cent gas fees (~$0.001 per vote), carbon-negative footprint, 1-block finality (~5 seconds), and native support for local stablecoins (cUSD, cKES, cEUR).
           </p>
-          <ul className="space-y-2 text-xs sm:text-sm text-neutral-400 list-disc list-inside">
-            <li><strong className="text-neutral-200">Budget Feasibility Rating (0–100):</strong> Evaluates if revenues support ongoing operational costs.</li>
-            <li><strong className="text-neutral-200">Risk Flags:</strong> Detects unfunded promises, administrative bottlenecks, or regulatory conflicts.</li>
-            <li><strong className="text-neutral-200">Zero-Authority Guardrail:</strong> Per Kura's security model, the AI has no signing authority, no write access, and cannot cast or modify votes.</li>
-          </ul>
-        </section>
-
-        {/* Layer 4: Cryptographic Ballots */}
-        <section className="space-y-4">
-          <div className="flex items-center gap-2 text-white">
-            <ShieldCheck className="w-4 h-4 text-neutral-400" />
-            <h2 className="text-lg font-medium">4. Sybil Resistance & Inclusion Proofs</h2>
+          <div className="p-4 rounded-xl bg-[#141414] text-xs font-mono text-neutral-300 space-y-1.5">
+            <div className="text-neutral-500 text-[11px] uppercase tracking-wider">Parameters:</div>
+            <div>* Consensus: Proof of Stake (BFT with 110 validators)</div>
+            <div>* Chain ID: 42220 (Celo Mainnet) / 44787 (Alfajores Testnet)</div>
+            <div>* Average Transaction Cost: &lt; $0.001 USD</div>
+            <div>* Cryptographic Receipt: keccak256(ballotId + electionSalt)</div>
           </div>
-          <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-            Each vote generates an anonymized hash:
-            <code className="text-xs font-mono text-neutral-300 bg-white/[0.06] px-1.5 py-0.5 rounded mx-1">
-              voterHash = keccak256(voterAddress + electionSalt)
-            </code>
-            This prevents voter coercion while allowing voters to mathematically prove that their ballot was included in the block without revealing their individual choice.
-          </p>
         </section>
 
         {/* Next Steps CTA */}

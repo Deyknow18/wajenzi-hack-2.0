@@ -2,11 +2,11 @@ import { Election, VoterPersona } from '../types';
 
 export const INITIAL_ELECTIONS: Election[] = [
   {
-    id: 'uon-guild-2026',
-    title: 'University Student Guild Presidential Election',
+    id: 'chuka-guild-2026',
+    title: 'Chuka University Student Guild Election',
     category: 'university',
-    entity: 'Nairobi University Student Association',
-    description: 'Annual election for the Student Executive Council representing 45,000 undergraduate and postgraduate students.',
+    entity: 'Chuka University Student Association',
+    description: 'Annual election for the Student Executive Council representing students across Chuka University campuses.',
     status: 'active',
     totalVotes: 1420,
     quorum: 2500,

@@ -136,9 +136,9 @@ export const PitchDeckPage: React.FC = () => {
             <div className={`p-2 rounded-xl w-fit ${isLightMode ? 'bg-neutral-200 text-neutral-800' : 'bg-white/[0.06] text-neutral-200'}`}>
               <Bot className="w-5 h-5" />
             </div>
-            <h4 className={`text-sm font-medium ${isLightMode ? 'text-neutral-900' : 'text-white'}`}>1. AI Policy Auditor</h4>
+            <h4 className={`text-sm font-medium ${isLightMode ? 'text-neutral-900' : 'text-white'}`}>1. Explore AI Insights</h4>
             <p className={`text-xs leading-relaxed ${isLightMode ? 'text-neutral-600' : 'text-neutral-400'}`}>
-              Translates 40-page PDFs into plain English. Calculates budget feasibility ratings and flags unfunded campaign claims.
+              Translates 40-page PDFs into plain English. Calculates budget feasibility ratings and flags unfunded campaign claims with zero bias.
             </p>
           </div>
 
@@ -146,9 +146,9 @@ export const PitchDeckPage: React.FC = () => {
             <div className={`p-2 rounded-xl w-fit ${isLightMode ? 'bg-emerald-100 text-emerald-800' : 'bg-emerald-950/60 text-emerald-400'}`}>
               <ShieldCheck className="w-5 h-5" />
             </div>
-            <h4 className={`text-sm font-medium ${isLightMode ? 'text-neutral-900' : 'text-white'}`}>2. GoodDollar Sybil Gate</h4>
+            <h4 className={`text-sm font-medium ${isLightMode ? 'text-neutral-900' : 'text-white'}`}>2. Zero-Crypto Onboarding</h4>
             <p className={`text-xs leading-relaxed ${isLightMode ? 'text-neutral-600' : 'text-neutral-400'}`}>
-              Powered by Celina (usecelina.xyz). Ensures every wallet belongs to an authentic, unique living person via biometric liveness. No bots.
+              1-tap Face scan or Mobile Phone number. Powered by GoodDollar & Celo SocialConnect via Celina. Zero wallets, zero seed phrases.
             </p>
           </div>
 
@@ -158,7 +158,7 @@ export const PitchDeckPage: React.FC = () => {
             </div>
             <h4 className={`text-sm font-medium ${isLightMode ? 'text-neutral-900' : 'text-white'}`}>3. Celo Settlement</h4>
             <p className={`text-xs leading-relaxed ${isLightMode ? 'text-neutral-600' : 'text-neutral-400'}`}>
-              Sub-cent transactions (~$0.001) yield an open, live mathematical audit ledger that anyone can independently verify.
+              Sub-cent transactions (&lt;$0.001) yield an open, live mathematical audit ledger that anyone can independently verify.
             </p>
           </div>
         </div>
@@ -220,35 +220,35 @@ export const PitchDeckPage: React.FC = () => {
       ),
     },
 
-    // Slide 6: Pilot Validation
+    // Slide 6: Pilot Validation (Trending Polls)
     {
-      badge: 'Traction & Pilots / Slide 06',
-      title: 'Validated with 3 Pilot Models',
+      badge: 'Trending Polls & Traction / Slide 06',
+      title: 'Validated with 3 Live Poll Models',
       subtitle: 'Over 4,460 verified ballots tested across three real-world sectors.',
       tagline: 'Zero Sybil breaches. 100% mathematical auditability.',
       content: (
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
           <div className={`p-5 rounded-2xl space-y-2 ${isLightMode ? 'bg-neutral-50 border border-neutral-200 shadow-sm' : 'bg-[#141414]'}`}>
-            <div className="text-xs font-mono text-neutral-500 uppercase">Sector 01: Campus</div>
-            <h4 className={`text-sm font-medium ${isLightMode ? 'text-neutral-900' : 'text-white'}`}>Nairobi Student Guild</h4>
+            <div className="text-xs font-mono text-neutral-500 uppercase">Poll 01: Campus</div>
+            <h4 className={`text-sm font-medium ${isLightMode ? 'text-neutral-900' : 'text-white'}`}>Chuka University Student Guild</h4>
             <div className={`text-xl font-mono ${isLightMode ? 'text-neutral-900' : 'text-white'}`}>1,420 votes</div>
             <p className={`text-xs ${isLightMode ? 'text-neutral-600' : 'text-neutral-400'}`}>
-              Compared 3 candidates on Wi-Fi upgrades vs dining subsidies. Flagged a 300% fee deficit risk.
+              Compared 3 candidates on gigabit library Wi-Fi vs dining subsidies. Flagged a 300% fee deficit risk.
             </p>
           </div>
 
           <div className={`p-5 rounded-2xl space-y-2 ${isLightMode ? 'bg-neutral-50 border border-neutral-200 shadow-sm' : 'bg-[#141414]'}`}>
-            <div className="text-xs font-mono text-neutral-500 uppercase">Sector 02: Cooperatives</div>
-            <h4 className={`text-sm font-medium ${isLightMode ? 'text-neutral-900' : 'text-white'}`}>Wajenzi SACCO Board</h4>
+            <div className="text-xs font-mono text-neutral-500 uppercase">Poll 02: Cooperatives</div>
+            <h4 className={`text-sm font-medium ${isLightMode ? 'text-neutral-900' : 'text-white'}`}>Wajenzi Cooperative (SACCO)</h4>
             <div className={`text-xl font-mono ${isLightMode ? 'text-neutral-900' : 'text-white'}`}>890 votes</div>
             <p className={`text-xs ${isLightMode ? 'text-neutral-600' : 'text-neutral-400'}`}>
-              Supervised loan policies and cUSD/cKES reserve hedging. Prevented leveraged land risk.
+              Supervised loan policies and cUSD/cKES reserve hedging. Prevented leveraged land insolvency risk.
             </p>
           </div>
 
           <div className={`p-5 rounded-2xl space-y-2 ${isLightMode ? 'bg-neutral-50 border border-neutral-200 shadow-sm' : 'bg-[#141414]'}`}>
-            <div className="text-xs font-mono text-neutral-500 uppercase">Sector 03: Grants</div>
-            <h4 className={`text-sm font-medium ${isLightMode ? 'text-neutral-900' : 'text-white'}`}>Pan-African Tech Grant</h4>
+            <div className="text-xs font-mono text-neutral-500 uppercase">Poll 03: Grants</div>
+            <h4 className={`text-sm font-medium ${isLightMode ? 'text-neutral-900' : 'text-white'}`}>Pan-African Open Source DAO</h4>
             <div className={`text-xl font-mono ${isLightMode ? 'text-neutral-900' : 'text-white'}`}>2,150 votes</div>
             <p className={`text-xs ${isLightMode ? 'text-neutral-600' : 'text-neutral-400'}`}>
               Allocated 100,000 cUSD across open-source hardware, AI voice health, and drip irrigation teams.
@@ -299,49 +299,56 @@ export const PitchDeckPage: React.FC = () => {
     // Slide 8: Competitive Advantage
     {
       badge: 'Competitive Matrix / Slide 08',
-      title: 'Why Kura Wins',
-      subtitle: 'Bridging the gap between Web2 usability and Web3 trust.',
-      tagline: 'Zero paper friction. Zero bot fraud.',
+      title: 'Why Kura Wins vs Existing Tools',
+      subtitle: 'The only platform combining zero-crypto consumer UX with mathematical trust.',
+      tagline: 'Zero paper friction. Zero bot fraud. Zero plutocracy.',
       content: (
         <div className={`p-5 rounded-2xl text-xs font-sans text-left overflow-x-auto ${isLightMode ? 'bg-neutral-50 border border-neutral-200 shadow-sm' : 'bg-[#141414]'}`}>
           <table className="w-full border-collapse">
             <thead>
               <tr className={`border-b text-[11px] ${isLightMode ? 'border-neutral-200 text-neutral-500' : 'border-white/[0.08] text-neutral-400'}`}>
-                <th className="py-2.5 pr-4">Feature</th>
-                <th className={`py-2.5 px-4 font-semibold ${isLightMode ? 'text-neutral-900' : 'text-white'}`}>Kura (Celo + Celina)</th>
-                <th className="py-2.5 px-4">Paper Ballots</th>
-                <th className="py-2.5 px-4">Google Forms / Web2</th>
-                <th className="py-2.5 pl-4">Snapshot / DAOs</th>
+                <th className="py-2.5 pr-4 text-left">Feature</th>
+                <th className={`py-2.5 px-4 font-semibold text-left ${isLightMode ? 'text-neutral-900' : 'text-white'}`}>Kura (Celo + Celina)</th>
+                <th className="py-2.5 px-4 text-left">Snapshot / Tally</th>
+                <th className="py-2.5 px-4 text-left">Google Forms</th>
+                <th className="py-2.5 pl-4 text-left">Campus Portals / Paper</th>
               </tr>
             </thead>
             <tbody className={`divide-y ${isLightMode ? 'divide-neutral-200 text-neutral-700' : 'divide-white/[0.04] text-neutral-300'}`}>
               <tr>
-                <td className={`py-2.5 pr-4 font-medium ${isLightMode ? 'text-neutral-900' : 'text-white'}`}>Sybil / Bot Resistance</td>
-                <td className="py-2.5 px-4 text-emerald-600 dark:text-emerald-400 font-semibold">GoodDollar FaceAuth via Celina</td>
-                <td className="py-2.5 px-4 text-neutral-500">Physical ID (Slow)</td>
-                <td className="py-2.5 px-4 text-rose-600 dark:text-rose-400">None (Easy to bot)</td>
-                <td className="py-2.5 px-4 text-neutral-500">Token-Weighted only</td>
+                <td className={`py-2.5 pr-4 font-medium ${isLightMode ? 'text-neutral-900' : 'text-white'}`}>Voter Onboarding</td>
+                <td className="py-2.5 px-4 text-emerald-600 dark:text-emerald-400 font-semibold">1-Tap Face or Phone (0 crypto setup)</td>
+                <td className="py-2.5 px-4 text-neutral-500">MetaMask, seed phrases, gas</td>
+                <td className="py-2.5 px-4 text-neutral-500">Gmail login required</td>
+                <td className="py-2.5 pl-4 text-neutral-500">Clumsy portal logins / queues</td>
+              </tr>
+              <tr>
+                <td className={`py-2.5 pr-4 font-medium ${isLightMode ? 'text-neutral-900' : 'text-white'}`}>Democratic Model</td>
+                <td className="py-2.5 px-4 text-emerald-600 dark:text-emerald-400 font-semibold">1 Human = 1 Vote (Biometric)</td>
+                <td className="py-2.5 px-4 text-rose-600 dark:text-rose-400">Plutocracy (1 Token = 1 Vote)</td>
+                <td className="py-2.5 px-4 text-rose-600 dark:text-rose-400">1 Form entry (Easily spoofed)</td>
+                <td className="py-2.5 pl-4 text-neutral-500">1 Student/Member account</td>
               </tr>
               <tr>
                 <td className={`py-2.5 pr-4 font-medium ${isLightMode ? 'text-neutral-900' : 'text-white'}`}>AI Policy Auditor</td>
-                <td className="py-2.5 px-4 text-emerald-600 dark:text-emerald-400 font-semibold">Built-In Objective AI</td>
+                <td className="py-2.5 px-4 text-emerald-600 dark:text-emerald-400 font-semibold">Explore AI Insights (Built-in)</td>
+                <td className="py-2.5 px-4 text-neutral-500">None (Voters read forum posts)</td>
                 <td className="py-2.5 px-4 text-neutral-500">None</td>
-                <td className="py-2.5 px-4 text-neutral-500">None</td>
-                <td className="py-2.5 px-4 text-neutral-500">None</td>
+                <td className="py-2.5 pl-4 text-neutral-500">None (Slogans and loud rallies)</td>
               </tr>
               <tr>
-                <td className={`py-2.5 pr-4 font-medium ${isLightMode ? 'text-neutral-900' : 'text-white'}`}>Transaction Cost</td>
-                <td className="py-2.5 px-4 text-emerald-600 dark:text-emerald-400 font-semibold">&lt; $0.001</td>
-                <td className="py-2.5 px-4 text-neutral-500">High printing costs</td>
+                <td className={`py-2.5 pr-4 font-medium ${isLightMode ? 'text-neutral-900' : 'text-white'}`}>Tally Integrity</td>
+                <td className="py-2.5 px-4 text-emerald-600 dark:text-emerald-400 font-semibold">Immutable Celo Ledger + Receipt</td>
+                <td className="py-2.5 px-4 text-emerald-600 dark:text-emerald-400">IPFS Signatures</td>
+                <td className="py-2.5 px-4 text-rose-600 dark:text-rose-400">Admin can alter Google Sheet</td>
+                <td className="py-2.5 pl-4 text-rose-600 dark:text-rose-400">Closed database / Box stuffing</td>
+              </tr>
+              <tr>
+                <td className={`py-2.5 pr-4 font-medium ${isLightMode ? 'text-neutral-900' : 'text-white'}`}>Cost per Vote</td>
+                <td className="py-2.5 px-4 text-emerald-600 dark:text-emerald-400 font-semibold">&lt; $0.001 (Sponsored gas)</td>
+                <td className="py-2.5 px-4 text-neutral-500">Free to $5+ (L1/L2 gas)</td>
                 <td className="py-2.5 px-4 text-neutral-500">Free (Centralized)</td>
-                <td className="py-2.5 px-4 text-neutral-500">Free to High</td>
-              </tr>
-              <tr>
-                <td className={`py-2.5 pr-4 font-medium ${isLightMode ? 'text-neutral-900' : 'text-white'}`}>Tamper-Proof Tally</td>
-                <td className="py-2.5 px-4 text-emerald-600 dark:text-emerald-400 font-semibold">Immutable on Celo</td>
-                <td className="py-2.5 px-4 text-rose-600 dark:text-rose-400">Prone to stuffing</td>
-                <td className="py-2.5 px-4 text-rose-600 dark:text-rose-400">Admin can edit rows</td>
-                <td className="py-2.5 px-4 text-emerald-600 dark:text-emerald-400">Yes</td>
+                <td className="py-2.5 pl-4 text-neutral-500">$2,000+ per election (printing)</td>
               </tr>
             </tbody>
           </table>

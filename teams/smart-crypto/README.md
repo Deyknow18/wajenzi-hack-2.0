@@ -12,11 +12,9 @@ Paste a wallet address and Smart Crypto tells you, in plain words, whether it lo
 
 ## Team
 
-TODO: 2–3 members.
-
-- Name, role, GitHub: your-handle
-- Name, role, GitHub: your-handle
-- Name, role, GitHub: your-handle
+- Keith ([Keithclinton](https://github.com/Keithclinton))
+- Claire Mutindi ([claire-bit](https://github.com/claire-bit))
+- Robert ([dev-roba](https://github.com/dev-roba))
 
 ## The problem
 

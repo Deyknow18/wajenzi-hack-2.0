@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lisafi — Visual Learning</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif; user-select: none; }
+    body {
+      margin: 0; height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%);
+      text-align: center; overflow: hidden; position: relative;
+    }
+
+    /* Heart Score Badge */
+    .score-badge {
+      position: fixed; top: 20px; right: 24px;
+      background: #FFF; border: 4px solid #FF477E; border-radius: 30px;
+      padding: 10px 22px; font-size: 1.6rem; font-weight: bold; color: #FF477E;
+      box-shadow: 0 6px 0 rgba(255, 71, 126, 0.25); z-index: 20;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .screen { display: none; flex-direction: column; align-items: center; gap: 24px; width: 90%; max-width: 800px; }
+    .active { display: flex; animation: popIn 0.4s ease; }
+
+    h1 { font-size: 4.5rem; color: #FF477E; margin: 0; text-shadow: 3px 3px 0px #FFF; letter-spacing: 3px; }
+    p.subtitle { font-size: 2rem; color: #2B2D42; margin: 0; font-weight: bold; }
+
+    /* Animated Buttons */
+    .btn-play {
+      background: #06D6A0; color: white; border: 6px solid #FFF; border-radius: 50px;
+      padding: 25px 60px; font-size: 2.5rem; font-weight: bold; cursor: pointer;
+      box-shadow: 0 10px 0 #049A73; animation: pulse 1.5s infinite;
+    }
+    .btn-play:active { transform: translateY(6px); box-shadow: 0 4px 0 #049A73; }
+
+    .choice-row { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; }
+    .choice-card {
+      width: 260px; height: 260px; border-radius: 35px; border: 8px solid #FFF;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 2.2rem; font-weight: bold; color: #FFF; cursor: pointer;
+      box-shadow: 0 12px 0 rgba(0,0,0,0.15); transition: transform 0.2s;
+      animation: float 2.5s ease-in-out infinite;
+    }
+    .choice-card:hover { transform: scale(1.06); }
+    .fruit-btn { background: #FF9F1C; }
+    .shape-btn { background: #3A86FF; animation-delay: 0.5s; }
+
+    /* Page 3 2-Option Grid */
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; width: 100%; }
+    .item-card {
+      background: #FFF; border-radius: 30px; padding: 28px; border: 6px solid #FFD166;
+      box-shadow: 0 10px 0 #E0B145; cursor: pointer; transition: transform 0.15s;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 230px;
+    }
+    .item-card:active { transform: scale(0.95); }
+    .visual { font-size: 5.5rem; line-height: 1.1; }
+    .label { font-size: 2rem; font-weight: bold; color: #2B2D42; margin-top: 12px; }
+
+    .btn-back {
+      background: #EF476F; color: white; border: 4px solid #FFF; border-radius: 30px;
+      padding: 12px 30px; font-size: 1.4rem; font-weight: bold; cursor: pointer;
+    }
+
+    /* Animated Heart Reward Overlay */
+    .heart-reward {
+      position: fixed; inset: 0; display: none; flex-direction: column;
+      align-items: center; justify-content: center; pointer-events: none; z-index: 50;
+    }
+    .heart-reward.show { display: flex; }
+    .heart-svg {
+      width: 170px; height: 170px;
+      animation: heartBurst 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      filter: drop-shadow(0 12px 18px rgba(255, 71, 126, 0.45));
+    }
+    .reward-text {
+      margin-top: 10px; background: #FFF; color: #FF477E; border: 4px solid #FF477E;
+      border-radius: 25px; padding: 8px 24px; font-size: 2rem; font-weight: bold;
+      animation: popIn 0.35s ease;
+    }
+
+    @keyframes heartBurst {
+      0% { transform: scale(0.2) translateY(30px); opacity: 0; }
+      45% { transform: scale(1.25) translateY(-15px); opacity: 1; }
+      75% { transform: scale(0.95) translateY(-25px); opacity: 1; }
+      100% { transform: scale(1.1) translateY(-65px); opacity: 0; }
+    }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+  </style>
+</head>
+<body>
+
+  <!-- Reward Points Counter -->
+  <div class="score-badge">
+    <span>❤️</span>
+    <span id="points">0</span>
+  </div>
+
+  <!-- Animated Love Heart Reward -->
+  <div id="heart-reward" class="heart-reward">
+    <svg class="heart-svg" viewBox="0 0 100 100">
+      <path d="M50 88 C50 88 12 62 12 34 C12 20 23 10 36 10 C44 10 48 15 50 20 C52 15 56 10 64 10 C77 10 88 20 88 34 C88 62 50 88 50 88 Z" fill="#FF477E"/>
+    </svg>
+    <div class="reward-text">+1 Heart!</div>
+  </div>
+
+  <!-- PAGE 1: Simple Dashboard -->
+  <div id="page1" class="screen active">
+    <h1>LISAFI</h1>
+    <p class="subtitle">Let's have fun!</p>
+    <button class="btn-play" onclick="goTo('page2', 'Let us have fun! Pick fruits or shapes')">▶ PLAY</button>
+  </div>
+
+  <!-- PAGE 2: Category Selection (2-Option Prompt) -->
+  <div id="page2" class="screen">
+    <p class="subtitle">Pick fruits or  shapes </p>
+    <div class="choice-row">
+      <div class="choice-card fruit-btn" onclick="loadCategory('fruits')">
+        <span style="font-size: 5rem;">🍎</span>
+        <span>FRUITS</span>
+      </div>
+      <div class="choice-card shape-btn" onclick="loadCategory('shapes')">
+        <span style="font-size: 5rem;">⭐</span>
+        <span>SHAPES</span>
+      </div>
+    </div>
+    <button class="btn-back" onclick="goTo('page1', 'Home')">⬅ Home</button>
+  </div>
+
+  <!-- PAGE 3: Visual Learning Cards (2 Options) -->
+  <div id="page3" class="screen">
+    <p id="category-title" class="subtitle"></p>
+    <div id="items-grid" class="grid"></div>
+    <button class="btn-back" onclick="goTo('page2', 'Pick a fruit from two options, or pick a shape from two options.')">⬅ Back</button>
+  </div>
+
+  <script>
+    let points = 0;
+
+    const data = {
+      fruits: [
+        { name: 'Banana', visual: '🍌', color: '#FFD166' },
+        { name: 'Pineapple', visual: '🍍', color: '#F4A261' },
+        { name: 'Mango', visual: '🥭', color: '#FF9F1C' },
+        { name: 'Strawberry', visual: '🍓', color: '#EF476F' }
+      ],
+      shapes: [
+        { name: 'Triangle', visual: '<svg width="95" height="95" viewBox="0 0 100 100"><polygon points="50,10 90,90 10,90" fill="#FF595E"/></svg>', color: '#FF595E' },
+        { name: 'Circle', visual: '<svg width="95" height="95" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#1982C4"/></svg>', color: '#1982C4' },
+        { name: 'Star', visual: '<svg width="95" height="95" viewBox="0 0 100 100"><polygon points="50,5 63,36 96,39 71,61 79,94 50,76 21,94 29,61 4,39 37,36" fill="#FFCA3A"/></svg>', color: '#FFCA3A' },
+        { name: 'Rectangle', visual: '<svg width="110" height="95" viewBox="0 0 120 100"><rect x="10" y="22" width="100" height="56" rx="8" fill="#8AC926"/></svg>', color: '#8AC926' }
+      ]
+    };
+
+    function speak(text) {
+      window.speechSynthesis.cancel();
+      const msg = new SpeechSynthesisUtterance(text);
+      msg.rate = 0.85;
+      msg.pitch = 1.15;
+      window.speechSynthesis.speak(msg);
+    }
+
+    function goTo(pageId, speechText) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      if (speechText) speak(speechText);
+    }
+
+    function showHeartReward() {
+      points += 1;
+      document.getElementById('points').innerText = points;
+      const reward = document.getElementById('heart-reward');
+      reward.classList.remove('show');
+      void reward.offsetWidth; // Restart animation
+      reward.classList.add('show');
+      setTimeout(() => reward.classList.remove('show'), 950);
+    }
+
+    function loadCategory(type) {
+      const grid = document.getElementById('items-grid');
+      const title = document.getElementById('category-title');
+      grid.innerHTML = '';
+
+      // Pick 2 items randomly from the category
+      const shuffled = [...data[type]].sort(() => Math.random() - 0.5);
+      const twoOptions = shuffled.slice(0, 2);
+      const targetItem = twoOptions[Math.floor(Math.random() * twoOptions.length)];
+
+      const promptText = type === 'fruits'
+        ? `Pick fruits: tap the ${targetItem.name}!`
+        : `Pick shapes: tap the ${targetItem.name}!`;
+
+      title.innerText = `Tap the ${targetItem.name}!`;
+
+      twoOptions.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.style.borderColor = item.color;
+        card.innerHTML = `<div class="visual">${item.visual}</div><div class="label">${item.name}</div>`;
+
+        card.onclick = () => {
+          if (item.name === targetItem.name) {
+            showHeartReward();
+            speak(`Great job! That is a ${item.name}. You earned a heart!`);
+            setTimeout(() => loadCategory(type), 1100);
+          } else {
+            speak(`That is a ${item.name}. Try picking the ${targetItem.name}!`);
+          }
+        };
+
+        grid.appendChild(card);
+      });
+
+      goTo('page3', promptText);
+    }
+  </script>
+</body>
+</html>

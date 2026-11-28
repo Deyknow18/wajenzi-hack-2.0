@@ -1,4 +1,4 @@
-// SmartCrypto front end. Talks only to this app's own /api routes; the
+// Smart Crypto front end. Talks only to this app's own /api routes; the
 // browser never sees the Celina or Claude keys.
 
 const UI = {

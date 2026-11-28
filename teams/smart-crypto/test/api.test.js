@@ -116,7 +116,7 @@ test("health check, samples and static page", async () => {
   assert.ok(samples.wallets.length >= 1 && samples.transactions.length >= 1);
   const page = await fetch(`${base}/`);
   assert.equal(page.status, 200);
-  assert.match(await page.text(), /SmartCrypto/);
+  assert.match(await page.text(), /Smart Crypto/);
 });
 
 test("admin page is hidden unless ADMIN_TOKEN is set and given", async () => {

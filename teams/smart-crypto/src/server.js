@@ -21,7 +21,7 @@ const server = app.listen(port, "0.0.0.0", (error) => {
     : process.env.CELINA_API_KEY
       ? "live"
       : "live, but CELINA_API_KEY is not set!";
-  console.log(`SmartCrypto listening on http://localhost:${port}`);
+  console.log(`Smart Crypto listening on http://localhost:${port}`);
   console.log(`  Celina:       ${celina}`);
   console.log(`  AI summaries: ${aiEnabled() ? modelName() : "off (template sentences)"}`);
 });

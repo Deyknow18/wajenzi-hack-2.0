@@ -1,8 +1,8 @@
-# SmartCrypto
+# Smart Crypto
 
 **Check a Celo wallet before you send money, in English or Swahili.**
 
-Paste a wallet address and SmartCrypto tells you, in plain words, whether it looks safe to pay: **green** (looks OK), **yellow** (be careful) or **red** (high risk), with the reasons. Paste a transaction hash and it tells you who sent what to whom, and whether it went through.
+Paste a wallet address and Smart Crypto tells you, in plain words, whether it looks safe to pay: **green** (looks OK), **yellow** (be careful) or **red** (high risk), with the reasons. Paste a transaction hash and it tells you who sent what to whom, and whether it went through.
 
 | | |
 |---|---|
@@ -70,7 +70,7 @@ Plain code decides the verdict, not AI. Claude only rewrites the facts and verdi
 Any red signal makes the result red. Otherwise any yellow signal makes it yellow. A result is green only when there is at least one good sign and nothing worrying. The thresholds live in [src/rules.js](src/rules.js).
 
 ```text
-Browser ──> SmartCrypto container on PrimeCloud ──> Celina API (Celo mainnet facts)
+Browser ──> Smart Crypto container on PrimeCloud ──> Celina API (Celo mainnet facts)
              page + /api/check + /api/tx        └─> Claude API (plain-language summary)
 ```
 
@@ -85,7 +85,7 @@ Browser ──> SmartCrypto container on PrimeCloud ──> Celina API (Celo mai
 You need Node.js 22 or newer.
 
 ```bash
-cd teams/smartcrypto
+cd teams/smart-crypto
 npm install
 npm run demo        # saved sample data, no keys needed: http://localhost:8000
 ```
@@ -100,14 +100,14 @@ npm test            # runs on saved data only: no credits, no AI calls
 With Docker:
 
 ```bash
-docker build -t smartcrypto teams/smartcrypto
-docker run -p 8000:8000 -e USE_FIXTURES=true smartcrypto
+docker build -t smart-crypto teams/smart-crypto
+docker run -p 8000:8000 -e USE_FIXTURES=true smart-crypto
 ```
 
 ## Deploy on PrimeCloud
 
 1. Push this repository to GitHub.
-2. In the PrimeCloud console, create an application from the GitHub repository. Choose your branch and set the Dockerfile path to `teams/smartcrypto/Dockerfile`.
+2. In the PrimeCloud console, create an application from the GitHub repository. Choose your branch and set the Dockerfile path to `teams/smart-crypto/Dockerfile`.
    - If the build fails because it can't find `package.json`, PrimeCloud is building from the repository root. Instead, build the image locally, push it to a registry such as `ghcr.io`, and deploy it with the "container image" option.
 3. Set the target port to `8000` (the app also reads `$PORT`). Use `/healthz` as the health check path.
 4. In the Environment tab, add `CELINA_API_KEY`, and optionally `ANTHROPIC_API_KEY`, `ADMIN_TOKEN` and `CREDIT_LIMIT_DAILY`.
@@ -142,7 +142,7 @@ Each Celina call costs 1 credit, and the free plan has 200 credits a month. A fr
 ## Project layout
 
 ```text
-teams/smartcrypto/
+teams/smart-crypto/
 ├── Dockerfile, .env.example, package.json
 ├── src/
 │   ├── server.js     start-up, port, graceful shutdown

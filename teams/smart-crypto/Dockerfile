@@ -1,5 +1,5 @@
-# SmartCrypto: one container serves the page and the API.
-# Build from this folder:  docker build -t smartcrypto teams/smartcrypto
+# Smart Crypto: one container serves the page and the API.
+# Build from this folder:  docker build -t smart-crypto teams/smart-crypto
 # Set CELINA_API_KEY and ANTHROPIC_API_KEY as environment variables on
 # PrimeCloud, never in this image.
 

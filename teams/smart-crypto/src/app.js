@@ -181,7 +181,7 @@ function adminPage(u) {
   const byTool = Object.entries(u.byTool).sort((a, b) => b[1] - a[1]);
   const recent = u.recent.map((c) => [`${c.at.slice(11, 19)} ${c.tool}`, `${c.status} · ${c.ms}ms${c.charged ? " · 1 credit" : ""}`]);
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SmartCrypto admin</title><meta http-equiv="refresh" content="30">
+<title>Smart Crypto admin</title><meta http-equiv="refresh" content="30">
 <style>body{font:15px/1.5 system-ui,sans-serif;max-width:640px;margin:24px auto;padding:0 16px;color:#1f2328;background:#fff}
 h1{font-size:20px}h2{font-size:16px;margin-top:28px}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #d0d7de}
 th{font-weight:500;color:#59636e;width:55%}.big{font-size:32px;font-weight:600}p{color:#59636e}</style></head><body>

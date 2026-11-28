@@ -1,5 +1,5 @@
 {
-  "name": "smartcrypto",
+  "name": "smart-crypto",
   "version": "0.1.0",
   "private": true,
   "description": "Check a Celo wallet before you send money, or see what a transaction did, in plain English or Swahili.",

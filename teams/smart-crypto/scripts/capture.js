@@ -10,10 +10,10 @@
 
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { CelinaError, FIXTURES_DIR, fetchCatalog, fetchTool, fixtureName } from "../src/celina.js";
+import { CelinaError, FIXTURES_DIR, fetchCatalog, fetchTool, fixtureName, isNotFound } from "../src/celina.js";
 import { ADDRESS_RE, TX_HASH_RE } from "../src/format.js";
 
-const DEFAULT_SYMBOLS = ["CELO", "USDm", "USDC", "USDT", "USAT"];
+const DEFAULT_SYMBOLS = ["CELO", "USDm", "KESm", "USDC", "USDT", "USAT"];
 // The Celina tools this app calls, and the inputs it sends to each.
 const USED_TOOLS = {
   get_account: ["address"],
@@ -85,15 +85,26 @@ function fail(message) {
 const calls = plan();
 console.log(`Making ${calls.length} Celina call(s), ${calls.length} credit(s).`);
 
+async function save(tool, args, data) {
+  const file = path.join(FIXTURES_DIR, tool, `${fixtureName(args)}.json`);
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, `${JSON.stringify(data, null, 2)}\n`);
+  return path.relative(process.cwd(), file);
+}
+
 let failures = 0;
 for (const [tool, args] of calls) {
   try {
     const data = await fetchTool(tool, args);
-    const file = path.join(FIXTURES_DIR, tool, `${fixtureName(args)}.json`);
-    await mkdir(path.dirname(file), { recursive: true });
-    await writeFile(file, `${JSON.stringify(data, null, 2)}\n`);
-    console.log(`\n${tool} ${JSON.stringify(args)}\n${JSON.stringify(data, null, 2)}\nSaved ${path.relative(process.cwd(), file)}`);
+    const file = await save(tool, args, data);
+    console.log(`\n${tool} ${JSON.stringify(args)}\n${JSON.stringify(data, null, 2)}\nSaved ${file}`);
   } catch (err) {
+    if (isNotFound(err)) {
+      // "No record" is a real answer (and it cost a credit), so keep it as a fixture too.
+      const file = await save(tool, args, { __error: { status: err.status, message: err.message } });
+      console.log(`\n${tool} ${JSON.stringify(args)}: no record (${err.status} ${err.message})\nSaved ${file}`);
+      continue;
+    }
     failures += 1;
     const detail = err instanceof CelinaError ? `${err.status} ${err.message}` : err.message;
     console.error(`\n${tool} ${JSON.stringify(args)} failed: ${detail}`);

@@ -10,15 +10,16 @@ Saved Celina responses. With `USE_FIXTURES=true` (or `npm run demo`), the app re
 ```text
 fixtures/<tool>/<address, hash or symbol, lowercased>.json
 fixtures/<tool>/_default.json   used when there is no file for that address
+fixtures/_catalog.json          Celina's live tool list (GET /v1/tools)
 ```
 
-`_default.json` describes a brand-new, empty wallet, so any address you type in fixture mode gets a "Be careful" result.
+A file shaped like `{ "__error": { "status": 400, "message": "..." } }` replays a Celina error. For example, `get_agentkarma_reputation/_default.json` replays the 400 "Not found" that Celina returns for an address with no AgentKarma record.
 
-## These first files are synthetic
+## Where they came from
 
-The Celina docs describe each tool's result in words but give no example JSON, so these files were written from those descriptions. Their field names are educated guesses, and the `0x1111…`, `0x3333…` and `0xaaaa…` values are placeholders, not real wallets.
+Every file for a specific address, hash or symbol is a real response from Celina's API on Celo mainnet, captured on 2026-11-28. The `_default.json` files were written by hand in the same shape, and describe an unused wallet.
 
-Replace them with real responses as soon as you have a Celina key:
+## Capture more
 
 ```bash
 npm run capture -- catalog                      # free: confirms tool names and inputs
@@ -28,8 +29,4 @@ npm run capture -- tokens                       # 1 credit per symbol in TOKEN_S
 npm run capture -- get_account address=0x...    # any single tool, 1 credit
 ```
 
-Each command prints the response and saves it here. Then:
-
-1. Compare the real field names with what [src/facts.js](../src/facts.js) and [src/tx.js](../src/tx.js) read, and tighten the readers.
-2. Put the same addresses and hash into [src/samples.js](../src/samples.js), so fixture mode and live mode match.
-3. Delete the placeholder files.
+Each command prints the response and saves it here. Add new sample addresses to [src/samples.js](../src/samples.js) so the page offers them.

@@ -1,1 +1,7 @@
-{ "balance": { "wei": "0", "formatted": "0" }, "nonce": 0, "isContract": false }
+{
+  "network": "mainnet",
+  "balanceWei": "0",
+  "balanceCelo": 0,
+  "nonce": 0,
+  "isContract": false
+}

@@ -16,7 +16,12 @@ export async function checkWallet(address) {
   // Lowercase addresses skip checksum validation, so mixed-case typos can't be rejected after charging.
   const args = { address: address.toLowerCase() };
   const names = Object.keys(TOOLS);
-  const results = await Promise.allSettled(names.map((name) => callTool(TOOLS[name], args)));
+  const results = await Promise.allSettled(
+    names.map((name) =>
+      // AgentKarma has no record for most wallets: Celina answers 400 "Not found". Treat that as "no record".
+      callTool(TOOLS[name], args, name === "reputation" ? { notFoundAs: null } : {}),
+    ),
+  );
   const byName = Object.fromEntries(names.map((name, i) => [name, results[i]]));
 
   // Without the account there is nothing to judge. The other three can fail and the check still works.

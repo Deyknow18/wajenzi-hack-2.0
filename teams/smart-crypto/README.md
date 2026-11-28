@@ -23,9 +23,9 @@ More people now get paid and send money in stablecoins on Celo. One wrong addres
 ## Try it in 30 seconds
 
 1. Open the live demo link above.
-2. Tap a sample: **Active, verified wallet** shows green, **Low-reputation wallet** shows red, and **Brand-new wallet** shows yellow.
+2. Tap a sample: **Busy wallet, good reputation** shows green, while **Brand-new wallet** and **Token contract (USDm)** show yellow. All the samples are real Celo mainnet addresses.
 3. Tap **SW** at the top to read the same result in Kiswahili.
-4. Open **Explain a transaction** and tap **Stablecoin payment**.
+4. Open **Explain a transaction** and tap **USDT payment**.
 
 Or type any Celo mainnet address. A result is saved for 15 minutes, so checking it again is instant.
 
@@ -40,9 +40,9 @@ Each wallet check makes four Celina API calls on Celo mainnet at the same time:
 | `get_account` | Transactions sent, CELO balance, whether it's a smart contract | Brand-new wallets and contracts get a warning; active wallets count in their favour |
 | `get_stablecoin_balances` | USDm, USDC, USDT and other stablecoin holdings | Shown for context |
 | `check_humanness` | Verified as a unique human by Self or GoodDollar | Counts in the wallet's favour |
-| `get_agentkarma_reputation` | AgentKarma reputation score | A low score makes the verdict red |
+| `get_agentkarma_reputation` | AgentKarma reputation score, out of 100 | A low score makes the verdict red |
 
-The transaction explainer uses `get_transaction` (the transaction and its receipt) and `get_token_info` (token symbols and decimals), then reads the token transfers out of the receipt.
+The transaction explainer uses `get_transaction` (sender, recipient, call data, block and status) and `get_token_info` (each token's contract address and decimals). A direct payment is a call to a token's `transfer` function, so we decode who was paid and how much straight from the call data. It recognises CELO, USDm, KESm, USDC, USDT and USAT.
 
 ### PrimeCloud: hosting
 
@@ -56,13 +56,13 @@ Plain code decides the verdict, not AI. Claude only rewrites the facts and verdi
 
 | Signal | Effect |
 |---|---|
-| AgentKarma reputation below 30% | **Red** |
+| AgentKarma reputation below 30/100 | **Red** |
 | Brand-new wallet (never sent a transaction) | **Yellow** |
 | Fewer than 5 transactions sent | **Yellow** |
 | It's a smart contract, not a person's wallet | **Yellow** |
 | 5 or more transactions sent | Good sign |
 | Verified human (Self or GoodDollar) | Good sign |
-| Reputation 70% or higher | Good sign |
+| AgentKarma reputation 70/100 or higher | Good sign |
 | Balances, missing reputation record | Shown, no effect |
 
 Any red signal makes the result red. Otherwise any yellow signal makes it yellow. A result is green only when there is at least one good sign and nothing worrying. The thresholds live in [src/rules.js](src/rules.js).
@@ -76,7 +76,8 @@ Browser ──> Smart Crypto container on PrimeCloud ──> Celina API (Celo ma
 
 - Celo mainnet only, because that is what Celina's API reads.
 - A green result is a guide, not a guarantee. A scammer can use a wallet that looks normal.
-- Most wallets have no humanness or reputation record yet, so many honest wallets show yellow.
+- Most wallets have no humanness or reputation record yet, so the verdict often rests on activity alone.
+- The transaction explainer reads direct payments: CELO sends and token `transfer` calls. For anything else, such as a swap, it says a contract was called but can't list what moved, because Celina's `get_transaction` doesn't return the event logs.
 
 ## Run it yourself
 
@@ -126,11 +127,12 @@ The PrimeCloud trial lasts 72 hours, and trial containers sleep after 15 minutes
 | `ADMIN_TOKEN` | none | Turns on `/admin?token=…`, a page counting credits used |
 | `LLM_MODEL` | `claude-opus-5-5` | Claude model for summaries |
 | `LLM_TIMEOUT_MS` | `5000` | How long to wait for the AI before falling back to the template |
-| `TOKEN_SYMBOLS` | `CELO,USDm,USDC,USDT,USAT` | Tokens the transaction explainer can name |
+| `TOKEN_SYMBOLS` | `CELO,USDm,KESm,USDC,USDT,USAT` | Tokens the transaction explainer can name |
+| `CELINA_CONCURRENCY` | `1` | Celina calls at once. Celina returned errors to parallel calls, so the default is one at a time |
 
 ### Celina credits
 
-Each Celina call costs 1 credit, and the free plan has 200 credits a month. A fresh wallet check uses 4 credits, so the free plan covers about 50 new wallets. Several things stretch that:
+Each Celina call costs 1 credit, and the free plan has 200 credits a month. A fresh wallet check uses 4 credits (a "no reputation record" answer costs a credit too), so the free plan covers about 50 new wallets. Explaining a transaction costs 1 credit, plus 6 once per restart to load the token list. Several things stretch that:
 
 - Results are cached for 15 minutes, and token details until restart, so repeat checks are free.
 - Each visitor can make about 10 checks a minute.

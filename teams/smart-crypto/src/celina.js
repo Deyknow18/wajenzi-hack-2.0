@@ -85,9 +85,11 @@ const inflight = new Map();
  * Call a Celina tool through the cache.
  * ttlMs: number, Infinity, or a function (data) => number, so callers can cache
  * confirmed transactions forever but pending ones only briefly.
+ * notFoundAs: if set, a 400 "Not found" answer (which still costs a credit)
+ * becomes this value and is cached like a normal result.
  * Returns { data, cached, fetchedAt }.
  */
-export async function callTool(tool, args = {}, { ttlMs = DEFAULT_TTL_MS } = {}) {
+export async function callTool(tool, args = {}, { ttlMs = DEFAULT_TTL_MS, notFoundAs } = {}) {
   const key = `${tool}:${JSON.stringify(args)}`;
   const hit = cache.get(key);
   if (hit) return { ...hit, cached: true };
@@ -96,7 +98,13 @@ export async function callTool(tool, args = {}, { ttlMs = DEFAULT_TTL_MS } = {})
   if (inflight.has(key)) return inflight.get(key);
 
   const pending = (async () => {
-    const data = usingFixtures() ? await readFixture(tool, args) : await fetchTool(tool, args);
+    let data;
+    try {
+      data = usingFixtures() ? await readFixture(tool, args) : await fetchTool(tool, args);
+    } catch (err) {
+      if (notFoundAs === undefined || !isNotFound(err)) throw err;
+      data = notFoundAs;
+    }
     const entry = { data, fetchedAt: new Date().toISOString() };
     cache.set(key, entry, typeof ttlMs === "function" ? ttlMs(data) : ttlMs);
     return { ...entry, cached: false };
@@ -110,6 +118,26 @@ export async function callTool(tool, args = {}, { ttlMs = DEFAULT_TTL_MS } = {})
   }
 }
 
+// Celina answered HTTP 500 to some of our calls when several ran at the same time
+// (sequential calls never failed), so live calls go through a small queue.
+const maxConcurrent = () => Math.max(1, Number(process.env.CELINA_CONCURRENCY) || 1);
+let activeCalls = 0;
+const waitingCalls = [];
+
+async function withSlot(fn) {
+  if (activeCalls < maxConcurrent()) activeCalls += 1;
+  else await new Promise((resolve) => waitingCalls.push(resolve)); // the finishing call hands its slot over
+  try {
+    return await fn();
+  } finally {
+    const next = waitingCalls.shift();
+    if (next) next();
+    else activeCalls -= 1;
+  }
+}
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 /** Make one real, paid call to Celina with no caching. Used by callTool and scripts/capture.js. */
 export async function fetchTool(tool, args = {}) {
   const apiKey = process.env.CELINA_API_KEY;
@@ -122,28 +150,36 @@ export async function fetchTool(tool, args = {}) {
     throw new CelinaError(`Daily credit limit of ${limit} reached`, { status: 429, tool, code: "credit_limit" });
   }
 
-  const started = Date.now();
-  let res;
-  try {
-    res = await fetch(`${baseUrl()}/v1/${tool}`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify(args),
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-    });
-  } catch (err) {
-    recordCall(tool, "network-error", Date.now() - started, false);
-    throw new CelinaError(`Could not reach Celina: ${err.message}`, { status: 502, tool, code: "unreachable" });
-  }
+  return withSlot(async () => {
+    for (let attempt = 1; ; attempt++) {
+      const started = Date.now();
+      let res;
+      try {
+        res = await fetch(`${baseUrl()}/v1/${tool}`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+          body: JSON.stringify(args),
+          signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+        });
+      } catch (err) {
+        recordCall(tool, "network-error", Date.now() - started, false);
+        throw new CelinaError(`Could not reach Celina: ${err.message}`, { status: 502, tool, code: "unreachable" });
+      }
 
-  const body = await res.json().catch(() => null);
-  recordCall(tool, res.status, Date.now() - started, CHARGED_STATUSES.has(res.status));
+      const body = await res.json().catch(() => null);
+      recordCall(tool, res.status, Date.now() - started, CHARGED_STATUSES.has(res.status));
 
-  if (!res.ok) {
-    const message = typeof body?.error === "string" ? body.error : `HTTP ${res.status}`;
-    throw new CelinaError(message, { status: res.status, tool, code: errorCode(res.status) });
-  }
-  return body;
+      if (res.status === 500 && attempt === 1) {
+        await sleep(400); // an unexplained 500 usually works on a second try
+        continue;
+      }
+      if (!res.ok) {
+        const message = typeof body?.error === "string" ? body.error : `HTTP ${res.status}`;
+        throw new CelinaError(message, { status: res.status, tool, code: errorCode(res.status) });
+      }
+      return body;
+    }
+  });
 }
 
 /** GET /v1/tools: the live tool list with each tool's inputs. Costs no credits. */
@@ -167,6 +203,11 @@ export async function fetchCatalog() {
   return body;
 }
 
+/** Celina's 400 for "this address has no record", e.g. no AgentKarma reputation. */
+export function isNotFound(err) {
+  return err instanceof CelinaError && err.status === 400 && /\bnot found\b/i.test(err.message);
+}
+
 function errorCode(status) {
   if (status === 402) return "out_of_credits";
   if (status === 401 || status === 503) return "not_configured";
@@ -182,15 +223,25 @@ export function fixtureName(args = {}) {
   return String(value).toLowerCase().replace(/[^a-z0-9_]/g, "") || "_";
 }
 
-/** Serve fixtures/<tool>/<name>.json, falling back to fixtures/<tool>/_default.json. Costs no credits. */
+/**
+ * Serve fixtures/<tool>/<name>.json, falling back to fixtures/<tool>/_default.json. Costs no credits.
+ * A fixture of the form { "__error": { "status": 400, "message": "..." } } replays a Celina error.
+ */
 async function readFixture(tool, args) {
   const dir = path.join(FIXTURES_DIR, tool);
   for (const name of [fixtureName(args), "_default"]) {
+    let data;
     try {
-      return JSON.parse(await readFile(path.join(dir, `${name}.json`), "utf8"));
+      data = JSON.parse(await readFile(path.join(dir, `${name}.json`), "utf8"));
     } catch (err) {
-      if (err.code !== "ENOENT") throw err;
+      if (err.code === "ENOENT") continue;
+      throw err;
     }
+    if (data?.__error) {
+      const { status = 400, message = "error" } = data.__error;
+      throw new CelinaError(message, { status, tool, code: errorCode(status) });
+    }
+    return data;
   }
   throw new CelinaError(`No fixture for ${tool} ${fixtureName(args)}`, { status: 400, tool, code: "rejected" });
 }

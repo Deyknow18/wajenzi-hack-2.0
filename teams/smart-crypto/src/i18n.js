@@ -6,7 +6,7 @@ import { shortAddress } from "./format.js";
 export const LANGS = ["en", "sw"];
 export const pickLang = (value) => (LANGS.includes(value) ? value : "en");
 
-const pct = (score) => `${Math.round(score * 100)}%`;
+const pct = (score) => `${Math.round(score * 100)}/100`; // AgentKarma scores are out of 100
 
 const REASONS = {
   en: {
@@ -17,9 +17,9 @@ const REASONS = {
     human: ({ via }) => (via.length ? `Verified human (${via.join(", ")})` : "Verified human"),
     not_human: () => "Not verified as a unique human",
     human_unknown: () => "Couldn't check human verification",
-    low_reputation: ({ score }) => `Low reputation score (${pct(score)})`,
-    good_reputation: ({ score }) => `Good reputation score (${pct(score)})`,
-    reputation: ({ score }) => `Reputation score ${pct(score)}`,
+    low_reputation: ({ score }) => `Low AgentKarma reputation (${pct(score)})`,
+    good_reputation: ({ score }) => `Good AgentKarma reputation (${pct(score)})`,
+    reputation: ({ score }) => `AgentKarma reputation ${pct(score)}`,
     reputation_unknown: () => "Couldn't check reputation",
     holds: ({ items }) => `Holds ${items.join(", ")}`,
     empty: () => "Holds no CELO or stablecoins",
@@ -33,9 +33,9 @@ const REASONS = {
       via.length ? `Imethibitishwa kuwa mtu halisi (${via.join(", ")})` : "Imethibitishwa kuwa mtu halisi",
     not_human: () => "Haijathibitishwa kuwa mtu halisi",
     human_unknown: () => "Hatukuweza kuangalia kama ni mtu halisi",
-    low_reputation: ({ score }) => `Alama ya sifa iko chini (${pct(score)})`,
-    good_reputation: ({ score }) => `Alama nzuri ya sifa (${pct(score)})`,
-    reputation: ({ score }) => `Alama ya sifa ${pct(score)}`,
+    low_reputation: ({ score }) => `Sifa ya AgentKarma iko chini (${pct(score)})`,
+    good_reputation: ({ score }) => `Sifa nzuri ya AgentKarma (${pct(score)})`,
+    reputation: ({ score }) => `Sifa ya AgentKarma ${pct(score)}`,
     reputation_unknown: () => "Hatukuweza kuangalia sifa",
     holds: ({ items }) => `Ina ${items.join(", ")}`,
     empty: () => "Haina CELO wala stablecoin",
@@ -73,6 +73,7 @@ const TX = {
   en: {
     transfer: (t) => `From ${shortAddress(t.from)} to ${shortAddress(t.to)}: ${amountText(t, "en")}`,
     none: "No money or tokens moved in this transaction",
+    contract: (to) => `This transaction called a contract (${shortAddress(to)}). It isn't a simple payment, so we can't say exactly what moved`,
     success: (block) => `Confirmed in block ${block}, status: success.`,
     failed: (block) => `Included in block ${block}, but it failed, so nothing moved.`,
     pending: () => "Still pending: not confirmed yet.",
@@ -81,6 +82,7 @@ const TX = {
   sw: {
     transfer: (t) => `Kutoka ${shortAddress(t.from)} kwenda ${shortAddress(t.to)}: ${amountText(t, "sw")}`,
     none: "Hakuna pesa wala tokeni iliyohamishwa katika muamala huu",
+    contract: (to) => `Muamala huu uliita mkataba (${shortAddress(to)}). Si malipo ya kawaida, kwa hiyo hatuwezi kusema hasa nini kilihamishwa`,
     success: (block) => `Imethibitishwa kwenye bloku ${block}, hali: imefanikiwa.`,
     failed: (block) => `Iliingizwa kwenye bloku ${block}, lakini ilishindwa, kwa hiyo hakuna kilichohamishwa.`,
     pending: () => "Bado inasubiri: haijathibitishwa.",
@@ -101,7 +103,11 @@ function amountText(t, lang) {
 export function txTemplate(tx, lang) {
   const s = TX[pickLang(lang)];
   const moved = tx.status === "failed" ? [] : tx.transfers;
-  const what = moved.length ? moved.map(s.transfer).join("; ") : s.none;
+  const what = moved.length
+    ? moved.map(s.transfer).join("; ")
+    : tx.contractCall && tx.status !== "failed"
+      ? s.contract(tx.contractCall)
+      : s.none;
   return `${what}. ${s[tx.status] ? s[tx.status](tx.block) : s.unknown(tx.block)}`;
 }
 

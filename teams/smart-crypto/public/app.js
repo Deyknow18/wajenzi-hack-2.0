@@ -42,6 +42,7 @@ const UI = {
     status_pending: "Pending",
     status_unknown: "Status unknown",
     noTransfers: "No money or tokens moved.",
+    contractCall: "This called a contract, not a simple payment, so we can't list what moved.",
     rawUnits: "raw units, unknown token",
     checkedAt: "Checked {time}",
     savedResult: "Saved result from {time}",
@@ -91,6 +92,7 @@ const UI = {
     status_pending: "Inasubiri",
     status_unknown: "Hali haijulikani",
     noTransfers: "Hakuna pesa wala tokeni iliyohamishwa.",
+    contractCall: "Huu uliita mkataba, si malipo ya kawaida, kwa hiyo hatuwezi kuorodhesha kilichohamishwa.",
     rawUnits: "vipimo ghafi, tokeni isiyojulikana",
     checkedAt: "Imekaguliwa {time}",
     savedResult: "Matokeo yaliyohifadhiwa ya {time}",
@@ -271,7 +273,12 @@ function updateUrl(kind, value) {
 function walletCard(d) {
   const f = d.facts ?? {};
   const human = f.human === true ? `${t("verified")}${f.humanVia?.length ? ` (${f.humanVia.join(", ")})` : ""}` : f.human === false ? t("notVerified") : t("unknown");
-  const rep = f.reputation === null || f.reputation === undefined ? t("unknown") : f.reputation.score === null ? t("noRecord") : `${Math.round(f.reputation.score * 100)}%`;
+  const rep =
+    f.reputation === null || f.reputation === undefined
+      ? t("unknown")
+      : f.reputation.score === null
+        ? t("noRecord")
+        : `${Math.round(f.reputation.score * 100)}/100${f.reputation.tier ? ` (${f.reputation.tier})` : ""}`;
   const stables = f.stablecoins === null || f.stablecoins === undefined ? t("unknown") : f.stablecoins.length ? f.stablecoins.map((c) => `${c.amount} ${c.symbol}`).join(", ") : t("none");
 
   return el(
@@ -340,7 +347,7 @@ function txCard(d) {
       el("h2", { class: "section" }, t("moved")),
       transfers.length
         ? el("ul", { class: "transfers" }, transfers.map(transferItem))
-        : el("p", { class: "muted" }, t("noTransfers")),
+        : el("p", { class: "muted" }, t(d.contractCall && d.status !== "failed" ? "contractCall" : "noTransfers")),
       el(
         "details",
         {},

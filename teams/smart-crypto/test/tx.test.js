@@ -1,46 +1,62 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { txTemplate } from "../src/i18n.js";
-import { TRANSFER_TOPIC, decodeTransfers, receiptStatus } from "../src/tx.js";
+import { TRANSFER_TOPIC, decodeTokenCall, decodeTransfers, txStatus } from "../src/tx.js";
 
 const pad = (hex) => `0x${hex.replace(/^0x/, "").padStart(64, "0")}`;
 const A = "0x1111111111111111111111111111111111111111";
 const B = "0x4444444444444444444444444444444444444444";
-const TOKEN = "0x765de816845861e75a25fca122bb6898b8b1282a";
+const C = "0x9999999999999999999999999999999999999999";
+const USDT = "0x48065fbbe25f71c9282ddf5e1cd6d6a887483d5e";
+const REAL_TX = "0x472ee5b14bf15e7e35eeb5c9ab806f8b28a58a2f4ebf91bd296ebc38b078dbb8";
 
-test("decodes an ERC-20 Transfer log", () => {
-  const [t] = decodeTransfers([
-    { address: TOKEN, topics: [TRANSFER_TOPIC, pad(A), pad(B)], data: pad((20n * 10n ** 18n).toString(16)) },
-  ]);
-  assert.deepEqual(t, { token: TOKEN, from: A, to: B, kind: "erc20", raw: "20000000000000000000" });
+test("decodes transfer() from the real captured USDT payment", () => {
+  const tx = JSON.parse(readFileSync(new URL(`../fixtures/get_transaction/${REAL_TX}.json`, import.meta.url), "utf8"));
+  assert.deepEqual(decodeTokenCall(tx), {
+    kind: "erc20",
+    token: USDT,
+    from: "0x01500cf913bc2b5b818247e46f69f6bc65ca0e54",
+    to: "0x8100707bd1f2b272f9e44afd9967b730ddfda113",
+    raw: "500000",
+  });
 });
 
-test("decodes an ERC-721 Transfer (token id in the 4th topic)", () => {
-  const [t] = decodeTransfers([{ address: TOKEN, topics: [TRANSFER_TOPIC, pad(A), pad(B), pad("2a")], data: "0x" }]);
-  assert.equal(t.kind, "nft");
-  assert.equal(t.tokenId, "42");
+test("decodes transferFrom()", () => {
+  const input = `0x23b872dd${pad(A).slice(2)}${pad(B).slice(2)}${pad("3e8").slice(2)}`;
+  assert.deepEqual(decodeTokenCall({ from: C, to: USDT, input }), { kind: "erc20", token: USDT, from: A, to: B, raw: "1000" });
 });
 
-test("ignores other events and junk", () => {
-  assert.deepEqual(decodeTransfers([{ address: TOKEN, topics: ["0x1234", pad(A), pad(B)], data: "0x" }]), []);
+test("other calls and plain sends are not token transfers", () => {
+  assert.equal(decodeTokenCall({ from: A, to: B, input: "0x" }), null);
+  assert.equal(decodeTokenCall({ from: A, to: B, input: "0x4e71d92d" }), null);
+  assert.equal(decodeTokenCall({ from: A, to: null, input: "0xa9059cbb" }), null);
+});
+
+test("decodes Transfer logs when a receipt has them", () => {
+  const [t] = decodeTransfers([{ address: USDT, topics: [TRANSFER_TOPIC, pad(A), pad(B)], data: pad("7a120") }]);
+  assert.deepEqual(t, { token: USDT, from: A, to: B, kind: "erc20", raw: "500000" });
   assert.deepEqual(decodeTransfers(undefined), []);
-  assert.deepEqual(decodeTransfers([null, { topics: "nope" }]), []);
 });
 
-test("receipt status in viem and raw RPC forms", () => {
-  assert.equal(receiptStatus({ status: "success" }), "success");
-  assert.equal(receiptStatus({ status: "0x1" }), "success");
-  assert.equal(receiptStatus({ status: "reverted" }), "failed");
-  assert.equal(receiptStatus({ status: 0 }), "failed");
-  assert.equal(receiptStatus(null), "pending");
+test("status values", () => {
+  assert.equal(txStatus("success"), "success");
+  assert.equal(txStatus("0x1"), "success");
+  assert.equal(txStatus("reverted"), "failed");
+  assert.equal(txStatus(0), "failed");
+  assert.equal(txStatus(undefined), "unknown");
 });
 
 test("transaction template", () => {
-  const tx = { status: "success", block: "31415926", transfers: [{ kind: "token", from: A, to: B, amount: "20.00", symbol: "USDm" }] };
-  assert.equal(txTemplate(tx, "en"), "From 0x1111…1111 to 0x4444…4444: 20.00 USDm. Confirmed in block 31415926, status: success.");
+  const tx = { status: "success", block: "83957706", transfers: [{ kind: "token", from: A, to: B, amount: "0.50", symbol: "USDT" }] };
+  assert.equal(txTemplate(tx, "en"), "From 0x1111…1111 to 0x4444…4444: 0.50 USDT. Confirmed in block 83957706, status: success.");
   assert.equal(
     txTemplate({ ...tx, status: "failed" }, "en"),
-    "No money or tokens moved in this transaction. Included in block 31415926, but it failed, so nothing moved.",
+    "No money or tokens moved in this transaction. Included in block 83957706, but it failed, so nothing moved.",
   );
-  assert.match(txTemplate(tx, "sw"), /^Kutoka 0x1111…1111 kwenda 0x4444…4444: 20\.00 USDm\./);
+  assert.match(
+    txTemplate({ status: "success", block: "1", transfers: [], contractCall: C }, "en"),
+    /^This transaction called a contract \(0x9999…9999\)\. It isn't a simple payment/,
+  );
+  assert.match(txTemplate(tx, "sw"), /^Kutoka 0x1111…1111 kwenda 0x4444…4444: 0\.50 USDT\./);
 });

@@ -1,10 +1,16 @@
-// End-to-end tests against the real Express app in fixture mode: no Celina
-// credits, no Claude calls.
+// End-to-end tests against the real Express app in fixture mode, using Celina
+// responses captured on Celo mainnet. No Celina credits, no Claude calls.
 
 import assert from "node:assert/strict";
 import { once } from "node:events";
 import { after, before, test } from "node:test";
 import { createApp } from "../src/app.js";
+
+const AGENT = "0x6446ad9821021eeb9f85b8a18b0153d58166d161"; // 576 txs, AgentKarma 85
+const SENDER = "0x01500cf913bc2b5b818247e46f69f6bc65ca0e54"; // 225 txs, no AgentKarma record
+const FRESH = "0xa50aa506cb8f77fbbd7334bbe6c6be2b5ed06850"; // never used
+const USDM = "0x765DE816845861e75A25fCA122bb6898B8B1282a"; // token contract
+const PAYMENT = "0x472ee5b14bf15e7e35eeb5c9ab806f8b28a58a2f4ebf91bd296ebc38b078dbb8"; // 0.50 USDT
 
 let server;
 let base;
@@ -13,6 +19,7 @@ before(async () => {
   process.env.USE_FIXTURES = "true";
   delete process.env.ANTHROPIC_API_KEY; // never call Claude from tests
   delete process.env.ADMIN_TOKEN;
+  delete process.env.TOKEN_SYMBOLS;
   server = createApp({ rateLimitPerMinute: 0 }).listen(0, "127.0.0.1");
   await once(server, "listening");
   base = `http://127.0.0.1:${server.address().port}`;
@@ -29,46 +36,49 @@ async function post(path, body, baseUrl = base) {
   return { status: res.status, body: await res.json() };
 }
 
-test("active, verified sample wallet is green", async () => {
-  const { status, body } = await post("/api/check", { address: "0x1111111111111111111111111111111111111111", lang: "en" });
+test("busy wallet with good reputation is green", async () => {
+  const { status, body } = await post("/api/check", { address: AGENT, lang: "en" });
   assert.equal(status, 200);
   assert.equal(body.verdict, "green");
-  assert.ok(body.reasons.includes("Verified human (GoodDollar)"));
-  assert.ok(body.reasons.includes("Sent 142 transactions"));
-  assert.deepEqual(body.facts.stablecoins, [{ symbol: "USDm", amount: "85.00" }]);
-  assert.equal(body.facts.celo, "1.20");
+  assert.deepEqual(body.reasons.slice(0, 2), ["Sent 576 transactions", "Good AgentKarma reputation (85/100)"]);
+  assert.ok(body.reasons.includes("Not verified as a unique human"));
+  assert.equal(body.facts.celo, "349.81");
+  assert.deepEqual(body.facts.reputation, { score: 0.85, tier: "Very Good" });
   assert.equal(body.summarySource, "template");
-  assert.match(body.summary, /^This wallet looks normal\./);
-  assert.equal(typeof body.checkedAt, "string");
+  assert.match(body.summary, /^This wallet looks normal\. Sent 576 transactions\./);
+});
+
+test("no AgentKarma record is 'no record', not a failed check", async () => {
+  const { body } = await post("/api/check", { address: SENDER });
+  assert.equal(body.verdict, "green");
+  assert.deepEqual(body.facts.reputation, { score: null, tier: null });
+  assert.ok(!body.reasons.includes("Couldn't check reputation"));
+  assert.deepEqual(body.facts.stablecoins, [{ symbol: "USDT", amount: "0.05" }]);
 });
 
 test("second check of the same address is served from cache", async () => {
-  const address = "0x1111111111111111111111111111111111111111";
-  await post("/api/check", { address });
-  const { body } = await post("/api/check", { address: address.toUpperCase().replace("0X", "0x") });
+  await post("/api/check", { address: SENDER });
+  const { body } = await post("/api/check", { address: SENDER.toUpperCase().replace("0X", "0x") });
   assert.equal(body.cached, true);
 });
 
-test("unknown address in fixture mode is a brand-new wallet", async () => {
-  const { body } = await post("/api/check", { address: "0x2222222222222222222222222222222222222222" });
+test("brand-new wallet is yellow", async () => {
+  const { body } = await post("/api/check", { address: FRESH });
   assert.equal(body.verdict, "yellow");
   assert.equal(body.signals[0].code, "brand_new");
+  assert.ok(body.reasons.includes("Holds no CELO or stablecoins"));
 });
 
 test("token contract is yellow", async () => {
-  const { body } = await post("/api/check", { address: "0x765DE816845861e75A25fCA122bb6898B8B1282a" });
+  const { body } = await post("/api/check", { address: USDM });
   assert.equal(body.verdict, "yellow");
   assert.equal(body.facts.isContract, true);
-});
-
-test("low-reputation wallet is red", async () => {
-  const { body } = await post("/api/check", { address: "0x3333333333333333333333333333333333333333" });
-  assert.equal(body.verdict, "red");
+  assert.equal(body.signals[0].code, "contract");
 });
 
 test("Swahili reasons and summary", async () => {
-  const { body } = await post("/api/check", { address: "0x1111111111111111111111111111111111111111", lang: "sw" });
-  assert.ok(body.reasons.includes("Imetuma miamala 142"));
+  const { body } = await post("/api/check", { address: AGENT, lang: "sw" });
+  assert.ok(body.reasons.includes("Imetuma miamala 576"));
   assert.match(body.summary, /^Pochi hii inaonekana ya kawaida\./);
 });
 
@@ -84,19 +94,18 @@ test("malformed JSON gets a readable error", async () => {
   assert.equal(typeof body.error, "string");
 });
 
-test("sample transaction is explained", async () => {
-  const hash = "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
-  const { status, body } = await post("/api/tx", { hash, lang: "en" });
+test("real USDT payment is explained", async () => {
+  const { status, body } = await post("/api/tx", { hash: PAYMENT, lang: "en" });
   assert.equal(status, 200);
   assert.equal(body.status, "success");
-  assert.equal(body.block, "31415926");
+  assert.equal(body.block, "83957706");
+  assert.equal(body.contractCall, null);
   assert.equal(body.transfers.length, 1);
-  assert.equal(body.transfers[0].symbol, "USDm");
-  assert.equal(body.transfers[0].amount, "20.00");
-  assert.equal(
-    body.summary,
-    "From 0x1111…1111 to 0x4444…4444: 20.00 USDm. Confirmed in block 31415926, status: success.",
+  assert.deepEqual(
+    { symbol: body.transfers[0].symbol, amount: body.transfers[0].amount, to: body.transfers[0].to },
+    { symbol: "USDT", amount: "0.50", to: "0x8100707bd1f2b272f9e44afd9967b730ddfda113" },
   );
+  assert.equal(body.summary, "From 0x0150…0e54 to 0x8100…a113: 0.50 USDT. Confirmed in block 83957706, status: success.");
 });
 
 test("unknown transaction is a readable 404", async () => {
@@ -119,6 +128,12 @@ test("health check, samples and static page", async () => {
   assert.match(await page.text(), /Smart Crypto/);
 });
 
+test("every sample works in fixture mode", async () => {
+  const samples = await (await fetch(`${base}/api/samples`)).json();
+  for (const w of samples.wallets) assert.equal((await post("/api/check", { address: w.address })).status, 200, w.address);
+  for (const t of samples.transactions) assert.equal((await post("/api/tx", { hash: t.hash })).status, 200, t.hash);
+});
+
 test("admin page is hidden unless ADMIN_TOKEN is set and given", async () => {
   assert.equal((await fetch(`${base}/admin`)).status, 404);
   process.env.ADMIN_TOKEN = "s3cret-token";
@@ -137,10 +152,9 @@ test("rate limit returns 429 with a readable message", async () => {
   await once(limited, "listening");
   const url = `http://127.0.0.1:${limited.address().port}`;
   try {
-    const address = "0x1111111111111111111111111111111111111111";
-    assert.equal((await post("/api/check", { address }, url)).status, 200);
-    assert.equal((await post("/api/check", { address }, url)).status, 200);
-    const third = await post("/api/check", { address }, url);
+    assert.equal((await post("/api/check", { address: AGENT }, url)).status, 200);
+    assert.equal((await post("/api/check", { address: AGENT }, url)).status, 200);
+    const third = await post("/api/check", { address: AGENT }, url);
     assert.equal(third.status, 429);
     assert.match(third.body.error, /Too many checks/);
   } finally {

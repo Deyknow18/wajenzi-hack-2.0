@@ -12,7 +12,7 @@ teams/your-team-name/
   ...your code
 ```
 
-Use lowercase and hyphens, like `nairobi-builders`. Teams are 2–5 people. One folder per team.
+Use lowercase and hyphens, like `nairobi-builders`. Teams are 2–3 people. One folder per team.
 
 The README needs:
 
@@ -34,6 +34,6 @@ Create a key in the console, then call `https://api.usecelina.xyz` with `Authori
 
 ## PrimeCloud — Cloud
 
-Deploy the demo on [PrimeCloud](https://primecloud.cloud/) — the app, a database, or storage — and put the live URL in your README.
+Create a `Dockerfile` in `teams/your-team-name/` and deploy that image on [PrimeCloud](https://primecloud.cloud/). Put the live URL in your README.
 
-Using both is fine. Say which one you used.
+A database or storage add-on does not replace the Dockerfile. Using Celina as well is fine. Say which one you used.

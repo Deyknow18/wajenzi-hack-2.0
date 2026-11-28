@@ -8,7 +8,7 @@ An open-source hackathon by **Salamander Tech Hub**. Developers, designers, and 
 
 ## Overview
 
-Participants build an **open-source** project using **at least one** partner technology: [Celina](https://usecelina.xyz) or [PrimeCloud](https://primecloud.cloud/). Teams of **2–5** are encouraged. Students, developers, designers, and builders of every skill level can join.
+Participants build an **open-source** project using **at least one** partner technology: [Celina](https://usecelina.xyz) or [PrimeCloud](https://primecloud.cloud/). Teams are **2–3** members. Students, developers, designers, and builders of every skill level can join.
 
 Create `teams/your-team-name/` and put your project there. The [guide](GUIDE.md) covers the folder, Celina, and PrimeCloud.
 
@@ -22,7 +22,7 @@ Build AI-powered or blockchain-enabled applications with Celina and the Celo eco
 
 ### Cloud — Powered by PrimeCloud
 
-Build and deploy scalable applications on PrimeCloud.
+Build and deploy scalable applications on PrimeCloud from a Dockerfile.
 
 - Platform: [primecloud.cloud](https://primecloud.cloud/)
 
@@ -49,7 +49,7 @@ Judges score from the demo and the team README. They do not need to read the cod
 
 ## Who can join
 
-Students, developers, designers, and builders of all skill levels. Teams of **2–5 members** are encouraged.
+Students, developers, designers, and builders of all skill levels. Teams are **2–3** members.
 
 ## Mission
 

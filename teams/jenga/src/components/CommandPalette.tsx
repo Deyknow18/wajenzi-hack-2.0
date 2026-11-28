@@ -25,8 +25,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         e.preventDefault();
         if (isOpen) {
           onClose();
-        } else {
-          // Open
         }
       }
       if (e.key === 'Escape' && isOpen) {
@@ -42,48 +40,56 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   const quickActions = [
     {
+      id: 'action-how',
+      title: 'How it works',
+      subtitle: 'Protocol walkthrough',
+      hash: '#how',
+      icon: <ShieldCheck className="w-4 h-4 text-neutral-400" />,
+      action: () => {
+        window.location.hash = '#how';
+        onNavigateSection('how');
+        onClose();
+      },
+    },
+    {
       id: 'action-audit',
-      title: 'AI Manifesto Auditor',
-      subtitle: 'Audit candidate pledges and budget feasibility',
+      title: 'Auditor',
+      subtitle: 'AI candidate analysis',
+      hash: '#auditor',
       icon: <Bot className="w-4 h-4 text-neutral-400" />,
       action: () => {
-        onNavigateSection('studio');
+        window.location.hash = '#auditor';
+        onNavigateSection('auditor');
         onClose();
       },
     },
     {
       id: 'action-vote',
-      title: 'Voting Booth & Humanity Gate',
-      subtitle: 'Authenticate GoodDollar identity and cast ballot',
+      title: 'Vote',
+      subtitle: 'Cast your ballot',
+      hash: '#vote',
       icon: <Vote className="w-4 h-4 text-neutral-400" />,
       action: () => {
-        onNavigateSection('studio');
+        window.location.hash = '#vote';
+        onNavigateSection('vote');
         onClose();
       },
     },
     {
       id: 'action-ledger',
-      title: 'Live Public Ledger',
-      subtitle: 'Inspect real-time on-chain tally and receipts',
+      title: 'Results',
+      subtitle: 'Real-time tally',
+      hash: '#ledger',
       icon: <FileSpreadsheet className="w-4 h-4 text-neutral-400" />,
       action: () => {
+        window.location.hash = '#ledger';
         onNavigateSection('ledger');
-        onClose();
-      },
-    },
-    {
-      id: 'action-how',
-      title: 'How It Works (Protocol Steps)',
-      subtitle: 'Step-by-step walkthrough of Kura architecture',
-      icon: <ShieldCheck className="w-4 h-4 text-neutral-400" />,
-      action: () => {
-        onNavigateSection('how-it-works');
         onClose();
       },
     },
   ];
 
-  // Search candidate pledges
+  // Matched Candidate Pledges
   const matchedCandidates: {
     electionId: string;
     candidateName: string;
@@ -112,37 +118,40 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-150">
+    <div
+      className="fixed inset-0 z-50 flex items-start justify-center pt-24 px-4 bg-black/70 backdrop-blur-md animate-in fade-in duration-150"
+      onClick={onClose}
+    >
       <div
-        className="w-full max-w-xl rounded-xl border border-neutral-800 bg-[#121316] shadow-2xl overflow-hidden font-mono text-xs"
+        className="w-full max-w-lg rounded-2xl bg-[#141414] shadow-2xl overflow-hidden font-sans border border-white/[0.08]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Search Input Bar */}
-        <div className="flex items-center px-4 border-b border-neutral-800 bg-neutral-900/50">
-          <Search className="w-4 h-4 text-neutral-500 mr-2.5" />
+        {/* Search Input Bar (matching bencho.dev typography) */}
+        <div className="flex items-center px-4 py-3.5 border-b border-white/[0.06] bg-[#161616]">
+          <Search className="w-4 h-4 text-neutral-400 mr-3" />
           <input
             type="text"
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search elections, candidate policies, or navigate..."
-            className="w-full py-3.5 bg-transparent text-neutral-100 placeholder-neutral-500 text-xs focus:outline-none"
+            placeholder="Search candidates, pledges, or navigate..."
+            className="w-full bg-transparent text-white placeholder-neutral-500 text-sm font-sans focus:outline-none"
           />
           <button
             onClick={onClose}
-            className="p-1 rounded text-neutral-500 hover:text-neutral-300"
+            className="p-1 rounded-full text-neutral-400 hover:text-white hover:bg-white/[0.06] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Results Body */}
-        <div className="max-h-80 overflow-y-auto p-2 space-y-3">
-          {/* Matched Policies / Candidates if searching */}
+        <div className="max-h-80 overflow-y-auto p-3 space-y-4">
+          {/* Matched Policies / Candidates */}
           {query.trim() && matchedCandidates.length > 0 && (
             <div>
-              <div className="px-2 py-1 text-[10px] text-neutral-500 uppercase tracking-wider">
-                Candidate Pledges & Policies
+              <div className="px-2 py-1 text-[11px] font-medium text-neutral-500 uppercase tracking-wider">
+                Candidate Pledges
               </div>
               <div className="space-y-1">
                 {matchedCandidates.map((c, idx) => (
@@ -150,58 +159,59 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     key={idx}
                     onClick={() => {
                       onSelectElection(c.electionId);
-                      onNavigateSection('studio');
+                      window.location.hash = '#auditor';
+                      onNavigateSection('auditor');
                       onClose();
                     }}
-                    className="w-full text-left p-2 rounded-lg hover:bg-neutral-800/60 transition-colors flex items-center justify-between group"
+                    className="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/[0.06] transition-colors flex items-center justify-between group"
                   >
                     <div>
-                      <div className="text-neutral-200 font-semibold">{c.candidateName}</div>
-                      <div className="text-[11px] text-neutral-400">{c.role}</div>
+                      <div className="text-sm font-medium text-white">{c.candidateName}</div>
+                      <div className="text-xs text-neutral-400">{c.role}</div>
                       {c.matchedPledge && (
-                        <div className="text-[10px] text-neutral-500 mt-0.5 line-clamp-1">
-                          Pledge: {c.matchedPledge}
+                        <div className="text-xs text-neutral-400 mt-0.5 line-clamp-1">
+                          {c.matchedPledge}
                         </div>
                       )}
                     </div>
-                    <ArrowRight className="w-3.5 h-3.5 text-neutral-600 group-hover:text-neutral-300" />
+                    <ArrowRight className="w-4 h-4 text-neutral-500 group-hover:text-white transition-colors" />
                   </button>
                 ))}
               </div>
             </div>
           )}
 
-          {/* Quick Actions */}
+          {/* Quick Actions (Navigate) */}
           <div>
-            <div className="px-2 py-1 text-[10px] text-neutral-500 uppercase tracking-wider">
-              Navigation & Workspaces
+            <div className="px-2 py-1 text-[11px] font-medium text-neutral-500 uppercase tracking-wider">
+              Navigate
             </div>
             <div className="space-y-1">
               {quickActions.map((qa) => (
                 <button
                   key={qa.id}
                   onClick={qa.action}
-                  className="w-full text-left p-2 rounded-lg hover:bg-neutral-800/60 transition-colors flex items-center justify-between group"
+                  className="w-full text-left px-3 py-2 rounded-xl hover:bg-white/[0.06] transition-colors flex items-center justify-between group"
                 >
-                  <div className="flex items-center gap-2.5">
-                    <div className="p-1.5 rounded border border-neutral-800 bg-neutral-900">
+                  <div className="flex items-center gap-3">
+                    <div className="p-1.5 rounded-lg bg-white/[0.06] text-neutral-300">
                       {qa.icon}
                     </div>
                     <div>
-                      <div className="text-neutral-200 font-semibold">{qa.title}</div>
-                      <div className="text-[11px] text-neutral-400">{qa.subtitle}</div>
+                      <div className="text-sm font-medium text-white">{qa.title}</div>
+                      <div className="text-xs text-neutral-400">{qa.subtitle}</div>
                     </div>
                   </div>
-                  <CornerDownLeft className="w-3.5 h-3.5 text-neutral-600 group-hover:text-neutral-300" />
+                  <CornerDownLeft className="w-3.5 h-3.5 text-neutral-500 group-hover:text-white transition-colors" />
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Elections List */}
+          {/* Active Elections */}
           <div>
-            <div className="px-2 py-1 text-[10px] text-neutral-500 uppercase tracking-wider">
-              Active Elections
+            <div className="px-2 py-1 text-[11px] font-medium text-neutral-500 uppercase tracking-wider">
+              Elections
             </div>
             <div className="space-y-1">
               {elections.map((el) => (
@@ -209,17 +219,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                   key={el.id}
                   onClick={() => {
                     onSelectElection(el.id);
-                    onNavigateSection('studio');
+                    window.location.hash = '#auditor';
+                    onNavigateSection('auditor');
                     onClose();
                   }}
-                  className="w-full text-left p-2 rounded-lg hover:bg-neutral-800/60 transition-colors flex items-center justify-between group"
+                  className="w-full text-left px-3 py-2 rounded-xl hover:bg-white/[0.06] transition-colors flex items-center justify-between group"
                 >
                   <div>
-                    <div className="text-neutral-200 font-semibold">{el.title}</div>
-                    <div className="text-[11px] text-neutral-500">{el.entity}</div>
+                    <div className="text-sm font-medium text-white">{el.title}</div>
+                    <div className="text-xs text-neutral-500">{el.entity}</div>
                   </div>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded border border-neutral-800 text-neutral-400">
-                    {el.totalVotes} votes
+                  <span className="text-xs px-2 py-0.5 rounded-full bg-white/[0.06] text-neutral-300 font-mono">
+                    {el.totalVotes.toLocaleString()}
                   </span>
                 </button>
               ))}
@@ -228,11 +239,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         </div>
 
         {/* Footer shortcuts */}
-        <div className="px-4 py-2 border-t border-neutral-800 bg-neutral-950 flex items-center justify-between text-[11px] text-neutral-500">
-          <span>Search or navigate effortlessly</span>
-          <div className="flex items-center gap-2">
-            <span>ESC to close</span>
-          </div>
+        <div className="px-4 py-2.5 border-t border-white/[0.06] bg-[#121212] flex items-center justify-between text-xs text-neutral-500">
+          <span>Jump to page with #</span>
+          <span>ESC to close</span>
         </div>
       </div>
     </div>

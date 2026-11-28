@@ -6,7 +6,7 @@ Paste a wallet address and Smart Crypto tells you, in plain words, whether it lo
 
 | | |
 |---|---|
-| **Live demo** | TODO: `https://<app-name>.primecloud.cloud` (add after deploying) |
+| **Live demo** | [wajenzi-hack-2-0.primecloud.cloud](https://wajenzi-hack-2-0.primecloud.cloud/) |
 | **Partners** | [Celina](https://usecelina.xyz) (AI & Web3) and [PrimeCloud](https://primecloud.cloud) (Cloud) |
 | **Languages** | English, Kiswahili |
 

@@ -270,11 +270,10 @@ This is a hackathon prototype. **It does not move real money** unless you config
 
 ## 👥 Team
 
-| Name | Role |
-|---|---|
-| *Your name* | *Product, design and frontend* |
-| *Teammate* | *Backend and PrimeCloud deploy* |
-| *Teammate* | *Payments and testing* |
+| Member |
+|---|
+| Steven Kingor |
+| Kajim |
 
 ## 📄 License
 

@@ -30,4 +30,5 @@ See [the full project README](teams/tuma/README.md) for features, configuration,
 
 ## Team
 
-Add the names and roles of the 2–3 team members before submitting.
+- Steven Kingor
+- Kajim

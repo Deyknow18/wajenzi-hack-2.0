@@ -1,0 +1,4 @@
+minimumReleaseAgeExclude:
+  - '@babel/core@7.29.16'
+  - '@babel/helper-module-transforms@7.29.16'
+  - '@babel/traverse@7.29.16'

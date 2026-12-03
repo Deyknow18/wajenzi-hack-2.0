@@ -230,10 +230,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             </div>
           </div>
 
-          {/* Active Elections */}
+          {/* Trending Polls */}
           <div>
             <div className="px-2 py-1 text-[11px] font-medium text-neutral-500 uppercase tracking-wider">
-              Elections
+              Trending Polls
             </div>
             <div className="space-y-1">
               {elections.map((el) => (

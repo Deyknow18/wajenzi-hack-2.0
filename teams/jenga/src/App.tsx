@@ -14,7 +14,7 @@ import { Election, BallotReceipt } from './types';
 
 export const App: React.FC = () => {
   const [elections, setElections] = useState<Election[]>([]);
-  const [selectedElectionId, setSelectedElectionId] = useState<string>('uon-guild-2026');
+  const [selectedElectionId, setSelectedElectionId] = useState<string>('chuka-guild-2026');
   const [activeHash, setActiveHash] = useState<string>('#overview');
   const [pathname, setPathname] = useState<string>(window.location.pathname);
   const [isSearchOpen, setIsSearchOpen] = useState(false);

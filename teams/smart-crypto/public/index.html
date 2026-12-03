@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Crypto</title>
+  <meta name="description" content="Check a Celo wallet before you send money, or see what a transaction did, in plain English or Swahili.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6e4f'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 16.5l4.5 4.5L23 11.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span>Smart Crypto</span>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Lugha">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="sw" aria-pressed="false">SW</button>
+    </div>
+  </header>
+
+  <main>
+    <h1 data-i18n="headline">Check a wallet before you send money</h1>
+    <p class="lede" data-i18n="lede">Paste a Celo wallet address to see whether it looks safe, or a transaction hash to see what it did, in plain words.</p>
+
+    <div class="tabs" role="tablist" aria-label="Mode">
+      <button type="button" role="tab" id="tab-wallet" aria-controls="panel-wallet" aria-selected="true" data-tab="wallet" data-i18n="tabWallet">Check a wallet</button>
+      <button type="button" role="tab" id="tab-tx" aria-controls="panel-tx" aria-selected="false" tabindex="-1" data-tab="tx" data-i18n="tabTx">Explain a transaction</button>
+    </div>
+
+    <section id="panel-wallet" class="panel" role="tabpanel" aria-labelledby="tab-wallet">
+      <form id="wallet-form" novalidate>
+        <label for="address" data-i18n="addressLabel">Celo wallet address</label>
+        <div class="row">
+          <input id="address" name="address" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x…">
+          <button type="submit" class="primary" data-i18n="checkBtn">Check</button>
+        </div>
+      </form>
+      <div class="samples">
+        <span class="muted" data-i18n="trySample">Or try a sample:</span>
+        <div id="wallet-samples" class="chips"></div>
+      </div>
+    </section>
+
+    <section id="panel-tx" class="panel" role="tabpanel" aria-labelledby="tab-tx" hidden>
+      <form id="tx-form" novalidate>
+        <label for="hash" data-i18n="hashLabel">Transaction hash</label>
+        <div class="row">
+          <input id="hash" name="hash" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x…">
+          <button type="submit" class="primary" data-i18n="explainBtn">Explain</button>
+        </div>
+      </form>
+      <div class="samples">
+        <span class="muted" data-i18n="trySample">Or try a sample:</span>
+        <div id="tx-samples" class="chips"></div>
+      </div>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div id="result" aria-live="polite"></div>
+  </main>
+
+  <footer>
+    <p data-i18n="footer">Reads live data from Celo mainnet through the Celina API. This is a guide, not a guarantee: only send money to people you trust.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

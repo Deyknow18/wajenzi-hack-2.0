@@ -1,0 +1,943 @@
+{
+  "count": 50,
+  "tools": [
+    {
+      "name": "get_network_status",
+      "title": "Get Network Status",
+      "description": "Returns Celo mainnet chain ID, latest block, and gas price.",
+      "inputs": []
+    },
+    {
+      "name": "get_block",
+      "title": "Get Block",
+      "description": "Fetch a Celo mainnet block by number, hash, or latest.",
+      "inputs": [
+        {
+          "name": "block_id",
+          "type": "string",
+          "required": true,
+          "description": "block id"
+        },
+        {
+          "name": "include_transactions",
+          "type": "boolean",
+          "required": false,
+          "description": "include transactions"
+        }
+      ]
+    },
+    {
+      "name": "get_latest_blocks",
+      "title": "Get Latest Blocks",
+      "description": "Fetch the most recent blocks on Celo mainnet.",
+      "inputs": [
+        {
+          "name": "count",
+          "type": "number",
+          "required": false,
+          "description": "count"
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "required": false,
+          "description": "offset"
+        }
+      ]
+    },
+    {
+      "name": "get_transaction",
+      "title": "Get Transaction",
+      "description": "Fetch a transaction and receipt by hash on Celo mainnet.",
+      "inputs": [
+        {
+          "name": "hash",
+          "type": "string",
+          "required": true,
+          "description": "hash"
+        }
+      ]
+    },
+    {
+      "name": "verify_attribution_tag",
+      "title": "Verify Attribution Tag",
+      "description": "Decode ERC-8021 (celina, app codes) attribution from a Celo mainnet tx calldata. Optionally pass tag to check for a specific code.",
+      "inputs": [
+        {
+          "name": "hash",
+          "type": "string",
+          "required": true,
+          "description": "Transaction hash (0x + 64 hex characters)."
+        },
+        {
+          "name": "tag",
+          "type": "string",
+          "required": false,
+          "description": "Optional attribution code to match (e.g. celo_862c21dd97a7, MY_APP). Omit to decode all tags."
+        }
+      ]
+    },
+    {
+      "name": "check_attribution_tag",
+      "title": "Check Attribution Tag",
+      "description": "List all ERC-8021 attribution tags on a Celo mainnet transaction in lowercase (same as erc8021.codes), or check whether a specific tag is present. Prefer this for \"what tags are on this tx?\"; use verify_attribution_tag for the raw layer.",
+      "inputs": [
+        {
+          "name": "hash",
+          "type": "string",
+          "required": true,
+          "description": "Transaction hash (0x + 64 hex characters)."
+        },
+        {
+          "name": "tag",
+          "type": "string",
+          "required": false,
+          "description": "Optional attribution code to match (e.g. celo_862c21dd97a7, MY_APP). Omit to list all tags."
+        }
+      ]
+    },
+    {
+      "name": "get_account",
+      "title": "Get Account",
+      "description": "Returns native CELO balance, nonce, and whether the address is a contract.",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "string",
+          "required": true,
+          "description": "Wallet on Celo mainnet (0x address)."
+        }
+      ]
+    },
+    {
+      "name": "get_celo_account_registration",
+      "title": "Get Celo Account Registration",
+      "description": "Whether an address is registered in the Celo Accounts contract (required before locking CELO).",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "string",
+          "required": true,
+          "description": "Wallet on Celo mainnet (0x address)."
+        }
+      ]
+    },
+    {
+      "name": "get_celo_balances",
+      "title": "Get Celo Balances",
+      "description": "Balances for named registry tokens on Celo mainnet. Default tokens: CELO + USDm. Reads on-chain balances for the given address only; GoodDollar connected-wallet identity is not resolved.",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "string",
+          "required": true,
+          "description": "Wallet on Celo mainnet (0x address)."
+        },
+        {
+          "name": "tokens",
+          "type": "array",
+          "required": false,
+          "description": "tokens"
+        }
+      ]
+    },
+    {
+      "name": "get_stablecoin_balances",
+      "title": "Get Stablecoin Balances",
+      "description": "Scan fiat-pegged registry stablecoins (Mento *m, USDT, USDC, USAT, etc.) for an address in one call. Omits zero balances by default. Excludes GoodDollar (G$) and WETH — use get_token_balance or GoodDollar tools for those. Reads on-chain balances for the given address only; GoodDollar connected-wallet identity is not resolved.",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "string",
+          "required": true,
+          "description": "Wallet on Celo mainnet (0x address)."
+        },
+        {
+          "name": "stablecoins",
+          "type": "array",
+          "required": false,
+          "description": "stablecoins"
+        },
+        {
+          "name": "include_zero",
+          "type": "boolean",
+          "required": false,
+          "description": "include zero"
+        }
+      ]
+    },
+    {
+      "name": "get_token_info",
+      "title": "Get Token Info",
+      "description": "Registry token metadata (symbol, address, decimals). Does not read balances.",
+      "inputs": [
+        {
+          "name": "token",
+          "type": "string",
+          "required": true,
+          "description": "Celo mainnet token symbol (e.g. CELO, USDm, USDC, USDT, USAT)"
+        }
+      ]
+    },
+    {
+      "name": "get_token_balance",
+      "title": "Get Token Balance",
+      "description": "Balance for one registry token. Pass a symbol or known registry contract address. Reads on-chain balances for the given address only; GoodDollar connected-wallet identity is not resolved.",
+      "inputs": [
+        {
+          "name": "token",
+          "type": "string",
+          "required": true,
+          "description": "Celo mainnet token symbol (e.g. CELO, USDm, USDC, USDT, USAT)"
+        },
+        {
+          "name": "address",
+          "type": "string",
+          "required": true,
+          "description": "Wallet on Celo mainnet (0x address)."
+        }
+      ]
+    },
+    {
+      "name": "get_gas_fee_data",
+      "title": "Get Gas Fee Data",
+      "description": "Returns current gas fee data including EIP-1559 fees on mainnet.",
+      "inputs": []
+    },
+    {
+      "name": "get_mento_swap_pairs",
+      "title": "Get Mento Swap Pairs",
+      "description": "List tradable Mento FX registry-token pairs on Celo mainnet. Call this before listing Mento pairs — do not invent them.",
+      "inputs": [
+        {
+          "name": "token",
+          "type": "string",
+          "required": false,
+          "description": "Optional registry token. When set, only pairs involving this token are returned."
+        }
+      ]
+    },
+    {
+      "name": "get_mento_fx_quote",
+      "title": "Get Mento FX Quote",
+      "description": "Mento FX oracle quote for a token pair on mainnet. Read-only.",
+      "inputs": [
+        {
+          "name": "token_in",
+          "type": "string",
+          "required": true,
+          "description": "Input token symbol or address"
+        },
+        {
+          "name": "token_out",
+          "type": "string",
+          "required": true,
+          "description": "Output token symbol or address"
+        },
+        {
+          "name": "amount",
+          "type": "string",
+          "required": true,
+          "description": "Human-readable amount of token_in, e.g. 100"
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "required": false,
+          "description": "Wallet on Celo mainnet. Omit to use the connected wallet or the configured MCP signer (CELO or Self agent)."
+        }
+      ]
+    },
+    {
+      "name": "get_uniswap_swap_pairs",
+      "title": "Get Uniswap Swap Pairs",
+      "description": "List Uniswap v3 and v4 registry-token pairs on Celo mainnet. Each pair includes venues. v3 covers hub-token pools only. Call this before listing Uniswap pairs — do not invent them.",
+      "inputs": [
+        {
+          "name": "token",
+          "type": "string",
+          "required": false,
+          "description": "Optional registry token. When set, only pairs involving this token are returned."
+        }
+      ]
+    },
+    {
+      "name": "get_uniswap_quote",
+      "title": "Get Uniswap Quote",
+      "description": "Uniswap AMM quote for a token pair on Celo mainnet. Compares v3 and v4 and returns the higher output. protocol is uniswap_v3 or uniswap_v4.",
+      "inputs": [
+        {
+          "name": "token_in",
+          "type": "string",
+          "required": true,
+          "description": "Celo mainnet token symbol (e.g. CELO, USDm, USDC, USDT, USAT)"
+        },
+        {
+          "name": "token_out",
+          "type": "string",
+          "required": true,
+          "description": "Celo mainnet token symbol (e.g. CELO, USDm, USDC, USDT, USAT)"
+        },
+        {
+          "name": "amount",
+          "type": "string",
+          "required": true,
+          "description": "Human-readable amount of token_in"
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "required": false,
+          "description": "Wallet on Celo mainnet. Omit to use the connected wallet or the configured MCP signer (CELO or Self agent)."
+        }
+      ]
+    },
+    {
+      "name": "get_aave_balances",
+      "title": "Get Aave Balances",
+      "description": "Read supplied Aave V3 balances (aToken holdings) on Celo in underlying token units including accrued interest. Each balance has formatted (human-readable, e.g. \"0.000002\") and raw (atomic units — do not quote raw to users). Supported: USDT, WETH, USDm, USDC, CELO, EURm. Omit address to use the session wallet when CELO_PRIVATE_KEY is set.",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "string",
+          "required": true,
+          "description": "Wallet on Celo mainnet (0x address)."
+        },
+        {
+          "name": "tokens",
+          "type": "array",
+          "required": false,
+          "description": "tokens"
+        },
+        {
+          "name": "include_zero",
+          "type": "boolean",
+          "required": false,
+          "description": "include zero"
+        }
+      ]
+    },
+    {
+      "name": "resolve_ens",
+      "title": "Resolve ENS",
+      "description": "Resolve a Celo or Ethereum ENS name to an address. Defaults to Celo coin record with Ethereum fallback.",
+      "inputs": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "ENS name, e.g. celina.eth or andrewkimjoseph.celo.eth"
+        },
+        {
+          "name": "chain",
+          "type": "string",
+          "required": false,
+          "description": "chain"
+        }
+      ]
+    },
+    {
+      "name": "get_gooddollar_whitelisting_info",
+      "title": "Get GoodDollar Whitelisting Info",
+      "description": "Check GoodDollar IdentityV4 whitelist status for a wallet. Connected wallets resolve to their verified root; returns isWhitelisted, isWhitelistedRoot, whitelistedRoot, and checkedAddress.",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "string",
+          "required": true,
+          "description": "Wallet on Celo mainnet (0x address)."
+        }
+      ]
+    },
+    {
+      "name": "get_gooddollar_identity_link",
+      "title": "Get GoodDollar Identity Link",
+      "description": "How a wallet links to GoodDollar IdentityV4: whitelisted root, whether the address is itself the root (isWhitelistedRoot), connected-to root, and live whitelist status.",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "string",
+          "required": true,
+          "description": "Wallet on Celo mainnet (0x address)."
+        }
+      ]
+    },
+    {
+      "name": "get_gooddollar_ubi_entitlement",
+      "title": "Get GoodDollar UBI Entitlement",
+      "description": "Daily GoodDollar UBI claim eligibility: whitelist root, claimable G$, already claimed. isWhitelistedRoot is true when the queried address is the identity root. Nested identity.isWhitelisted and identity.isWhitelistedRoot reflect the resolved root.",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "string",
+          "required": true,
+          "description": "Wallet on Celo mainnet (0x address)."
+        }
+      ]
+    },
+    {
+      "name": "get_gooddollar_reserve_quote",
+      "title": "Get GoodDollar Reserve Quote",
+      "description": "GoodDollar reserve quote for G$ ↔ USDm on Celo (MentoBroker bonding curve). Use amount_side \"out\" when the user names the amount they want to receive (e.g. \"get 0.6 USDm\"). Uses the literal signing wallet address for balances; does not resolve GoodDollar identity roots.",
+      "inputs": [
+        {
+          "name": "token_in",
+          "type": "string",
+          "required": true,
+          "description": "GoodDollar or G$"
+        },
+        {
+          "name": "token_out",
+          "type": "string",
+          "required": true,
+          "description": "USDm or cUSD"
+        },
+        {
+          "name": "amount",
+          "type": "string",
+          "required": true,
+          "description": "Human-readable amount; paired with amount_side (in = spend, out = receive)"
+        },
+        {
+          "name": "amount_side",
+          "type": "string",
+          "required": false,
+          "description": "'in': amount is token_in spend (default). 'out': amount is desired token_out receive amount."
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "required": false,
+          "description": "Wallet on Celo mainnet. Omit to use the connected wallet or the configured MCP signer (CELO or Self agent)."
+        }
+      ]
+    },
+    {
+      "name": "get_governance_proposals",
+      "title": "Get Governance Proposals",
+      "description": "Returns Celo governance proposals with pagination. Set include_metadata=false for faster responses.",
+      "inputs": [
+        {
+          "name": "include_inactive",
+          "type": "boolean",
+          "required": false,
+          "description": "include inactive"
+        },
+        {
+          "name": "include_metadata",
+          "type": "boolean",
+          "required": false,
+          "description": "include metadata"
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "required": false,
+          "description": "page"
+        },
+        {
+          "name": "page_size",
+          "type": "number",
+          "required": false,
+          "description": "page size"
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "required": false,
+          "description": "offset"
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "description": "limit"
+        }
+      ]
+    },
+    {
+      "name": "get_proposal_details",
+      "title": "Get Proposal Details",
+      "description": "Returns detailed information about a Celo governance proposal.",
+      "inputs": [
+        {
+          "name": "proposal_id",
+          "type": "number",
+          "required": true,
+          "description": "proposal id"
+        }
+      ]
+    },
+    {
+      "name": "get_locked_celo_balance",
+      "title": "Get Locked CELO Balance",
+      "description": "Locked CELO balances and governance voting power for an address.",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "string",
+          "required": true,
+          "description": "Wallet on Celo mainnet (0x address)."
+        }
+      ]
+    },
+    {
+      "name": "get_pending_withdrawals",
+      "title": "Get Pending Withdrawals",
+      "description": "Pending LockedGold withdrawals with maturity timestamps for an address.",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "string",
+          "required": true,
+          "description": "Wallet on Celo mainnet (0x address)."
+        }
+      ]
+    },
+    {
+      "name": "get_votable_proposals",
+      "title": "Get Votable Proposals",
+      "description": "Governance proposals currently in Referendum with dequeue index for voting.",
+      "inputs": []
+    },
+    {
+      "name": "get_queued_proposals",
+      "title": "Get Queued Proposals",
+      "description": "Governance proposals currently in Queue with upvote weight. Includes dequeueReady and upvoteable flags — when dequeue is overdue, top proposals are not upvoteable until execute_dequeue_proposals_if_ready. Use get_proposal_details for CGP title and markdown.",
+      "inputs": []
+    },
+    {
+      "name": "get_actionable_governance_proposals",
+      "title": "Get Actionable Governance Proposals",
+      "description": "Queued and Referendum proposals you can act on now (upvote or vote). When dequeueReady, queued items may have upvoteable=false — call execute_dequeue_proposals_if_ready first. Use get_proposal_details on a proposal_id before governing.",
+      "inputs": []
+    },
+    {
+      "name": "get_governance_votes",
+      "title": "Get Governance Votes",
+      "description": "Referendum votes and queue upvotes cast by an address on Celo governance.",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "string",
+          "required": true,
+          "description": "Wallet on Celo mainnet (0x address)."
+        },
+        {
+          "name": "proposal_id",
+          "type": "number",
+          "required": false,
+          "description": "proposal id"
+        }
+      ]
+    },
+    {
+      "name": "check_humanness",
+      "title": "Check Humanness",
+      "description": "Check whether an address passes humanness on Self Agent ID or GoodDollar IdentityV4. Pass if either rail succeeds. The GoodDollar rail returns isWhitelistedRoot when the checked address is itself the identity root.",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "string",
+          "required": true,
+          "description": "Wallet on Celo mainnet (0x address)."
+        }
+      ]
+    },
+    {
+      "name": "get_staking_balances",
+      "title": "Get Staking Balances",
+      "description": "Active and pending staking votes for an address by validator group.",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "string",
+          "required": true,
+          "description": "Wallet on Celo mainnet (0x address)."
+        }
+      ]
+    },
+    {
+      "name": "get_activatable_stakes",
+      "title": "Get Activatable Stakes",
+      "description": "Validator groups where pending stakes can be activated for an address.",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "string",
+          "required": true,
+          "description": "Wallet on Celo mainnet (0x address)."
+        }
+      ]
+    },
+    {
+      "name": "get_validator_groups",
+      "title": "Get Validator Groups",
+      "description": "Paginated validator groups with votes, capacity, and member counts.",
+      "inputs": [
+        {
+          "name": "page",
+          "type": "number",
+          "required": false,
+          "description": "page"
+        },
+        {
+          "name": "page_size",
+          "type": "number",
+          "required": false,
+          "description": "page size"
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "required": false,
+          "description": "offset"
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "description": "limit"
+        }
+      ]
+    },
+    {
+      "name": "get_validator_group_details",
+      "title": "Get Validator Group Details",
+      "description": "Detailed information about a validator group including members.",
+      "inputs": [
+        {
+          "name": "group_address",
+          "type": "string",
+          "required": true,
+          "description": "group address"
+        }
+      ]
+    },
+    {
+      "name": "get_total_staking_info",
+      "title": "Get Total Staking Info",
+      "description": "Network-wide staking participation metrics.",
+      "inputs": []
+    },
+    {
+      "name": "get_delegation_info",
+      "title": "Get Delegation Info",
+      "description": "Governance vote delegation info from LockedGold for an address.",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "string",
+          "required": true,
+          "description": "Wallet on Celo mainnet (0x address)."
+        }
+      ]
+    },
+    {
+      "name": "get_stake_eligibility",
+      "title": "Get Stake Eligibility",
+      "description": "Check whether a stake would succeed before execute_stake. Validates Election.canReceiveVotes (group headroom), non-voting locked CELO balance, and Celo account registration. If canStake is false, read reasons — common failure is 'Group cannot receive votes' when a group is at capacity.",
+      "inputs": [
+        {
+          "name": "group_address",
+          "type": "string",
+          "required": true,
+          "description": "group address"
+        },
+        {
+          "name": "amount",
+          "type": "string",
+          "required": true,
+          "description": "CELO amount to stake (human-readable, from locked balance)"
+        },
+        {
+          "name": "address",
+          "type": "string",
+          "required": true,
+          "description": "Wallet on Celo mainnet (0x address)."
+        }
+      ]
+    },
+    {
+      "name": "get_governance_delegates",
+      "title": "Get Governance Delegates",
+      "description": "Curated Celo Mondo governance delegate directory (name, address, interests, description). Use when the user asks who to delegate to — not an on-chain registry; any address can receive delegation. Optionally includes LockedGold stats (voting power, total delegated to them). Then call execute_delegate_power with a chosen delegatee address.",
+      "inputs": [
+        {
+          "name": "search",
+          "type": "string",
+          "required": false,
+          "description": "Filter by name, address, interests, or description"
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "description": "limit"
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "required": false,
+          "description": "offset"
+        },
+        {
+          "name": "include_stats",
+          "type": "boolean",
+          "required": false,
+          "description": "Include on-chain LockedGold stats (default true)"
+        }
+      ]
+    },
+    {
+      "name": "get_governance_delegate_details",
+      "title": "Get Governance Delegate Details",
+      "description": "Look up a governance delegate by address — Celo Mondo profile (if listed) plus on-chain LockedGold stats.",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "string",
+          "required": true,
+          "description": "address"
+        }
+      ]
+    },
+    {
+      "name": "get_nft_info",
+      "title": "Get NFT Info",
+      "description": "NFT token information including metadata for ERC-721 or ERC-1155.",
+      "inputs": [
+        {
+          "name": "contract_address",
+          "type": "string",
+          "required": true,
+          "description": "contract address"
+        },
+        {
+          "name": "token_id",
+          "type": "string",
+          "required": true,
+          "description": "NFT token ID (decimal string)"
+        }
+      ]
+    },
+    {
+      "name": "get_nft_balance",
+      "title": "Get NFT Balance",
+      "description": "NFT balance for an address. Token ID required for ERC-1155.",
+      "inputs": [
+        {
+          "name": "contract_address",
+          "type": "string",
+          "required": true,
+          "description": "contract address"
+        },
+        {
+          "name": "address",
+          "type": "string",
+          "required": true,
+          "description": "Wallet on Celo mainnet (0x address)."
+        },
+        {
+          "name": "token_id",
+          "type": "string",
+          "required": false,
+          "description": "NFT token ID (decimal string)"
+        }
+      ]
+    },
+    {
+      "name": "call_contract_function",
+      "title": "Call Contract Function",
+      "description": "Calls a read-only contract function. Requires caller-supplied ABI JSON.",
+      "inputs": [
+        {
+          "name": "contract_address",
+          "type": "string",
+          "required": true,
+          "description": "contract address"
+        },
+        {
+          "name": "function_name",
+          "type": "string",
+          "required": true,
+          "description": "function name"
+        },
+        {
+          "name": "abi",
+          "type": "array",
+          "required": true,
+          "description": "Contract ABI as a JSON array"
+        },
+        {
+          "name": "function_args",
+          "type": "array",
+          "required": false,
+          "description": "function args"
+        },
+        {
+          "name": "from_address",
+          "type": "string",
+          "required": true,
+          "description": "Wallet on Celo mainnet (0x address)."
+        }
+      ]
+    },
+    {
+      "name": "verify_self_agent",
+      "title": "Verify Self Agent",
+      "description": "Verify whether an agent address is backed by a real human on Self Agent ID (Celo mainnet). Defaults to requiring age 18+ and OFAC-clear credentials; pass require_age: 0 or require_ofac: false to relax.",
+      "inputs": [
+        {
+          "name": "agent_address",
+          "type": "string",
+          "required": true,
+          "description": "agent address"
+        },
+        {
+          "name": "require_age",
+          "type": "string",
+          "required": false,
+          "description": "require age"
+        },
+        {
+          "name": "require_ofac",
+          "type": "boolean",
+          "required": false,
+          "description": "require ofac"
+        },
+        {
+          "name": "require_self_provider",
+          "type": "boolean",
+          "required": false,
+          "description": "require self provider"
+        }
+      ]
+    },
+    {
+      "name": "lookup_self_agent",
+      "title": "Look Up Self Agent",
+      "description": "Look up a Self Agent ID by numeric on-chain ID. Returns credentials with ofac_clear (all OFAC checks passed) and ofac_checks — a labeled array where clear: true means not on that sanctions list.",
+      "inputs": [
+        {
+          "name": "agent_id",
+          "type": "number",
+          "required": true,
+          "description": "agent id"
+        }
+      ]
+    },
+    {
+      "name": "verify_self_request",
+      "title": "Verify Self Agent Request",
+      "description": "Verify incoming HTTP request headers signed by a Self Agent (not file system access).",
+      "inputs": [
+        {
+          "name": "agent_signature",
+          "type": "string",
+          "required": true,
+          "description": "agent signature"
+        },
+        {
+          "name": "agent_timestamp",
+          "type": "string",
+          "required": true,
+          "description": "agent timestamp"
+        },
+        {
+          "name": "method",
+          "type": "string",
+          "required": true,
+          "description": "method"
+        },
+        {
+          "name": "request_path",
+          "type": "string",
+          "required": true,
+          "description": "HTTP request path or URL path+query that was signed — not a filesystem path."
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": false,
+          "description": "body"
+        },
+        {
+          "name": "keytype",
+          "type": "string",
+          "required": false,
+          "description": "keytype"
+        },
+        {
+          "name": "agent_key",
+          "type": "string",
+          "required": false,
+          "description": "agent key"
+        }
+      ]
+    },
+    {
+      "name": "get_agentkarma_reputation",
+      "title": "Get AgentKarma Reputation",
+      "description": "Read AgentKarma Provider + Consumer reputation for a Celo agent wallet (read-only, agentkarma.io). Optional trust context — never routes, signs, or holds custody.",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "string",
+          "required": true,
+          "description": "Celo 0x address of the agent/counterparty to look up."
+        },
+        {
+          "name": "face",
+          "type": "string",
+          "required": false,
+          "description": "Karma face to read: provider, consumer, or both (default)."
+        }
+      ]
+    },
+    {
+      "name": "get_agentkarma_celo_agent",
+      "title": "Get AgentKarma Celo Agent",
+      "description": "Resolve a Celo ERC-8004 agent (identity + reputation) by numeric agent ID via AgentKarma (read-only).",
+      "inputs": [
+        {
+          "name": "agent_id",
+          "type": "number",
+          "required": true,
+          "description": "ERC-8004 agent ID on Celo."
+        }
+      ]
+    },
+    {
+      "name": "check_agentkarma_counterparty",
+      "title": "Check AgentKarma Counterparty",
+      "description": "Evaluate a Celo counterparty against a local AgentKarma trust policy (min score, receipt-backed). Returns an explainable allow/deny decision plus the snapshot it read. Read-only — never routes, signs, or holds custody.",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "string",
+          "required": true,
+          "description": "Celo 0x address of the agent/counterparty to look up."
+        },
+        {
+          "name": "face",
+          "type": "string",
+          "required": false,
+          "description": "Face to score the decision on (default provider)."
+        },
+        {
+          "name": "min_score",
+          "type": "number",
+          "required": false,
+          "description": "Reject when the face score is below this (0–100)."
+        },
+        {
+          "name": "require_receipt_backed",
+          "type": "boolean",
+          "required": false,
+          "description": "Require at least one Tier-1 receipt-backed signal on the face."
+        }
+      ]
+    }
+  ]
+}

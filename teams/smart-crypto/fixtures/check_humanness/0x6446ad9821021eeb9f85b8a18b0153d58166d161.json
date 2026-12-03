@@ -1,0 +1,15 @@
+{
+  "signerAddress": "0x6446ad9821021eeb9f85b8a18b0153d58166d161",
+  "selfAgent": {
+    "checked": true,
+    "isHuman": false,
+    "reason": "Agent is not registered or not verified on-chain."
+  },
+  "goodDollar": {
+    "checked": true,
+    "isHuman": false,
+    "isWhitelistedRoot": false,
+    "reason": "GoodDollar identity not whitelisted"
+  },
+  "isHumanOverall": false
+}
